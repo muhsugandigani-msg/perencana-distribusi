@@ -13,7 +13,8 @@ t = t.replace('/*LEAFLET_CSS*/', rd(deps, 'leaflet/dist/leaflet.css')).replace('
 HEAD0 = '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
 HEAD = HEAD0 + rd(src, 'csp_head.txt') + '</head><body>'
 open(os.path.join(root, 'index.html'), 'w', encoding='utf-8').write(HEAD + t + '</body></html>')
-open(os.path.join(out, 'Perencana_Distribusi_artifact.html'), 'w', encoding='utf-8').write(t)
+ART = HEAD0 + '\n<meta name="referrer" content="strict-origin-when-cross-origin">\n</head><body>'
+open(os.path.join(out, 'Perencana_Distribusi_artifact.html'), 'w', encoding='utf-8').write(ART + t + '</body></html>')
 loc = re.sub(r' integrity="[^"]*" crossorigin="anonymous" referrerpolicy="no-referrer"', '', t)
 loc = loc.replace('https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js', 'file://' + os.path.join(deps, 'leaflet/dist/leaflet.js')).replace('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js', 'file://' + os.path.join(deps, 'xlsx/dist/xlsx.full.min.js'))
 open(os.path.join(out, 'local.html'), 'w', encoding='utf-8').write(HEAD0 + '</head><body>' + loc + '</body></html>')
