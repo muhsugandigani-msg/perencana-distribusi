@@ -108,22 +108,53 @@ async function ghPutFile(data, sha) {
 }
 function applyShared(f, quiet) {
   const keep = state.jarakJalan; state = normalize(f.data); mergeJarak(keep); try { mergeJarak(JSON.parse(localStorage.getItem(JARAK_LS) || "null")); } catch (e) {} shared.sha = f.sha; shared.at = +state._savedAt || 0; shared.src = "github";
-  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} markSynced(shared.at);
   unsaved = false; if (!loadSavedPlan()) planDirty = true; renderTab(); saveStatus(); // tampilkan plan terakhir yang disimpan; plan baru dibuat saat tombol "Buat Plan" diklik
   if (!quiet) toast("Data bersama terbaru dimuat dari GitHub.");
 }
-async function loadShared() { // saat web dibuka
+/* Data bersama = sumber utama (Gandi 2026-12-01: buka di laptop/tablet/HP datanya harus sama).
+   Membaca data bersama TIDAK perlu token (repo publik); token hanya untuk menyimpan.
+   Saat dibuka, dan setiap kali tab/aplikasi dibuka lagi, data bersama terbaru dimuat otomatis.
+   Bila perangkat ini punya data yang hanya tersimpan di browser ini (lebih baru dari data bersama), pengguna ditanya sekali. */
+const SYNC_LS = LS_KEY + "-gh-sync", KEEP_LS = LS_KEY + "-gh-keep";
+const PAGES_URL = "https://muhsugandigani-msg.github.io/perencana-distribusi/";
+function markSynced(at) { try { localStorage.setItem(SYNC_LS, String(at || 0)); localStorage.removeItem(KEEP_LS); } catch (e) {} }
+function fmtAt(t) { return t ? new Date(t).toLocaleString("id-ID", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "-"; }
+let lastSharedCheck = 0;
+async function loadShared(again) { // saat web dibuka (again = saat tab dibuka lagi)
+  lastSharedCheck = Date.now();
   try {
-    const f = await ghGetFile(); shared.ok = true; shared.sha = f.sha;
-    if (!f.data) { saveStatus(); return; }
+    const f = await ghGetFile(); shared.ok = true; sharedBanner();
+    if (!f.data) { shared.sha = f.sha; saveStatus(); return; }
+    if (again && f.sha === shared.sha) return; // tidak ada perubahan
     let d; try { d = normalize(clone(f.data)); } catch (e) { console.warn("Data bersama rusak", e); saveStatus(); return; }
-    shared.at = +d._savedAt || 0;
-    if (unsaved) { saveStatus(); toast("Ada data bersama di GitHub. Simpan atau muat ulang untuk melihatnya.", 5000); return; }
-    if (shared.at >= (+state._savedAt || 0)) applyShared({ sha: f.sha, data: f.data }, true);
-    else saveStatus();
-  } catch (e) { shared.ok = false; console.warn("Data bersama GitHub tidak bisa dimuat", e); saveStatus(); }
+    const at = +d._savedAt || 0, localAt = +state._savedAt || 0;
+    if (unsaved || saving) { if (again) return; shared.sha = f.sha; shared.at = at; saveStatus(); toast("Ada data bersama di GitHub. Simpan atau muat ulang untuk melihatnya.", 5000); return; }
+    if (at >= localAt || inputSig(d) === inputSig(state)) { applyShared({ sha: f.sha, data: f.data }, !again); return; }
+    // perangkat ini punya data lebih baru yang belum masuk data bersama
+    shared.sha = f.sha; shared.at = at; saveStatus();
+    let kept = ""; try { kept = localStorage.getItem(KEEP_LS) || ""; } catch (e) {}
+    if (kept === f.sha) return; // sudah memilih "tetap pakai data perangkat ini" untuk versi data bersama ini
+    const keep = () => { try { localStorage.setItem(KEEP_LS, f.sha); } catch (e) {} };
+    askConfirm(`Data di perangkat ini (disimpan ${esc(fmtAt(localAt))}) berbeda dengan data bersama (disimpan ${esc(fmtAt(at))}). Data bersama adalah yang dilihat semua perangkat. Pakai yang mana?`, ghToken()
+      ? [["Pakai data bersama", () => applyShared({ sha: f.sha, data: f.data })], ["Kirim data perangkat ini ke data bersama", () => commitSave()], ["Tetap pakai data perangkat ini", keep]]
+      : [["Pakai data bersama", () => applyShared({ sha: f.sha, data: f.data })], ["Tetap pakai data perangkat ini", keep]]);
+  } catch (e) { shared.ok = false; console.warn("Data bersama GitHub tidak bisa dimuat", e); saveStatus(); sharedBanner(); }
   finally { sharedChecked = true; } // jarak jalan diambil setelah "Buat Plan" diklik, bukan saat web dibuka
 }
+function sharedBanner() { // data bersama tidak terjangkau (mis. dibuka sebagai Artifact/file yang memblokir GitHub, atau offline)
+  let b = document.getElementById("sharedWarn");
+  if (shared.ok !== false) { if (b) b.remove(); return; }
+  if (!b) { b = document.createElement("div"); b.id = "sharedWarn"; b.className = "banner warn sharedwarn"; const h = document.querySelector("header.top"); if (h && h.parentNode) h.parentNode.insertBefore(b, h.nextSibling); else document.body.prepend(b); }
+  const onPages = /github\.io$/.test(location.hostname);
+  b.innerHTML = onPages ? `<span>Data bersama tidak bisa dimuat (cek internet). Yang tampil adalah data terakhir di perangkat ini.</span> <button class="btn sm" type="button" id="sharedRetry">Coba lagi</button>`
+    : `<span>Versi ini tidak bisa membaca data bersama, jadi datanya bisa berbeda dengan perangkat lain. Buka link ini agar data sama di semua perangkat:</span> <a href="${PAGES_URL}" target="_blank" rel="noopener">${PAGES_URL.replace("https://", "")}</a>`;
+  const r = document.getElementById("sharedRetry"); if (r) r.onclick = () => loadShared();
+}
+function recheckShared() { if (document.visibilityState === "visible" && Date.now() - lastSharedCheck > 20000 && sharedChecked) loadShared(true); }
+document.addEventListener("visibilitychange", recheckShared);
+window.addEventListener("focus", recheckShared);
+window.addEventListener("pageshow", e => { if (e.persisted) { lastSharedCheck = 0; recheckShared(); } });
 // Simpan ke browser. Bila kuota penuh (biasanya karena cache garis rute peta), cache itu dikosongkan dulu lalu dicoba lagi;
 // bila masih penuh, data disimpan tanpa salinan jarak jalan / plan tersimpan (keduanya bisa dibuat ulang). Data kendaraan, store & parameter tidak pernah dibuang.
 let lastLocalNote = "";
@@ -192,14 +223,14 @@ async function commitSave(force) {
   if (!ghToken()) {
     if (!okLocal) return false;
     shared.src = "lokal"; unsaved = false; saveStatus();
-    toast("Tersimpan di browser ini saja" + (lastLocalNote ? " (" + lastLocalNote + ")" : "") + ". Untuk menyimpan bersama, buka menu Data → Simpan bersama (GitHub).", 5000);
+    toast("Tersimpan di perangkat ini saja" + (lastLocalNote ? " (" + lastLocalNote + ")" : "") + ", perangkat lain belum melihatnya. Agar tersimpan untuk semua perangkat, pasang token di menu Data → Simpan bersama (GitHub).", 6500);
     return true;
   }
   saving = true; saveStatus();
   try {
     const cur = await ghGetFile();
     if (!force && cur.sha && cur.sha !== shared.sha) { saving = false; saveStatus(); ghConflict(cur); return false; }
-    shared.sha = await ghPutFile(state, cur.sha); shared.at = state._savedAt; shared.ok = true; shared.src = "github";
+    shared.sha = await ghPutFile(state, cur.sha); shared.at = state._savedAt; shared.ok = true; shared.src = "github"; markSynced(state._savedAt);
     saving = false; unsaved = false; saveStatus(); toast("Tersimpan ke GitHub. Semua yang membuka link ini akan melihat data ini." + (okLocal ? "" : " (Penyimpanan browser penuh/diblokir, jadi data hanya tersimpan di GitHub.)"), okLocal ? 3500 : 6000);
     return true;
   } catch (e) {
@@ -223,7 +254,7 @@ function saveStatus() {
   b.textContent = saving ? "Menyimpan…" : "💾 Simpan";
   const t = state._savedAt ? new Date(state._savedAt).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
   const gh = shared.src === "github" && shared.at && shared.at === state._savedAt;
-  st.textContent = saving ? "Menyimpan ke GitHub…" : unsaved ? "Belum disimpan" : !t ? "Belum pernah disimpan" : (gh ? "☁ Data bersama · " : ghToken() ? "Belum terkirim ke GitHub · " : "Tersimpan di browser ini · ") + t;
+  st.textContent = saving ? "Menyimpan ke GitHub…" : unsaved ? "Belum disimpan" : !t ? "Belum pernah disimpan" : (gh ? "☁ Data bersama · " : ghToken() ? "Belum terkirim ke GitHub · " : "Hanya di perangkat ini · ") + t;
   st.title = ghToken() ? "Token GitHub terpasang: Simpan menyimpan ke repo." : "Tanpa token GitHub: Simpan hanya menyimpan di browser ini. Menu Data → Simpan bersama (GitHub).";
   st.className = "savestate" + (unsaved || (!gh && t && ghToken()) ? " warn" : gh ? " gh" : "");
 }
