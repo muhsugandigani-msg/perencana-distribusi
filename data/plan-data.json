@@ -1445,7 +1445,7 @@
    "km": 5
   }
  },
- "_savedAt": 1795767358423,
+ "_savedAt": 1796088227992,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -3391,7 +3391,7 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1795767358423,
+  "at": 1796088227993,
   "sig": "1f8w7fd:20261",
   "weekSel": 0,
   "meta": {
@@ -7319,7 +7319,7 @@
       "unserved": 0
      },
      "starts": 80,
-     "ms": 17341,
+     "ms": 34932,
      "bobot": {
       "unserved": 10000,
       "rit": 60,
