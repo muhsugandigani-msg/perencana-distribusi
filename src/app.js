@@ -49,6 +49,9 @@ function normalize(s) {
   // kolom Kota/Kabupaten baru: store contoh yang alamatnya otomatis ikut alamat & kota dari data contoh
   s.stores.forEach(x => { if (x.kota == null) { const smp = SAMPLE.stores.find(y => y.id === x.id && Math.abs(y.lat - x.lat) < 1e-6 && Math.abs(y.lng - x.lng) < 1e-6); if (smp) { x.kota = smp.kota; if (x.alamatAuto !== false) x.alamat = smp.alamat; } } });
   s.vehicles.forEach(x => { x.id = String(x.id || uid("v")); x.bbm = /bensin/i.test(x.bbm || "") ? "Bensin" : "Solar"; for (const k of ["maksKmRit", "maksRadiusKm"]) { const v = num(x[k]); if (v != null && v > 0) x[k] = v; else delete x[k]; } if (Array.isArray(x.hariAktif)) { const h = [...new Set(x.hariAktif.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (h.length === 7) delete x.hariAktif; else x.hariAktif = h; } else delete x.hariAktif; });
+  // kecepatan rata-rata di Parameter (Gandi 2026-12-02); kendaraan dengan kecepatan sama dikosongkan sekali agar ikut parameter (hasil plan tetap sama)
+  if (!(+s.params.kecepatan > 0)) s.params.kecepatan = 40;
+  if (!s.params.kecV1) { s.params.kecV1 = true; s.vehicles.forEach(x => { if (!(+x.kecepatan > 0) || +x.kecepatan === +s.params.kecepatan) delete x.kecepatan; }); }
   if (!(+s.params.rasioGudangKgMenit > 0)) s.params.rasioGudangKgMenit = +s.params.rasioKgMenit > 0 ? +s.params.rasioKgMenit : 30; // data lama: rasio gudang = rasio store
   if (!isObj(s.params.ritRapat)) s.params.ritRapat = { aktif: true, km: 5 }; // rit rapat (Gandi 2026-11-27), aktif default
   if (!(+s.params.ritRapat.km > 0)) s.params.ritRapat.km = 5;
@@ -313,6 +316,7 @@ document.addEventListener("input", e => {
   if (el.dataset.ton) { const s = document.getElementById(el.dataset.ton); if (s) s.textContent = ton(v); }
   if (el.dataset.link) onLink(el, v);
   if (el.dataset.k === "params.titikGudang") onGateLink(v);
+  if (/^params\.(kecepatan|lalin\.f)/.test(el.dataset.k)) { const k = document.getElementById("kecInfo"); if (k) k.innerHTML = kecInfo(state.params); }
   if (el.dataset.alamat != null) { const st = state.stores[+el.dataset.alamat]; if (st) st.alamatAuto = false; }
   save();
 });
@@ -496,6 +500,13 @@ function tugasCard(p) {
     </div>`;
 }
 
+/* Ringkasan kecepatan efektif (Parameter) */
+function kecInfo(p) {
+  const v = +p.kecepatan > 0 ? +p.kecepatan : 40, L = p.lalin || {}, f = x => fmtNum(v / (+x > 0 ? +x : 1));
+  const own = state.vehicles.filter(x => x.aktif !== false && +x.kecepatan > 0);
+  return `Efektif: dalam kota ±${f(L.fDalamKota)} km/jam, antar kota ±${f(L.fAntarKota)} km/jam.` + (own.length ? " Kecepatan sendiri: " + own.map(x => esc((x.jenis || "") + (x.plat ? " " + x.plat : "")) + " " + fmtNum(+x.kecepatan)).join(", ") + " km/jam." : "");
+}
+
 /* ---------- 1. Kendaraan ---------- */
 /* Hari aktif distribusi per kendaraan: dropdown centang (tidak diisi = semua hari) */
 function hariAktifLabel(v) { if (!Array.isArray(v.hariAktif)) return "Semua hari"; const on = v.hariAktif.filter(d => state.params.hari[d]); return on.length ? on.map(d => HARI3[d]).join(", ") : "Tidak ada hari"; }
@@ -518,7 +529,7 @@ function renderKendaraan() {
     <td><input class="in" list="jenisList" data-k="vehicles.${i}.jenis" value="${esc(v.jenis)}" style="min-width:130px"></td>
     <td><input class="in mono" data-k="vehicles.${i}.plat" value="${esc(v.plat)}" style="min-width:110px"></td>
     <td><input class="in num" type="number" min="0" step="50" data-t="num" data-k="vehicles.${i}.kapasitasKg" data-ton="vt${i}" value="${v.kapasitasKg ?? ""}" style="min-width:90px"><span class="sub" id="vt${i}">${ton(v.kapasitasKg)}</span></td>
-    <td><input class="in num" type="number" min="1" step="1" data-t="num" data-k="vehicles.${i}.kecepatan" value="${v.kecepatan ?? ""}" style="min-width:70px"></td>
+    <td><input class="in num" type="number" min="1" step="1" data-t="num" data-k="vehicles.${i}.kecepatan" value="${v.kecepatan ?? ""}" placeholder="${fmtNum(+state.params.kecepatan || 40)}" title="Kosong = ikut Parameter" style="min-width:70px"></td>
     <td><input class="in num" type="number" min="1" max="4" step="1" data-t="num" data-k="vehicles.${i}.maksShift" value="${v.maksShift ?? 1}" style="min-width:60px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksKmRit" value="${v.maksKmRit ?? ""}" placeholder="bebas" style="min-width:80px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksRadiusKm" value="${v.maksRadiusKm ?? ""}" placeholder="bebas" style="min-width:80px"></td>
@@ -532,7 +543,7 @@ function renderKendaraan() {
     <tbody>${rows || `<tr><td colspan="10" class="empty">Belum ada kendaraan. Klik "Tambah kendaraan".</td></tr>`}</tbody></table></div>
     <p class="hint">Total kapasitas armada aktif: <b>${fmtNum(totCap)} kg (${ton(totCap)})</b> per rit.</p>
     <datalist id="jenisList">${JENIS.map(j => `<option value="${j}">`).join("")}</datalist>`;
-  $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Pickup", plat: "", kapasitasKg: 1000, kecepatan: 40, maksShift: 1, bbm: "Solar" }); save(); renderKendaraan(); };
+  $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Pickup", plat: "", kapasitasKg: 1000, maksShift: 1, bbm: "Solar" }); save(); renderKendaraan(); };
 }
 
 /* ---------- 2. Store ---------- */
@@ -703,6 +714,7 @@ function renderParameter() {
     <div class="card pad" style="display:grid;gap:14px;align-content:start">
       <h3>Shift &amp; waktu</h3>
       <div class="field"><label for="pShift">Jam kerja per shift (termasuk loading &amp; istirahat)</label><div class="row"><input id="pShift" class="in num" type="number" min="1" max="16" step="0.5" data-t="num" data-k="params.jamShift" value="${p.jamShift}" style="max-width:110px"><span>jam</span></div><span class="hint help">Dari aktivitas pertama yang masuk jam shift sampai kembali ke gudang.</span></div>
+      <div class="field"><label for="pKec">Kecepatan rata-rata kendaraan</label><div class="row"><input id="pKec" class="in num" type="number" min="5" max="120" step="1" data-t="num" data-k="params.kecepatan" value="${p.kecepatan ?? ""}" style="max-width:110px"><span>km/jam</span></div><span class="hint" id="kecInfo">${kecInfo(p)}</span><span class="hint help">Dipakai semua kendaraan, kecuali yang punya kecepatan sendiri di tab Kendaraan. Waktu tempuh = jarak ÷ kecepatan × faktor macet.</span></div>
       <div class="field"><label for="pMulai">Jam mulai aktivitas</label><input id="pMulai" class="in mono" type="time" data-k="params.jamMulai" value="${esc(p.jamMulai)}" style="max-width:130px"></div>
       <div class="field" ${p.aktivitas.some(a => a.waktu === "setelah") ? "" : "hidden"}><label for="pHari1">Hari distribusi pertama dalam minggu (untuk aktivitas "setelah kembali")</label><select id="pHari1" class="in" data-k="params.loadingHariPertama" style="max-width:480px"><option value="malam" ${p.loadingHariPertama !== "pagi" ? "selected" : ""}>Disiapkan di akhir hari terakhir minggu lalu (mis. Sabtu sore)</option><option value="pagi" ${p.loadingHariPertama === "pagi" ? "selected" : ""}>Dilakukan pagi hari, sebelum berangkat</option></select><span class="hint help">Pilih pagi bila hari terakhir (mis. Sabtu) tidak perlu loading sore.</span></div>
       <div class="field"><label for="pRasio">Rasio waktu loading/unloading store</label><div class="row"><input id="pRasio" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioKgMenit" value="${p.rasioKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Bongkar/muat di store. Contoh: 900 kg ÷ ${p.rasioKgMenit || 30} = ${fmtNum(900 / (p.rasioKgMenit || 30))} menit.</span></div>
@@ -1369,9 +1381,9 @@ function exportExcel() {
   const gan = [[...H0, "Hari", "Kendaraan", "Plat", "Shift", "Kegiatan", "Jenis", "Mulai", "Selesai", "Durasi (menit)"]];
   WK.forEach(P => P.trips.forEach(t => t.segs.forEach(s => gan.push([...pre(P), HARI[t.day], t.veh.jenis, t.veh.plat, t.shift, s.label, s.type, fmtJam(s.start), fmtJam(s.end), Math.round(s.end - s.start)]))));
   const veh = [["Jenis", "Plat", "Kapasitas (kg)", "Kapasitas (ton)", "Kecepatan (km/jam)", "Maks shift/hari", "Maks km/rit", "Maks radius dari gudang (km)", "Hari aktif distribusi", "Aktif"]];
-  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
+  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan > 0 ? +v.kecepatan : +state.params.kecepatan || 40, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
   const sto = storeRows();
-  const par = [["Parameter", "Nilai"], ["Jam kerja per shift (jam)", state.params.jamShift], ["Optimasi", state.params.optimasiMendalam !== false ? "Aktif, tingkat " + (state.params.tingkatOptimasi || "sedang") : "Tidak aktif"], ["Rit rapat", state.params.ritRapat && state.params.ritRapat.aktif ? "Aktif, batas " + (state.params.ritRapat.km || 5) + " km antar store" : "Tidak aktif"], ["Jam mulai aktivitas", state.params.jamMulai], ["Rasio waktu loading/unloading store (kg/menit)", state.params.rasioKgMenit], ["Rasio waktu loading/unloading gudang (kg/menit)", state.params.rasioGudangKgMenit || state.params.rasioKgMenit], ["Hari distribusi", HARI.filter((h, d) => state.params.hari[d]).join(", ")], [], ["Aktivitas", "Durasi (menit)", "Hari", "Waktu pelaksanaan", "Berlaku", "Masuk jam shift"]];
+  const par = [["Parameter", "Nilai"], ["Jam kerja per shift (jam)", state.params.jamShift], ["Kecepatan rata-rata kendaraan (km/jam)", +state.params.kecepatan || 40], ["Optimasi", state.params.optimasiMendalam !== false ? "Aktif, tingkat " + (state.params.tingkatOptimasi || "sedang") : "Tidak aktif"], ["Rit rapat", state.params.ritRapat && state.params.ritRapat.aktif ? "Aktif, batas " + (state.params.ritRapat.km || 5) + " km antar store" : "Tidak aktif"], ["Jam mulai aktivitas", state.params.jamMulai], ["Rasio waktu loading/unloading store (kg/menit)", state.params.rasioKgMenit], ["Rasio waktu loading/unloading gudang (kg/menit)", state.params.rasioGudangKgMenit || state.params.rasioKgMenit], ["Hari distribusi", HARI.filter((h, d) => state.params.hari[d]).join(", ")], [], ["Aktivitas", "Durasi (menit)", "Hari", "Waktu pelaksanaan", "Berlaku", "Masuk jam shift"]];
   par.push(["Menaikkan/menurunkan barang di gudang", "Otomatis: muatan rit ÷ rasio loading/unloading", "Setiap hari", "Sebelum berangkat / setelah pulang", "Setiap rit", "Ya"]);
   state.params.aktivitas.forEach(a => par.push([a.nama, a.durasi, HARI3.filter((h, d) => a.hari[d]).join(", "), a.waktu === "setelah" ? "Setelah kembali ke gudang" : "Sebelum berangkat", a.berlaku === "shift1" ? "Shift 1 saja" : "Setiap shift", a.dihitung ? "Ya" : "Tidak"]));
   // (pengaturan prioritas solar & fairness dihapus atas permintaan Gandi)

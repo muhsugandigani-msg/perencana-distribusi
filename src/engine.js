@@ -138,6 +138,7 @@ function makeCtx(state, day) {
   const peaks = (L.jamSibuk || []).map(j => [toMin(j.mulai), toMin(j.selesai), +j.faktor || 1]).filter(j => j[0] != null && j[1] != null);
   const rate = Math.max(0.01, +p.rasioKgMenit || 30);
   const rateG = Math.max(0.01, +p.rasioGudangKgMenit || rate); // rasio loading/unloading di gudang (Gandi 2026-11-27: dibedakan dari store)
+  const vDef = +p.kecepatan > 0 ? +p.kecepatan : 40; // kecepatan rata-rata kendaraan (Parameter, Gandi 2026-12-02); kendaraan boleh punya nilai sendiri
   function advance(t, dur) {
     for (let guard = 0; guard < 100; guard++) {
       for (const [a, b] of breaks) if (a <= t && t < b) t = b;
@@ -199,7 +200,7 @@ function makeCtx(state, day) {
     const D = (state.stores || []).find(s => s.antaran === "Origin" && s.aktif !== false && s.lat != null);
     let minTrip = Infinity;
     if (D) for (const s of state.stores) if (s !== D && s.aktif !== false && s.lat != null && s.antaran !== "Origin") {
-      const m = leg([D.lat, D.lng], [s.lat, s.lng], null, 40).min + (+s.beratKg || 0) / rate + (+s.beratKg || 0) / rateG + leg([s.lat, s.lng], [D.lat, D.lng], null, 40).min;
+      const m = leg([D.lat, D.lng], [s.lat, s.lng], null, vDef).min + (+s.beratKg || 0) / rate + (+s.beratKg || 0) / rateG + leg([s.lat, s.lng], [D.lat, D.lng], null, vDef).min;
       if (m < minTrip) minTrip = m;
     }
     const after = acts.filter(a => a.waktu === "setelah" && a.dihitung).reduce((x, a) => x + (+a.durasi || 0), 0);
@@ -208,7 +209,7 @@ function makeCtx(state, day) {
   // posisi menaikkan barang di gudang di antara aktivitas sebelum berangkat (default: tepat sebelum berangkat)
   const mi = (p.aktivitas || []).findIndex(a => a.muatan && a.waktu !== "setelah");
   const loadPos = mi >= 0 ? mi : Number.isFinite(+p.posLoadingGudang) && p.posLoadingGudang !== null && p.posLoadingGudang !== "" ? +p.posLoadingGudang - 0.5 : Infinity; // dimuat sebelum aktivitas berindeks > loadPos
-  return { day, breaks, advance, leg, overlap, rate, rateG, acts, H, start, skip1, s1end, loadPos };
+  return { day, breaks, advance, leg, overlap, rate, rateG, vDef, acts, H, start, skip1, s1end, loadPos };
 }
 
 /* Simulasi satu rit. stops: array store (pengantaran dulu, lalu penjemputan). */
@@ -232,7 +233,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
   let pos = [depot.lat, depot.lng], km = 0, ok = true, why = "";
   let kgDel = 0, kgPick = 0;
   const out = [];
-  const speed = +veh.kecepatan > 0 ? +veh.kecepatan : 40;
+  const speed = +veh.kecepatan > 0 ? +veh.kecepatan : ctx.vDef;
   for (const s of stops) {
     const pt = [s.lat, s.lng];
     const lg = ctx.leg(pos, pt, t, speed);
@@ -396,7 +397,7 @@ function routeDay(state, day, visits, depot, vehicles, rnd, rrc) { // rrc: rit r
   const U = visits.slice();
   const trips = [];
   const avail = vehicles.map(() => ctx.start), used = vehicles.map(() => 0), done = vehicles.map(() => false);
-  const legDepot = s => ctx.leg([depot.lat, depot.lng], [s.lat, s.lng], null, 40).min;
+  const legDepot = s => ctx.leg([depot.lat, depot.lng], [s.lat, s.lng], null, ctx.vDef).min;
   for (let iter = 0; iter < 200 && U.length; iter++) {
     // kendaraan yang paling awal tersedia
     let vi = -1;
@@ -515,7 +516,6 @@ function* buildPlanCore(state, opts) {
   const restricted = s => okDays(s).length < days.length;
   state.vehicles.filter(v => v.aktif !== false && !(+v.kapasitasKg > 0)).forEach(v => warn.push("Kendaraan \"" + (v.jenis || "") + " " + (v.plat || "") + "\" tidak dipakai karena kapasitas kosong/0."));
   vehicles.filter(v => !days.some(d => vehOnDay(v, d))).forEach(v => warn.push("Kendaraan \"" + (v.jenis || "") + " " + (v.plat || "") + "\" tidak dipakai karena hari aktif distribusinya tidak ada yang jatuh di hari distribusi."));
-  vehicles.filter(v => !(+v.kecepatan > 0)).forEach(v => warn.push("Kecepatan " + (v.jenis || "") + " " + (v.plat || "") + " kosong, dipakai 40 km/jam."));
   valid.filter(s => !vehicles.some(v => aksesOk(s, normJenis(v.jenis)))).forEach(s => warn.push("\"" + s.nama + "\" hanya boleh dilayani " + s.akses.join(" / ") + ", tetapi tidak ada kendaraan aktif dengan jenis itu."));
   const maxCap = Math.max(...vehicles.map(v => +v.kapasitasKg));
   valid.filter(s => +s.beratKg > maxCap).forEach(s => warn.push("\"" + s.nama + "\" " + Math.round(s.beratKg) + " kg melebihi kapasitas kendaraan terbesar (" + maxCap + " kg). Pecah menjadi 2 baris store atau tambah kendaraan lebih besar."));
@@ -523,7 +523,7 @@ function* buildPlanCore(state, opts) {
   const ctx0 = makeCtx(state, days[0]);
   const ctxOf = {}; days.forEach(d => ctxOf[d] = makeCtx(state, d));
   days.filter(d => ctxOf[d].skip1).forEach(d => warn.push("Hari " + HARI[d] + ": shift 1 habis untuk " + ctxOf[d].acts.filter(a => a.berlaku === "shift1").map(a => a.nama).join(" dan ") + " sampai " + fmtJam(ctxOf[d].s1end) + ", jadi kendaraan 2 shift langsung jalan di shift 2; kendaraan 1 shift tidak dapat rit."));
-  const work = s => (+s.beratKg || 0) / ctx0.rate + ctx0.leg([depot.lat, depot.lng], [s.lat, s.lng], null, 40).min * 0.9;
+  const work = s => (+s.beratKg || 0) / ctx0.rate + ctx0.leg([depot.lat, depot.lng], [s.lat, s.lng], null, ctx0.vDef).min * 0.9;
   const cap = {}; days.forEach(d => cap[d] = dayCapacity(state, d, depot, vehicles));
   // Frekuensi kirim (Nx seminggu) menentukan jumlah kunjungan; harinya dipilih otomatis berjarak rata di antara hari beroperasi store.
   const freqOf = s => Math.round(+s.frek || 0);
