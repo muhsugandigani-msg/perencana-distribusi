@@ -1350,7 +1350,7 @@
    {
     "id": "a1",
     "nama": "Pembersihan kendaraan & gudang",
-    "durasi": 120,
+    "durasi": 180,
     "hari": [
      true,
      false,
@@ -1443,7 +1443,7 @@
   "kecepatan": 40,
   "kecV1": true
  },
- "_savedAt": 1796225061610,
+ "_savedAt": 1796225122196,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -3389,8 +3389,8 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1796225061610,
-  "sig": "1lr19i2:20230",
+  "at": 1796225122196,
+  "sig": "pq10ww:20230",
   "weekSel": 0,
   "meta": {
    "H": 1,
