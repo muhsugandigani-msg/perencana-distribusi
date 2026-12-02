@@ -806,6 +806,7 @@ function deepNote() {
   const el = document.getElementById("deepNote"), pc = document.getElementById("deepPct");
   if (el && deepJob.run && pc) pc.textContent = (deepJob.n ? Math.round(deepJob.k / deepJob.n * 100) : 0) + "% (" + deepJob.fase + ")"; // perbarui teks saja, tombol tidak dibuat ulang
   else if (el) el.innerHTML = deepNoteHtml();
+  if (!deepJob.run && document.getElementById("spareNote")) { document.getElementById("spareNote").innerHTML = spareHtml(); spareLater(); } // saran cadangan menunggu optimasi selesai
   const sb = document.getElementById("btnStopDeep"); if (sb && !sb.onclick) sb.onclick = () => { stopDeep(); toast("Optimasi dihentikan. Plan cepat tetap dipakai."); };
   const bp = document.getElementById("btnPlan"); if (bp) bp.textContent = deepJob.run ? "⏳ Mengoptimasi " + (deepJob.n ? Math.round(deepJob.k / deepJob.n * 100) : 0) + "%" : "▶ Buat Plan";
 }
@@ -872,6 +873,45 @@ function vehTable(plan) {
 }
 
 
+/* Saran kendaraan cadangan (Gandi 2026-12-02): bila masih ada yang belum terlayani, mesin mencoba tiap kendaraan nonaktif
+   (plan cepat, sebagai perkiraan) dan menampilkan yang mengurangi sisa, dengan tombol untuk mengaktifkannya. Plan tidak diubah otomatis. */
+const spare = { sig: null, res: null };
+function spareUn() { return (planWeeks || (plan ? [plan] : [])).reduce((a, P) => a + (P && !P.error ? P.unserved.length : 0), 0); }
+function spareCalc() {
+  const sig = inputSig(state); if (spare.sig === sig) return spare.res;
+  const idx = state.vehicles.map((v, i) => i).filter(i => state.vehicles[i].aktif === false && +state.vehicles[i].kapasitasKg > 0);
+  let res = { none: !idx.length, opts: [] };
+  if (idx.length) {
+    const run = on => { const s = clone(state); delete s.savedPlan; on.forEach(i => { s.vehicles[i].aktif = true; }); try { const W = buildWeeks(s, { mendalam: false }); return W.some(P => !P || P.error) ? null : weeksTotal(W); } catch (e) { return null; } };
+    const base = run([]);
+    if (base) {
+      const opts = idx.map(i => ({ on: [i], t: run([i]) }));
+      if (idx.length > 1 && !opts.some(o => o.t && !o.t.un)) opts.push({ on: idx, t: run(idx) });
+      res.base = base; res.opts = opts.filter(o => o.t && o.t.un < base.un).sort((a, b) => a.t.un - b.t.un || a.t.km - b.t.km).slice(0, 3);
+    }
+  }
+  spare.sig = sig; spare.res = res; return res;
+}
+function spareHtml() {
+  const sig = inputSig(state);
+  if (spare.sig !== sig || !spare.res) return deepJob.run ? "Saran kendaraan cadangan dihitung setelah optimasi selesai." : "Mencari saran kendaraan cadangan…";
+  const R = spare.res;
+  if (R.none) return "Semua kendaraan sudah aktif. Coba tambah shift, jam kerja, atau hari beroperasi.";
+  if (!R.opts.length) return "Kendaraan cadangan juga tidak menolong. Coba tambah shift, jam kerja, atau hari beroperasi.";
+  const sg = n => (n > 0 ? "+" : "") + fmtNum(n);
+  return "<b>Saran kendaraan cadangan</b> (perkiraan plan cepat):<br>" + R.opts.map(o => `• Aktifkan <b>${o.on.map(i => esc(vehLabel(state.vehicles[i]))).join(" + ")}</b>: sisa ${o.t.un}, ${sg(o.t.rit - R.base.rit)} rit, ${sg(Math.round(o.t.km - R.base.km))} km <button class="btn sm" type="button" data-spare="${o.on.join(",")}">Aktifkan</button>`).join("<br>");
+}
+function spareLater() {
+  if (!plan || plan.error || !spareUn() || deepJob.run || spare.sig === inputSig(state)) return;
+  setTimeout(() => { if (!plan || plan.error || !spareUn() || deepJob.run) return; spareCalc(); const el = document.getElementById("spareNote"); if (el) el.innerHTML = spareHtml(); }, 50);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-spare]"); if (!b) return;
+  const on = b.dataset.spare.split(",").map(Number).filter(i => state.vehicles[i]); if (!on.length) return;
+  on.forEach(i => { state.vehicles[i].aktif = true; }); save();
+  runPlan(); renderTab();
+});
+
 function renderPlan() {
   const el = $("#p-plan");
   if (!plan) { el.innerHTML = '<div class="head"><div><h2>Plan Distribusi Mingguan</h2></div></div><div class="empty">Belum ada plan. Periksa data di tab 1–4, lalu klik <b>▶ Buat Plan</b> di kanan atas.</div>'; return; }
@@ -900,7 +940,7 @@ function renderPlan() {
   html += weeksCard();
   html += vehTable(plan);
   // kartu "Fairness antar kendaraan" disembunyikan atas permintaan Gandi (pengaturan fairness di Parameter tetap berlaku)
-  if (plan.unserved.length) html += `<div class="banner bad"><div><b>${plan.unserved.length} kunjungan tidak muat di jadwal.</b> <br>${plan.unserved.map(u => "• " + esc(u.store.nama) + " (" + HARI[u.day] + "): " + esc(u.reason)).join("<br>")}<br>Coba tambah kendaraan/shift, hari beroperasi, atau jam kerja.</div></div>`;
+  if (plan.unserved.length) html += `<div class="banner bad"><div><b>${plan.unserved.length} kunjungan tidak muat di jadwal.</b> <br>${plan.unserved.map(u => "• " + esc(u.store.nama) + " (" + HARI[u.day] + "): " + esc(u.reason)).join("<br>")}<div id="spareNote" style="margin-top:6px">${spareHtml()}</div></div></div>`;
   if (plan.warn.length) html += `<div class="banner warn"><div>${plan.warn.map(esc).join("<br>")}</div></div>`;
   for (const d of plan.days) {
     const td = T.filter(t => t.day === d);
@@ -920,7 +960,7 @@ function renderPlan() {
     }
     html += `</div>`;
   }
-  el.innerHTML = html; roadNote(); deepNote();
+  el.innerHTML = html; roadNote(); deepNote(); spareLater();
 }
 
 /* ---------- Gantt ---------- */

@@ -943,11 +943,68 @@ function* buildPlanCore(state, opts) {
     return sol;
   }
 
+
+  /* 8) Penyelamatan (Gandi 2026-12-02: "pastikan belum terlayani = 0"): tiap kunjungan yang masih tersisa dicoba
+        (a) disisipkan ke rit mana pun / rit baru, di hari itu atau hari beroperasi lain yang belum dikunjungi store itu;
+        (b) bila tetap tidak muat, satu store lain dikeluarkan dari rit dan dipindah ke tempat lain agar ada ruang.
+        Kapasitas, jam shift, istirahat, jam buka, akses, kunci, dan hari aktif kendaraan tetap dicek (vehEval/simulate);
+        jarak antar store tetap dijaga lewat biaya rit rapat, jadi posisi yang paling dekat yang dipilih. */
+  const rescueInfo = {};
+  function rescue(sol, allowEject, only) {
+    let fixed = 0;
+    const visited = (id, d) => sol[d].R.some(L => L.some(r => r.some(x => x.id === id)));
+    const cOf = (d, vi) => { const c = sol[d].vc[vi]; if (c != null && isFinite(c)) return c; const r = vehEval(d, vi, sol[d].R[vi], false); return r ? r.cost : Infinity; };
+    const insOpts = (s, d, vi, L) => { const out = []; L.forEach((r, ri) => { for (let p = 0; p <= r.length; p++) out.push(L.map((x, k) => k === ri ? x.slice(0, p).concat([s], x.slice(p)) : x)); }); if (L.filter(r => r.length).length < (+vehicles[vi].maksShift || 1)) out.push(L.concat([[s]])); return out; };
+    const bestIns = (s, d, skip) => { // posisi termurah di hari d (skip: [vi] yang tidak boleh)
+      let best = null;
+      vehicles.forEach((v, vi) => {
+        if (skip === vi || !vehOnDay(v, d) || !aksesOk(s, normJenis(v.jenis))) return;
+        const L = sol[d].R[vi] || [], c0 = cOf(d, vi);
+        for (const L2 of insOpts(s, d, vi, L)) { const r = vehEval(d, vi, L2, false); if (r && (!best || r.cost - c0 < best.delta)) best = { d, vi, L: L2, cost: r.cost, delta: r.cost - c0 }; }
+      });
+      return best;
+    };
+    const daysFor = (s, d0) => [d0].concat(okDays(s).filter(d => d !== d0)).filter(d => d === d0 || (!visited(s.id, d) && !sol[d].left.some(x => x.id === s.id)));
+    const apply = (b) => { sol[b.d].R[b.vi] = b.L; sol[b.d].vc[b.vi] = b.cost; };
+    const todo = []; days.forEach(d => sol[d].left.forEach(s => { if (!only || only(s)) todo.push([d, s]); }));
+    todo.sort((a, b) => prioOf(b[1]) - prioOf(a[1]) || (+b[1].beratKg || 0) - (+a[1].beratKg || 0));
+    for (const [d0, s] of todo) {
+      if (evals > EVAL_MAX + 400000) break; // batas kerja tahap ini
+      const cand = daysFor(s, d0);
+      rescueInfo[s.id + "|" + d0] = cand.filter(d => d !== d0);
+      let best = null;
+      for (const d of cand) { const b = bestIns(s, d); if (b && (!best || b.delta < best.delta)) best = b; }
+      if (best) { apply(best); sol[d0].left = sol[d0].left.filter(x => x !== s); fixed++; continue; }
+      if (!allowEject) continue;
+      // (b) keluarkan satu store u dari sebuah rit, masukkan s, lalu pindahkan u ke tempat lain
+      let ej = null;
+      for (const d of cand) for (let vi = 0; vi < vehicles.length && !ej; vi++) {
+        const v = vehicles[vi]; if (!vehOnDay(v, d) || !aksesOk(s, normJenis(v.jenis))) continue;
+        const L = sol[d].R[vi] || [];
+        for (let ri = 0; ri < L.length && !ej; ri++) for (const u of L[ri]) {
+          if (u.kunci) continue;
+          const Lm = L.map((r, k) => k === ri ? r.filter(x => x !== u) : r);
+          let put = null;
+          for (const L2 of insOpts(s, d, vi, Lm)) { const r = vehEval(d, vi, L2, false); if (r && (!put || r.cost < put.cost)) put = { L: L2, cost: r.cost }; }
+          if (!put) continue;
+          const sv = { L: sol[d].R[vi], c: sol[d].vc[vi] }; sol[d].R[vi] = put.L; sol[d].vc[vi] = put.cost;
+          let bu = null; for (const du of [d].concat(okDays(u).filter(x => x !== d && !visited(u.id, x) && !sol[x].left.some(y => y.id === u.id)))) { const b = bestIns(u, du); if (b && (!bu || b.delta < bu.delta)) bu = b; }
+          if (bu) { ej = bu; break; }
+          sol[d].R[vi] = sv.L; sol[d].vc[vi] = sv.c;
+        }
+      }
+      if (ej) { apply(ej); sol[d0].left = sol[d0].left.filter(x => x !== s); fixed++; }
+    }
+    days.forEach(d => { sol[d].R = sol[d].R.map(L => L.filter(r => r.length)); sol[d].vc = sol[d].R.map((L, vi) => { const r = vehEval(d, vi, L, false); return r ? r.cost : 0; }); });
+    return fixed;
+  }
+
   /* --- jalankan: solusi awal (seperti sebelumnya) lalu multi-start + pencarian lokal --- */
   const t0 = Date.now();
   if (baseMode) {
     const sol = fromBase(opts.base), m = metric0(sol);
-    return finish(sol, m, { starts: 0, rr: 0, rrOk: 0, cost: solCost(sol), dasar: true });
+    const rs = rescue(sol, false, s => periodeOf(s) > 1); // minggu dengan store 2–5 mingguan: rute dasar tidak diubah, hanya sisipan / rit tambahan
+    return finish(sol, m, { starts: 0, rr: 0, rrOk: 0, cost: solCost(sol), dasar: true, rescued: rs });
   }
   // metode zona = konstruksi utama; tiap variasi ke-3 memakai pembagian lama sebagai pembanding (dipakai hanya bila total biaya, termasuk keseimbangan zona, lebih baik — mis. data terlalu padat)
   const assignF = rnd => assign(rnd); // "Susun per zona" & "Sub-zona per shift" dihapus (Gandi 2026-11-27)
@@ -1002,7 +1059,8 @@ function* buildPlanCore(state, opts) {
   if (fairOn) fairLS(best);
   const pairMoved = pairPass(best);
   const pickMoved = 0;
-  return finish(best, mInit, { starts, rr, rrOk, cost: pairMoved || pickMoved ? solCost(best) : bestCost, mNoFair, TnoFair, pairMoved });
+  const rescued = rescue(best, true);
+  return finish(best, mInit, { starts, rr, rrOk, cost: pairMoved || pickMoved || rescued ? solCost(best) : bestCost, mNoFair, TnoFair, pairMoved, rescued });
 
   /* 7) Penjemputan ("Menaikkan barang", mis. PRODUKSI; selalu di akhir rit): bila total jarak hari itu sama saja
         (selisih ≤ 1 km), ikutkan ke rit yang store-nya paling dekat dengan titik jemput walau fairness memilih lain.
@@ -1143,6 +1201,8 @@ function* buildPlanCore(state, opts) {
         why = tr.some(r => r.ok) ? "rit kendaraan/shift itu sudah penuh (waktu atau kapasitas)" : [...new Set(tr.map(r => r.why).filter(Boolean))].join("; "); }
       reason = "Kunci " + [lv ? vehLabelE(lv) : k.kendaraanNama, k.shift ? "shift " + k.shift : ""].filter(Boolean).join(" · ") + " tidak bisa dipenuhi: " + (why || reason);
     }
+    const alt = rescueInfo[s.id + "|" + d];
+    if (alt && alt.length && !(k && (k.kendaraan || k.shift))) reason += "; hari lain yang bisa (" + alt.map(x => HARI[x]).join(", ") + ") juga sudah penuh";
     unserved.push({ day: d, store: s, reason });
   }));
   const trips = [];
