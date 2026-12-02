@@ -130,6 +130,7 @@ h2 .qhelp, h3 .qhelp { width: 19px; height: 19px; font-size: 12px; position: rel
 .qtipbox { position: fixed; z-index: 3000; max-width: min(340px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 8px; background: #17201d; color: #f4f2ee; font: 400 12.5px/1.45 var(--f-body); box-shadow: 0 6px 24px rgba(0,0,0,.25); text-transform: none; letter-spacing: 0; }
 .qtipbox b { color: #fff; } .qtipbox .hint { color: #cfd4d1; }
 .msg { font-size: 11px; margin-top: 3px; }
+.brow > .msg:empty { display: none; }
 .in.auto { background: transparent; border-color: transparent; color: var(--muted); cursor: default; }
 .in.auto:focus { border-color: transparent; }
 .msg.bad, .msg .bad { color: var(--bad); } .msg.ok { color: var(--ok); }

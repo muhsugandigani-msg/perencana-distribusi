@@ -135,7 +135,7 @@ function* weeksGen(state, opts) {
 function makeCtx(state, day) {
   const p = state.params, L = p.lalin;
   const breaks = (state.breaks[day] || []).map(b => [toMin(b.mulai), toMin(b.selesai)]).filter(b => b[0] != null && b[1] != null && b[1] > b[0]).sort((a, b) => a[0] - b[0]);
-  const peaks = (L.jamSibuk || []).map(j => [toMin(j.mulai), toMin(j.selesai), +j.faktor || 1]).filter(j => j[0] != null && j[1] != null);
+  const peaks = (L.jamSibuk || []).map(j => [toMin(j.mulai), toMin(j.selesai), +j.faktor > 0 ? +j.faktor : 1]).filter(j => j[0] != null && j[1] != null);
   const rate = Math.max(0.01, +p.rasioKgMenit || 30);
   const rateG = Math.max(0.01, +p.rasioGudangKgMenit || rate); // rasio loading/unloading di gudang (Gandi 2026-11-27: dibedakan dari store)
   const vDef = +p.kecepatan > 0 ? +p.kecepatan : 40; // kecepatan rata-rata kendaraan (Parameter, Gandi 2026-12-02); kendaraan boleh punya nilai sendiri
@@ -164,11 +164,11 @@ function makeCtx(state, day) {
     const h = hav(a, b);
     if (h < 1e-6) return { km: 0, min: 0 };
     let road = RT ? RT(a, b) : null;
-    if (road == null) road = h * (+L.faktorJalan || 1.65);
+    if (road == null) road = h * (+L.faktorJalan > 0 ? +L.faktorJalan : 1.65);
     let f;
-    if (h >= (+L.batasAntarKotaKm || 25)) f = +L.fAntarKota || 1;
+    if (h >= (+L.batasAntarKotaKm > 0 ? +L.batasAntarKotaKm : 25)) f = +L.fAntarKota > 0 ? +L.fAntarKota : 1;
     else {
-      f = +L.fDalamKota || 1;
+      f = +L.fDalamKota > 0 ? +L.fDalamKota : 1;
       if (t != null) { const tm = ((t % 1440) + 1440) % 1440; for (const [s, e, x] of peaks) if (tm >= s && tm < e) { f *= x; break; } }
     }
     return { km: road, min: road / Math.max(1, speed) * 60 * f };
@@ -187,7 +187,7 @@ function makeCtx(state, day) {
     if (pagiHariPertama && day === lastDay) { if (a.berlaku !== "shift1") acts.push(Object.assign({}, a, { waktu: "sebelum", berlaku: "lanjut", muatan: false })); }
     else acts.push(Object.assign({}, a, { waktu: "setelah" }));
   });
-  const H = (+p.jamShift || 8) * 60, start = toMin(p.jamMulai) ?? 480;
+  const H = (+p.jamShift > 0 ? +p.jamShift : 8) * 60, start = toMin(p.jamMulai) ?? 480;
   // Shift 1 habis untuk aktivitas khusus shift 1 (mis. pembersihan Senin) sehingga tidak ada rit yang muat:
   // kendaraan 2 shift langsung jalan di shift 2 sesudah shift 1 selesai; kendaraan 1 shift libur hari itu (Gandi 2026-11-26).
   let skip1 = false, s1end = null;
