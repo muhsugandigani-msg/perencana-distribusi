@@ -98,7 +98,7 @@ async function ghGetFile() { // -> {sha, data} | {sha:null} bila belum ada
   if ((r.status === 401 || r.status === 403) && ghToken()) { // repo publik: baca ulang tanpa token
     const h = ghHeaders(); delete h.Authorization;
     r = await fetch(url, { headers: h, cache: "no-store" });
-    if (r.ok && !ghTokenBad) { ghTokenBad = true; setTimeout(() => toast("Token GitHub di perangkat ini sudah tidak berlaku. Data bersama tetap dimuat, tetapi untuk menyimpan bersama pasang token baru di menu Data → Simpan bersama (GitHub).", 8000), 400); }
+    if (r.ok && !ghTokenBad) { ghTokenBad = true; setTimeout(() => toast("Token GitHub di perangkat ini kedaluwarsa. Data tetap dimuat; untuk menyimpan, pasang token baru di Data → Simpan bersama (GitHub).", 8000), 400); }
   } else if (r.ok) ghTokenBad = false;
   if (r.status === 404) return { sha: null, data: null };
   if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
@@ -143,7 +143,7 @@ async function loadShared(again) { // saat web dibuka (again = saat tab dibuka l
     let kept = ""; try { kept = localStorage.getItem(KEEP_LS) || ""; } catch (e) {}
     if (kept === f.sha) return; // sudah memilih "tetap pakai data perangkat ini" untuk versi data bersama ini
     const keep = () => { try { localStorage.setItem(KEEP_LS, f.sha); } catch (e) {} };
-    askConfirm(`Data di perangkat ini (disimpan ${esc(fmtAt(localAt))}) berbeda dengan data bersama (disimpan ${esc(fmtAt(at))}). Data bersama adalah yang dilihat semua perangkat. Pakai yang mana?`, ghToken()
+    askConfirm(`Data di perangkat ini (disimpan ${esc(fmtAt(localAt))}) berbeda dengan data bersama (disimpan ${esc(fmtAt(at))}). Pakai yang mana?`, ghToken()
       ? [["Pakai data bersama", () => applyShared({ sha: f.sha, data: f.data })], ["Kirim data perangkat ini ke data bersama", () => commitSave()], ["Tetap pakai data perangkat ini", keep]]
       : [["Pakai data bersama", () => applyShared({ sha: f.sha, data: f.data })], ["Tetap pakai data perangkat ini", keep]]);
   } catch (e) { shared.ok = false; console.warn("Data bersama GitHub tidak bisa dimuat", e); saveStatus(); sharedBanner(); }
@@ -154,8 +154,8 @@ function sharedBanner() { // data bersama tidak terjangkau (mis. dibuka sebagai 
   if (shared.ok !== false) { if (b) b.remove(); return; }
   if (!b) { b = document.createElement("div"); b.id = "sharedWarn"; b.className = "banner warn sharedwarn"; const h = document.querySelector("header.top"); if (h && h.parentNode) h.parentNode.insertBefore(b, h.nextSibling); else document.body.prepend(b); }
   const onPages = /github\.io$/.test(location.hostname);
-  b.innerHTML = onPages ? `<span>Data bersama tidak bisa dimuat (cek internet). Yang tampil adalah data terakhir di perangkat ini.</span> <button class="btn sm" type="button" id="sharedRetry">Coba lagi</button>`
-    : `<span>Versi ini tidak bisa membaca data bersama, jadi datanya bisa berbeda dengan perangkat lain. Buka link ini agar data sama di semua perangkat:</span> <a href="${PAGES_URL}" target="_blank" rel="noopener">${PAGES_URL.replace("https://", "")}</a>`;
+  b.innerHTML = onPages ? `<span>Data bersama gagal dimuat (cek internet). Yang tampil data perangkat ini.</span> <button class="btn sm" type="button" id="sharedRetry">Coba lagi</button>`
+    : `<span>Versi ini tidak bisa membaca data bersama. Buka link ini agar data sama di semua perangkat:</span> <a href="${PAGES_URL}" target="_blank" rel="noopener">${PAGES_URL.replace("https://", "")}</a>`;
   const r = document.getElementById("sharedRetry"); if (r) r.onclick = () => loadShared();
 }
 async function muatBersama() { // menu Data → Muat data bersama terbaru (paksa, menimpa data di perangkat ini)
@@ -180,7 +180,7 @@ function saveLocal(quiet) {
   if (put(lite)) { lastLocalNote = "cache garis rute dikosongkan, jarak jalan disimpan terpisah"; return true; }
   delete lite.savedPlan;
   if (put(lite)) { lastLocalNote = "plan tersimpan tidak ikut disimpan di browser (klik Buat Plan saat dibuka lagi)"; return true; }
-  if (!quiet) toast("Gagal menyimpan di browser: penyimpanan browser penuh atau diblokir (mis. mode penyamaran / pengaturan privasi).", 6000);
+  if (!quiet) toast("Gagal menyimpan: penyimpanan browser penuh atau diblokir.", 6000);
   return false;
 }
 // cache garis rute peta dibatasi agar tidak memenuhi penyimpanan browser
@@ -235,7 +235,7 @@ async function commitSave(force) {
   if (!ghToken()) {
     if (!okLocal) return false;
     shared.src = "lokal"; unsaved = false; saveStatus();
-    toast("Tersimpan di perangkat ini saja" + (lastLocalNote ? " (" + lastLocalNote + ")" : "") + ", perangkat lain belum melihatnya. Agar tersimpan untuk semua perangkat, pasang token di menu Data → Simpan bersama (GitHub).", 6500);
+    toast("Tersimpan di perangkat ini saja" + (lastLocalNote ? " (" + lastLocalNote + ")" : "") + ". Untuk semua perangkat, pasang token di Data → Simpan bersama (GitHub).", 6500);
     return true;
   }
   saving = true; saveStatus();
@@ -243,19 +243,19 @@ async function commitSave(force) {
     const cur = await ghGetFile();
     if (!force && cur.sha && cur.sha !== shared.sha) { saving = false; saveStatus(); ghConflict(cur); return false; }
     shared.sha = await ghPutFile(state, cur.sha); shared.at = state._savedAt; shared.ok = true; shared.src = "github"; markSynced(state._savedAt);
-    saving = false; unsaved = false; saveStatus(); toast("Tersimpan ke GitHub. Semua yang membuka link ini akan melihat data ini." + (okLocal ? "" : " (Penyimpanan browser penuh/diblokir, jadi data hanya tersimpan di GitHub.)"), okLocal ? 3500 : 6000);
+    saving = false; unsaved = false; saveStatus(); toast("Tersimpan ke GitHub untuk semua perangkat." + (okLocal ? "" : " (Browser penuh, hanya tersimpan di GitHub.)"), okLocal ? 3500 : 6000);
     return true;
   } catch (e) {
     saving = false; unsaved = true; shared.src = "lokal";
     if (e.status === 409 || e.status === 422) { try { const cur = await ghGetFile(); saveStatus(); ghConflict(cur); return false; } catch (e2) {} }
     saveStatus();
     const why = e.status === 401 ? "token tidak valid atau kedaluwarsa" : e.status === 403 || e.status === 404 ? "token tidak punya izin tulis (Contents: Read and write) ke repo ini" : "koneksi ke GitHub gagal";
-    toast((okLocal ? "Tersimpan di browser ini, tetapi gagal ke GitHub: " : "Gagal menyimpan: browser penuh/diblokir dan GitHub gagal (") + why + (okLocal ? "." : "). Gunakan menu Data → Simpan data input (JSON) untuk menyimpan salinan."), 7000);
+    toast((okLocal ? "Tersimpan di browser ini, tetapi gagal ke GitHub: " : "Gagal menyimpan: browser penuh/diblokir dan GitHub gagal (") + why + (okLocal ? "." : "). Coba lagi."), 7000);
     return false;
   }
 }
 function ghConflict(cur) {
-  askConfirm("Data di GitHub sudah diubah orang lain sejak Anda membukanya. Timpa dengan data Anda, atau muat data terbaru (perubahan Anda yang belum tersimpan akan hilang)?", [
+  askConfirm("Data di GitHub sudah berubah sejak dibuka. Timpa dengan data Anda, atau muat yang terbaru (perubahan Anda hilang)?", [
     ["Timpa dengan data saya", () => { shared.sha = cur.sha; commitSave(true); }],
     ["Muat data terbaru", () => { if (cur.data) applyShared(cur); else toast("Data di GitHub kosong."); }]
   ]);
@@ -472,19 +472,18 @@ function dirtyBanner() { return `<div class="banner warn" id="dirtyBanner" ${pla
 /* Parameter: pembagian tugas kendaraan (optimasi mendalam) */
 const FAIR_K = [["rit", "Jumlah shift (rit)"], ["toko", "Jumlah toko dikunjungi"], ["jam", "Jam kerja"], ["kg", "Total muatan"], ["km", "Jarak tempuh"], ["s2", "Jumlah Shift 2 (pulang malam)"]];
 function tugasCard(p) {
-  const F = p.fairness, PS = p.prioritasSolar;
+  const F = p.fairness;
   const lvl = (k, v) => `<select class="in" data-k="${k}" style="max-width:150px">${[["ringan", "Ringan"], ["sedang", "Sedang"], ["kuat", "Kuat"]].map(([a, b]) => `<option value="${a}" ${v === a ? "selected" : ""}>${b}</option>`).join("")}</select>`;
-  const nB = state.vehicles.filter(v => v.aktif !== false && v.bbm === "Bensin").length, nS = state.vehicles.filter(v => v.aktif !== false && v.bbm !== "Bensin").length;
   return `<div class="card pad" style="display:grid;gap:14px;align-content:start">
       <h3>Pembagian tugas kendaraan</h3>
       <div class="field"><label class="chk"><input type="checkbox" data-k="params.optimasiMendalam" ${p.optimasiMendalam !== false ? "checked" : ""}> <b>Optimasi</b></label>
         <label style="display:flex;gap:8px;align-items:center;margin-top:6px">Tingkat <select class="in" data-k="params.tingkatOptimasi" style="max-width:150px">${[["rendah", "Rendah"], ["sedang", "Sedang"], ["tinggi", "Tinggi"]].map(([a, b]) => `<option value="${a}" ${(p.tingkatOptimasi || "sedang") === a ? "selected" : ""}>${b}</option>`).join("")}</select></label>
-        <p class="hint help">Setelah plan cepat tampil, mesin mencoba lebih banyak variasi awal (multi-start), memindah store antar hari di tiap variasi, lalu "bongkar &amp; susun ulang" sekelompok store berdekatan berulang kali; plan diganti otomatis bila ditemukan yang lebih efisien. Semua aturan (kapasitas, jam, radius) tetap dipatuhi. Makin tinggi tingkatnya, makin teliti tapi makin lama: <b>Rendah</b> ±10–20 detik, <b>Sedang</b> ±20–40 detik, <b>Tinggi</b> ±40–80 detik (tergantung jumlah store &amp; kecepatan komputer). Hasil selalu sama bila data sama.</p></div>
+        <p class="hint help">Setelah plan cepat tampil, mesin mencari susunan yang lebih hemat. Aturan tetap dipatuhi. Lama proses: <b>Rendah</b> ±10–20 dtk, <b>Sedang</b> ±20–40 dtk, <b>Tinggi</b> ±40–80 dtk. Data sama = hasil sama.</p></div>
       <div class="field"><label class="chk"><input type="checkbox" data-k="params.ritRapat.aktif" ${p.ritRapat && p.ritRapat.aktif ? "checked" : ""}> <b>Rit rapat</b></label>
-        <p class="hint help">Store dalam satu rit diusahakan berdekatan: setiap perpindahan antar store yang lebih jauh dari batas ini diberi biaya tambahan, jadi mesin lebih memilih menggabungkan store yang dekat. Perjalanan gudang → store pertama dan store terakhir → gudang tidak dihitung.</p>
+        <p class="hint help">Store dalam satu rit diusahakan berdekatan. Jarak antar store di atas batas ini dihindari. Jarak dari/ke gudang tidak dihitung.</p>
         <label style="display:flex;gap:8px;align-items:center;margin-top:6px">Batas <input class="in num" type="number" min="1" step="0.5" data-t="num" data-k="params.ritRapat.km" value="${(p.ritRapat && p.ritRapat.km) || 5}" style="max-width:80px"> km antar store</label></div>
       <div class="field"><label class="chk"><input type="checkbox" data-k="params.fairness.aktif" ${F.aktif ? "checked" : ""}> <b>Fairness</b></label>
-        <p class="hint help">Tugas dibagi merata ke setiap kendaraan, dan antara shift 1 dan shift 2 pada kendaraan 2 shift. Store dipindah antar kendaraan/shift di hari yang sama bila beban jadi lebih rata, walau total km sedikit naik.</p>
+        <p class="hint help">Tugas dibagi merata antar kendaraan dan antar shift. Total km bisa sedikit naik.</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:6px">
           <label style="display:flex;gap:8px;align-items:center">Tingkat ${lvl("params.fairness.tingkat", F.tingkat || "sedang")}</label>
           <label class="chk"><input type="checkbox" data-k="params.fairness.jam" ${F.jam !== false ? "checked" : ""}> Waktu (jam kerja)</label>
@@ -493,7 +492,7 @@ function tugasCard(p) {
           <label class="chk"><input type="checkbox" data-k="params.fairness.antarShift" ${F.antarShift !== false ? "checked" : ""}> Merata antar shift</label>
           <label class="chk"><input type="checkbox" data-k="params.fairness.muatan" ${F.muatan !== false ? "checked" : ""}> Muatan antar shift</label>
         </div>
-        <p class="hint help">Antar shift dibandingkan rata-rata per hari (hari yang shift 1-nya habis untuk pembersihan tidak dihitung untuk shift 1). Pemerataan tetap dibatasi kapasitas, jumlah shift, dan jam kerja tiap kendaraan.</p></div>
+        <p class="hint help">Antar shift dibandingkan per hari (hari pembersihan tidak dihitung untuk shift 1). Kapasitas dan jam kerja tetap dipatuhi.</p></div>
     </div>`;
 }
 
@@ -523,16 +522,15 @@ function renderKendaraan() {
     <td><input class="in num" type="number" min="1" max="4" step="1" data-t="num" data-k="vehicles.${i}.maksShift" value="${v.maksShift ?? 1}" style="min-width:60px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksKmRit" value="${v.maksKmRit ?? ""}" placeholder="bebas" style="min-width:80px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksRadiusKm" value="${v.maksRadiusKm ?? ""}" placeholder="bebas" style="min-width:80px"></td>
-    <td><select class="in" data-k="vehicles.${i}.bbm" style="min-width:100px">${["Solar", "Bensin"].map(b => `<option ${v.bbm === b ? "selected" : ""}>${b}</option>`).join("")}</select></td>
     <td>${hariAktifCell(v, i)}</td>
     <td><div class="mvbtns"><button class="btn icon sm" type="button" data-mv="vehicles|${i}|-1" aria-label="Pindah ke atas" title="Pindah ke atas" ${i === 0 ? "disabled" : ""}>▲</button><button class="btn icon sm" type="button" data-mv="vehicles|${i}|1" aria-label="Pindah ke bawah" title="Pindah ke bawah" ${i === state.vehicles.length - 1 ? "disabled" : ""}>▼</button><button class="btn icon" type="button" data-del="vehicles|${i}" aria-label="Hapus">✕</button></div></td></tr>`).join("");
   const totCap = state.vehicles.filter(v => v.aktif !== false).reduce((a, v) => a + (+v.kapasitasKg || 0), 0);
-  el.innerHTML = `<div class="head"><div><h2>1 · Data Kendaraan</h2><p class="help">Jenis, plat, kapasitas muatan (kg, otomatis dikonversi ke ton), dan kecepatan rata-rata. <b>Maks shift/hari</b> = berapa rit (shift) yang boleh dijalankan unit ini dalam sehari. <b>Maks km/rit</b> dan <b>Maks radius</b> (km jalan dari gudang) membatasi kendaraan ke rute pendek, misalnya pickup agar hemat BBM. Kosongkan bila tanpa batas. <b>Hari aktif distribusi</b> = hari unit ini boleh dijadwalkan (mis. servis tiap Rabu); default semua hari.</p></div>
+  el.innerHTML = `<div class="head"><div><h2>1 · Data Kendaraan</h2><p class="help"><b>Maks shift/hari</b> = jumlah rit per hari. <b>Maks km/rit</b> dan <b>Maks radius</b> membatasi jarak rute; kosong = bebas. <b>Hari aktif</b> = hari unit boleh dijadwalkan.</p></div>
     <button class="btn" type="button" id="addV">＋ Tambah kendaraan</button></div>
     <div class="card tbl-wrap lock"><table>
-    <thead><tr><th>Aktif</th><th>Jenis kendaraan</th><th>Nomor plat</th><th class="num">Kapasitas (kg)</th><th class="num">Kecepatan (km/jam)</th><th class="num">Maks shift/hari</th><th class="num" title="Total km jalan pulang-pergi dalam satu rit. Kosong = tanpa batas">Maks km/rit</th><th class="num" title="Hanya store dalam jarak jalan ini dari gudang. Kosong = tanpa batas">Maks radius (km)</th><th title="Jenis bahan bakar kendaraan (informasi, tidak memengaruhi pembagian tugas)">Bahan bakar</th><th title="Hari kendaraan ini boleh dijadwalkan distribusi. Default semua hari.">Hari aktif distribusi</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="11" class="empty">Belum ada kendaraan. Klik "Tambah kendaraan".</td></tr>`}</tbody></table></div>
-    <p class="hint">Total kapasitas armada aktif: <b>${fmtNum(totCap)} kg (${ton(totCap)})</b> per rit. Kecepatan dipakai sebagai dasar, lalu disesuaikan dengan faktor macet di tab Parameter.</p>
+    <thead><tr><th>Aktif</th><th>Jenis kendaraan</th><th>Nomor plat</th><th class="num">Kapasitas (kg)</th><th class="num">Kecepatan (km/jam)</th><th class="num">Maks shift/hari</th><th class="num" title="Total km pulang-pergi per rit. Kosong = bebas">Maks km/rit</th><th class="num" title="Maks jarak jalan store dari gudang. Kosong = bebas">Maks radius (km)</th><th title="Hari kendaraan boleh dijadwalkan">Hari aktif distribusi</th><th></th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="10" class="empty">Belum ada kendaraan. Klik "Tambah kendaraan".</td></tr>`}</tbody></table></div>
+    <p class="hint">Total kapasitas armada aktif: <b>${fmtNum(totCap)} kg (${ton(totCap)})</b> per rit.</p>
     <datalist id="jenisList">${JENIS.map(j => `<option value="${j}">`).join("")}</datalist>`;
   $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Pickup", plat: "", kapasitasKg: 1000, kecepatan: 40, maksShift: 1, bbm: "Solar" }); save(); renderKendaraan(); };
 }
@@ -556,7 +554,7 @@ function frekOptions(v) {
 function mingguSel(s, i) { // minggu kirim untuk store 1x per 2–5 minggu
   const N = periodeOf(s); if (N < 2) return "";
   const auto = weekCache.meta && weekCache.meta.off[s.id] != null ? " (" + (weekCache.meta.off[s.id] + 1) + ")" : "";
-  return `<div class="row" style="gap:6px;margin-top:4px"><span class="hint">Minggu ke</span><select class="in" data-k="stores.${i}.mingguKe" data-t="num" style="max-width:110px" title="Minggu pertama pengiriman dalam siklus ${N} minggu. Otomatis = dibagi rata agar beban tiap minggu seimbang."><option value="" ${!s.mingguKe ? "selected" : ""}>Otomatis${auto}</option>${Array.from({ length: N }, (_, k) => `<option value="${k + 1}" ${+s.mingguKe === k + 1 ? "selected" : ""}>${k + 1}</option>`).join("")}</select></div>`;
+  return `<div class="row" style="gap:6px;margin-top:4px"><span class="hint">Minggu ke</span><select class="in" data-k="stores.${i}.mingguKe" data-t="num" style="max-width:110px" title="Minggu kirim pertama dalam siklus ${N} minggu"><option value="" ${!s.mingguKe ? "selected" : ""}>Otomatis${auto}</option>${Array.from({ length: N }, (_, k) => `<option value="${k + 1}" ${+s.mingguKe === k + 1 ? "selected" : ""}>${k + 1}</option>`).join("")}</select></div>`;
 }
 function opsNote(s) {
   const n = (s.hariOperasi || []).filter(d => state.params.hari[d]).length, f = Math.round(+s.frek || 0);
@@ -632,26 +630,26 @@ function renderStore() {
     <td><select class="in" data-k="stores.${i}.antaran" data-rerender="1" style="min-width:96px"><option ${!origin ? "selected" : ""}>Tujuan</option><option ${origin ? "selected" : ""}>Origin</option></select></td>
     <td><select class="in" data-k="stores.${i}.loading" ${origin ? "disabled" : ""} style="min-width:150px"><option value="Menurunkan" ${s.loading !== "Menaikkan" ? "selected" : ""}>Menurunkan barang</option><option value="Menaikkan" ${s.loading === "Menaikkan" ? "selected" : ""}>Menaikkan barang</option></select></td>
     <td>${origin ? '<span class="off">gudang</span>' : `<div class="days">${HARI3.map((h, d) => `<button type="button" class="dchip ${s.hariOperasi.includes(d) ? "on" : ""}" data-mode="list" data-chip="stores.${i}.hariOperasi|${d}" title="${HARI[d]}${state.params.hari[d] ? "" : " (bukan hari distribusi)"}" ${state.params.hari[d] ? "" : "disabled"}>${h}</button>`).join("")}</div><div class="msg" id="op${i}">${opsNote(s)}</div>`}</td>
-    <td>${origin ? '<span class="off">–</span>' : `<select class="in" data-k="stores.${i}.prioritas" style="min-width:96px" title="Bila armada tidak cukup, store prioritas tinggi dilayani lebih dulu">${["Tinggi", "Normal", "Rendah"].map(o => `<option ${(s.prioritas || "Normal") === o ? "selected" : ""}>${o}</option>`).join("")}</select>`}</td>
+    <td>${origin ? '<span class="off">–</span>' : `<select class="in" data-k="stores.${i}.prioritas" style="min-width:96px" title="Bila armada kurang, prioritas Tinggi dilayani dulu">${["Tinggi", "Normal", "Rendah"].map(o => `<option ${(s.prioritas || "Normal") === o ? "selected" : ""}>${o}</option>`).join("")}</select>`}</td>
     <td>${origin ? '<span class="off">–</span>' : aksesCell(s, i)}</td>
     <td><div class="mvbtns"><button class="btn icon sm" type="button" data-mv="stores|${i}|-1" aria-label="Pindah ke atas" title="Pindah ke atas" ${i === 0 ? "disabled" : ""}>▲</button><button class="btn icon sm" type="button" data-mv="stores|${i}|1" aria-label="Pindah ke bawah" title="Pindah ke bawah" ${i === state.stores.length - 1 ? "disabled" : ""}>▼</button><button class="btn icon" type="button" data-del="stores|${i}" aria-label="Hapus">✕</button></div></td></tr>`;
   }).join("");
   const act = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin");
   const wk = act.reduce((a, s) => a + (+s.beratKg || 0) * (+s.frek || 0), 0);
   const nOrigin = state.stores.filter(s => s.aktif !== false && s.antaran === "Origin").length;
-  el.innerHTML = `<div class="head"><div><h2>2 · Data Store</h2><p class="help">Tempel link Google Maps: alamat, kota/kabupaten, latitude, dan longitude terisi otomatis. Satu baris <b>Origin</b> = gudang asal.</p><details class="help"><summary>Petunjuk kolom</summary>Jenis Antaran <b>Origin</b> = gudang asal (titik berangkat &amp; kembali). Loading <b>Menaikkan barang</b> (mis. ambil dari PRODUKSI) selalu jadi titik terakhir rit. <b>Frekuensi kirim</b> (1x–7x seminggu, atau 1x per 2/3/4/5 minggu) menentukan berapa kali store dikunjungi. Untuk 1x per 2–5 minggu, plan dibuat per minggu dalam satu siklus dan minggu kirimnya dibagi rata otomatis (bisa dikunci di "Minggu ke"); harinya dibagi rata otomatis (mis. 2x = Senin &amp; Kamis, 3x = Senin, Rabu, Jumat) sambil menyeimbangkan beban armada. <b>Hari beroperasi</b> = hari store buka/menerima kiriman; store hanya diantar di hari yang aktif (hitam). Hari kirim dipilih otomatis di antara hari aktif sesuai frekuensi, mis. aktif Sen–Jum dengan 2x seminggu = Senin &amp; Kamis. <b>Akses kendaraan</b> = jenis kendaraan yang boleh masuk ke store (mis. jalan sempit hanya Pickup). Default <b>Semua</b>; pilihannya otomatis mengikuti jenis kendaraan di tab Kendaraan. <b>Prioritas</b> = bila armada tidak cukup, store Tinggi dilayani lebih dulu dan store Rendah yang pertama dilepas.</details></div>
+  el.innerHTML = `<div class="head"><div><h2>2 · Data Store</h2><p class="help">Tempel link Google Maps, alamat dan koordinat terisi otomatis. Baris <b>Origin</b> = gudang.</p><details class="help"><summary>Petunjuk kolom</summary><b>Menaikkan barang</b> (mis. PRODUKSI) selalu titik terakhir rit. <b>Frekuensi</b> = berapa kali dikirim; hari dan minggu kirim dibagi rata otomatis (minggu bisa dikunci di "Minggu ke"). <b>Hari beroperasi</b> = hari store menerima kiriman (hitam = aktif). <b>Akses kendaraan</b> = jenis kendaraan yang boleh masuk. <b>Prioritas</b> Tinggi dilayani dulu bila armada kurang.</details></div>
     <input class="in" id="storeSearch" placeholder="Cari store…" value="${esc(storeFilter)}" style="max-width:200px;padding:9px">
     <button class="btn" type="button" id="geoAll" title="Isi alamat semua store dari koordinatnya">⟳ Isi alamat otomatis</button>
     </div>
     <div class="addways">
-      <div class="card way"><div><b>Cara 1 · Manual</b><span class="hint help">Tambah satu baris, lalu isi nama dan tempel link titik maps.</span></div><button class="btn primary" type="button" id="addS">＋ Tambah store</button></div>
-      <div class="card way"><div><b>Cara 2 · Upload Excel</b><span class="hint help">Nama sama = diperbarui, nama baru = ditambah, store lain tetap ada.</span>${lastImport ? `<span class="imp ok">✓ ${esc(lastImport)}</span>` : ""}</div><div class="btns"><button class="btn" type="button" id="tplS">⤓ Unduh template</button><button class="btn primary" type="button" id="upS">⤒ Upload Excel</button></div></div>
+      <div class="card way"><div><b>Cara 1 · Manual</b><span class="hint help">Isi nama dan tempel link Maps.</span></div><button class="btn primary" type="button" id="addS">＋ Tambah store</button></div>
+      <div class="card way"><div><b>Cara 2 · Upload Excel</b><span class="hint help">Nama sama diperbarui, nama baru ditambah.</span>${lastImport ? `<span class="imp ok">✓ ${esc(lastImport)}</span>` : ""}</div><div class="btns"><button class="btn" type="button" id="tplS">⤓ Unduh template</button><button class="btn primary" type="button" id="upS">⤒ Upload Excel</button></div></div>
     </div>
     ${nOrigin === 0 ? `<div class="banner bad"><b>Belum ada Origin.</b> Tandai gudang dengan Jenis Antaran "Origin".</div>` : nOrigin > 1 ? `<div class="banner warn">Ada ${nOrigin} titik Origin aktif. Yang dipakai hanya yang paling atas.</div>` : ""}
     <div class="card tbl-wrap lock pin2"><table>
-    <thead><tr><th>Aktif</th><th>Nama store</th><th>Alamat</th><th>Kota/Kabupaten</th><th>Link titik Maps</th><th class="num">Latitude</th><th class="num">Longitude</th><th>Buka</th><th>Tutup</th><th class="num">Berat (kg)</th><th>Frekuensi kirim</th><th title="Hari kirim yang dibentuk otomatis saat Buat Plan">Jadwal hasil plan</th><th>Antaran</th><th>Jenis loading</th><th title="Hari store buka/menerima kiriman. Store hanya diantar di hari yang aktif.">Hari beroperasi</th><th title="Bila armada tidak cukup, store prioritas tinggi dilayani lebih dulu; prioritas rendah yang pertama dilepas.">Prioritas</th><th title="Jenis kendaraan yang boleh melayani store ini. Semua = tanpa batasan. Pilihan mengikuti jenis kendaraan di tab Kendaraan.">Akses kendaraan</th><th></th></tr></thead>
+    <thead><tr><th>Aktif</th><th>Nama store</th><th>Alamat</th><th>Kota/Kabupaten</th><th>Link titik Maps</th><th class="num">Latitude</th><th class="num">Longitude</th><th>Buka</th><th>Tutup</th><th class="num">Berat (kg)</th><th>Frekuensi kirim</th><th title="Hari kirim yang dibentuk otomatis saat Buat Plan">Jadwal hasil plan</th><th>Antaran</th><th>Jenis loading</th><th title="Hari store menerima kiriman">Hari beroperasi</th><th title="Bila armada kurang, prioritas Tinggi dilayani dulu">Prioritas</th><th title="Jenis kendaraan yang boleh melayani store ini">Akses kendaraan</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="18" class="empty">Tidak ada store.</td></tr>`}</tbody></table></div>
-    <p class="hint">${act.length} store tujuan aktif · total muatan per minggu <b>${fmtNum(wk)} kg (${ton(wk)})</b>. Link pendek (maps.app.goo.gl) tidak bisa dibaca langsung: buka dulu di browser lalu salin URL lengkapnya, atau isi latitude/longitude manual. Untuk banyak store sekaligus, pakai <b>Cara 2 · Upload Excel</b> di atas.</p>`;
+    <p class="hint">${act.length} store tujuan aktif · total muatan per minggu <b>${fmtNum(wk)} kg (${ton(wk)})</b>. Link pendek (maps.app.goo.gl) tidak terbaca: buka dulu, lalu salin URL lengkapnya.</p>`;
   $("#tplS").onclick = storeTemplate;
   $("#upS").onclick = () => { if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat."); $("#fileStore").click(); };
   $("#addS").onclick = () => { state.stores.push({ id: uid("s"), aktif: true, nama: "Store baru", alamat: "", link: "", lat: null, lng: null, buka: "08:00", tutup: "21:00", beratKg: 500, frek: 1, antaran: "Tujuan", loading: "Menurunkan", hariOperasi: [0, 1, 2, 3, 4, 5, 6] }); storeFilter = ""; save(); renderStore(); };
@@ -675,11 +673,11 @@ function renderIstirahat() {
       ${rows || '<span class="off">Tanpa jam istirahat</span>'}
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" data-addb="${d}">＋ Tambah istirahat</button><button class="btn sm ghost" type="button" data-copyb="${d}">Salin ke semua hari</button></div></div>`;
   }).join("");
-  el.innerHTML = `<div class="head"><div><h2>3 · Hari Distribusi &amp; Jam Istirahat</h2><p class="help">Selama jam istirahat tidak ada loading, perjalanan, maupun bongkar/muat; aktivitas berhenti lalu dilanjutkan setelahnya. Tiap hari bisa punya jam istirahat berbeda (mis. Jumat istirahat siang lebih panjang).</p></div></div>
+  el.innerHTML = `<div class="head"><div><h2>3 · Hari Distribusi &amp; Jam Istirahat</h2><p class="help">Saat istirahat semua kegiatan berhenti, lalu dilanjutkan. Jam istirahat bisa beda tiap hari.</p></div></div>
     <div class="card pad" style="display:grid;gap:14px;align-content:start">
       <h3>Hari distribusi</h3>
       <div class="days" style="flex-wrap:wrap;gap:6px">${HARI.map((h, d) => `<button type="button" class="dchip big ${state.params.hari[d] ? "on" : ""}" data-chip="params.hari|${d}" data-rerender="1">${h}</button>`).join("")}</div>
-      <span class="hint help">Hari yang tidak dipilih dianggap libur (contoh: Minggu). Frekuensi antar store dibagi rata ke hari yang dipilih.</span>
+      <span class="hint help">Hari yang tidak dipilih = libur.</span>
     </div>
     <div class="grid3">${cards}</div>`;
   el.querySelectorAll("[data-addb]").forEach(b => b.onclick = () => { const arr = state.breaks[+b.dataset.addb]; const last = arr.reduce((m, x) => Math.max(m, toMin(x.selesai) ?? 0), 0); const st = arr.length ? Math.min(last + 60, 23 * 60) : 720; arr.push({ mulai: fmtJam(st), selesai: fmtJam(Math.min(st + 30, 1439)) }); save(); renderIstirahat(); });
@@ -699,16 +697,16 @@ function renderParameter() {
     <td><button class="btn icon" type="button" data-del="params.aktivitas|${i}" aria-label="Hapus">✕</button></td></tr>`).join("");
   const peaks = L.jamSibuk.map((j, i) => `<div class="brow" style="grid-template-columns:1fr auto 1fr 80px auto"><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.mulai" value="${esc(j.mulai)}"><span class="hint">s/d</span><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.selesai" value="${esc(j.selesai)}"><input class="in num" type="number" step="0.05" min="1" data-t="num" data-k="params.lalin.jamSibuk.${i}.faktor" value="${j.faktor}" title="Faktor pengali waktu"><button class="btn icon" type="button" data-del="params.lalin.jamSibuk|${i}" aria-label="Hapus">✕</button></div>`).join("");
   const num = (k, v, step = "0.05", extra = "") => `<input class="in num" type="number" step="${step}" data-t="num" data-k="${k}" value="${v ?? ""}" ${extra}>`;
-  el.innerHTML = `<div class="head"><div><h2>4 · Parameter</h2><p class="help">Aturan shift, aktivitas harian, dan kecepatan bongkar/muat.</p></div></div>
+  el.innerHTML = `<div class="head"><div><h2>4 · Parameter</h2><p class="help">Aturan shift, aktivitas, dan bongkar/muat.</p></div></div>
   <div class="grid2">
     ${tugasCard(p)}
     <div class="card pad" style="display:grid;gap:14px;align-content:start">
       <h3>Shift &amp; waktu</h3>
-      <div class="field"><label for="pShift">Jam kerja per shift (termasuk loading &amp; istirahat)</label><div class="row"><input id="pShift" class="in num" type="number" min="1" max="16" step="0.5" data-t="num" data-k="params.jamShift" value="${p.jamShift}" style="max-width:110px"><span>jam</span></div><span class="hint help">Dihitung dari aktivitas pertama yang "masuk jam shift" sampai kendaraan kembali ke gudang, termasuk aktivitas "setelah kembali" yang dicentang masuk jam shift.</span></div>
+      <div class="field"><label for="pShift">Jam kerja per shift (termasuk loading &amp; istirahat)</label><div class="row"><input id="pShift" class="in num" type="number" min="1" max="16" step="0.5" data-t="num" data-k="params.jamShift" value="${p.jamShift}" style="max-width:110px"><span>jam</span></div><span class="hint help">Dari aktivitas pertama yang masuk jam shift sampai kembali ke gudang.</span></div>
       <div class="field"><label for="pMulai">Jam mulai aktivitas</label><input id="pMulai" class="in mono" type="time" data-k="params.jamMulai" value="${esc(p.jamMulai)}" style="max-width:130px"></div>
-      <div class="field" ${p.aktivitas.some(a => a.waktu === "setelah") ? "" : "hidden"}><label for="pHari1">Hari distribusi pertama dalam minggu (untuk aktivitas "setelah kembali")</label><select id="pHari1" class="in" data-k="params.loadingHariPertama" style="max-width:480px"><option value="malam" ${p.loadingHariPertama !== "pagi" ? "selected" : ""}>Disiapkan di akhir hari terakhir minggu lalu (mis. Sabtu sore)</option><option value="pagi" ${p.loadingHariPertama === "pagi" ? "selected" : ""}>Dilakukan pagi hari, sebelum berangkat</option></select><span class="hint help">Jika pilih pagi hari, hari distribusi terakhir (mis. Sabtu) tidak perlu loading sore untuk esok hari.</span></div>
-      <div class="field"><label for="pRasio">Rasio waktu loading/unloading store</label><div class="row"><input id="pRasio" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioKgMenit" value="${p.rasioKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Menurunkan / menaikkan barang di store. Contoh: 900 kg ÷ ${p.rasioKgMenit || 30} = ${fmtNum(900 / (p.rasioKgMenit || 30))} menit.</span></div>
-      <div class="field"><label for="pRasioG">Rasio waktu loading/unloading gudang</label><div class="row"><input id="pRasioG" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioGudangKgMenit" value="${p.rasioGudangKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Menaikkan barang di gudang sebelum berangkat (muatan store tujuan di rit itu), dan menurunkan barang di gudang setelah pulang (barang yang dinaikkan di store, mis. PRODUKSI). Contoh: 900 kg ÷ ${p.rasioGudangKgMenit || 30} = ${fmtNum(900 / (p.rasioGudangKgMenit || 30))} menit.</span></div>
+      <div class="field" ${p.aktivitas.some(a => a.waktu === "setelah") ? "" : "hidden"}><label for="pHari1">Hari distribusi pertama dalam minggu (untuk aktivitas "setelah kembali")</label><select id="pHari1" class="in" data-k="params.loadingHariPertama" style="max-width:480px"><option value="malam" ${p.loadingHariPertama !== "pagi" ? "selected" : ""}>Disiapkan di akhir hari terakhir minggu lalu (mis. Sabtu sore)</option><option value="pagi" ${p.loadingHariPertama === "pagi" ? "selected" : ""}>Dilakukan pagi hari, sebelum berangkat</option></select><span class="hint help">Pilih pagi bila hari terakhir (mis. Sabtu) tidak perlu loading sore.</span></div>
+      <div class="field"><label for="pRasio">Rasio waktu loading/unloading store</label><div class="row"><input id="pRasio" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioKgMenit" value="${p.rasioKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Bongkar/muat di store. Contoh: 900 kg ÷ ${p.rasioKgMenit || 30} = ${fmtNum(900 / (p.rasioKgMenit || 30))} menit.</span></div>
+      <div class="field"><label for="pRasioG">Rasio waktu loading/unloading gudang</label><div class="row"><input id="pRasioG" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioGudangKgMenit" value="${p.rasioGudangKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Naikkan barang sebelum berangkat dan turunkan barang (mis. PRODUKSI) setelah pulang. Contoh: 900 kg ÷ ${p.rasioGudangKgMenit || 30} = ${fmtNum(900 / (p.rasioGudangKgMenit || 30))} menit.</span></div>
     </div>
   </div>
   <div class="card pad" style="display:grid;gap:12px">
@@ -721,27 +719,27 @@ function renderParameter() {
         <div><span class="hint">Latitude</span><input class="in mono" id="gLat" data-gate="lat" value="${(() => { const g = parseKoordinat(p.titikGudang); return g && g.lat != null ? g.lat : ""; })()}" placeholder="-5.10"></div>
         <div><span class="hint">Longitude</span><input class="in mono" id="gLng" data-gate="lng" value="${(() => { const g = parseKoordinat(p.titikGudang); return g && g.lat != null ? g.lng : ""; })()}" placeholder="119.48"></div>
       </div>
-      <p class="hint help">Semua rit berangkat dari gudang lewat titik ini dan pulang lewat titik ini juga (mis. simpang masuk jalan lingkar barat). Tempel link Maps, atau isi latitude &amp; longitude; alamat dan kota terisi otomatis. Kosongkan bila kendaraan bebas lewat jalan mana saja.</p><span id="gMsg" class="msg">${(() => { const g = parseKoordinat(p.titikGudang); return !p.titikGudang ? "" : g && g.lat != null ? "" : g && g.short ? "Link pendek (maps.app.goo.gl) tidak bisa dibaca; buka link lalu salin alamat lengkapnya, atau isi latitude &amp; longitude." : "Koordinat tidak terbaca dari link."; })()}</span></div>
+      <p class="hint help">Semua rit keluar dan masuk gudang lewat titik ini. Kosongkan bila bebas.</p><span id="gMsg" class="msg">${(() => { const g = parseKoordinat(p.titikGudang); return !p.titikGudang ? "" : g && g.lat != null ? "" : g && g.short ? "Link pendek tidak terbaca: buka dulu, lalu salin URL lengkapnya, atau isi koordinat." : "Koordinat tidak terbaca dari link."; })()}</span></div>
   </div>
   <div class="card pad" style="display:grid;gap:12px">
-    <div class="head"><div><h3>Jalan yang diblok</h3><p class="hint help" style="margin-top:4px">Rute di peta tidak akan melewati jalan-jalan ini. Tulis nama jalan seperti di peta (contoh: <b>Tol Reformasi</b>, <b>Ir. Sutami</b>, <b>Jalan Andi Pangeran Pettarani</b>); cukup sebagian nama yang khas. Hitungan waktu plan memakai model jarak tanpa tol di Lalu lintas &amp; jalan.</p></div></div>
+    <div class="head"><div><h3>Jalan yang diblok</h3><p class="hint help" style="margin-top:4px">Rute tidak melewati jalan ini. Cukup tulis sebagian nama, mis. <b>Tol Reformasi</b>.</p></div></div>
     <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-k="params.jalanBlok.semuaTol" ${p.jalanBlok.semuaTol !== false ? "checked" : ""}> <span><b>Blok semua jalan tol</b> <span class="hint">(Tol Reformasi, Tol Ir. Sutami, Tol Pelabuhan, dan tol lain)</span></span></label>
     <div style="display:grid;gap:6px">${p.jalanBlok.daftar.map((j, i) => `<div class="brow" style="grid-template-columns:auto minmax(0,1fr) auto"><input type="checkbox" data-k="params.jalanBlok.daftar.${i}.aktif" ${j.aktif !== false ? "checked" : ""} aria-label="Aktif"><input class="in" data-k="params.jalanBlok.daftar.${i}.nama" value="${esc(j.nama || "")}" placeholder="Nama jalan, mis. Tol Reformasi"><button class="btn icon" type="button" data-del="params.jalanBlok.daftar|${i}" aria-label="Hapus">✕</button></div>`).join("") || '<span class="off">Belum ada jalan yang diblok.</span>'}</div>
     <div><button class="btn" type="button" id="addJB">＋ Tambah jalan</button></div>
   </div>
   <div class="card">
-    <div class="head" style="padding:14px 16px 0"><div><h3>Aktivitas per hari</h3><p class="hint help" style="margin-top:4px">Contoh: pembersihan, antri BBM 60 menit. <b>Menaikkan barang di gudang</b> (sebelum berangkat) dan <b>menurunkan barang di gudang</b> (setelah pulang, untuk barang yang dinaikkan di store) dibuat otomatis tiap rit: durasi = total muatan rit ÷ rasio waktu loading/unloading, masuk jam shift. Aktivitas <b>sebelum berangkat</b> dijalankan berurutan sebelum rit; yang <b>tidak</b> masuk jam shift dijalankan lebih dulu (mis. pembersihan Senin pagi) dan menggeser jam mulai shift. Aktivitas <b>setelah kembali ke gudang</b> (mis. persiapan untuk esok hari) dijalankan begitu kendaraan pulang dari rit dan menyiapkan rit berikutnya, jadi tidak perlu dilakukan lagi pagi harinya.</p></div><button class="btn" type="button" id="addA">＋ Tambah aktivitas</button></div>
-    <div class="tbl-wrap lock"><table><thead><tr><th>Jenis aktivitas</th><th class="num">Durasi (menit)</th><th>Hari</th><th title="Setelah kembali = disiapkan untuk rit berikutnya (shift berikutnya atau esok hari)">Waktu pelaksanaan</th><th>Berlaku</th><th>Masuk jam shift</th><th></th></tr></thead><tbody>${acts || `<tr><td colspan="7" class="empty">Belum ada aktivitas.</td></tr>`}</tbody></table></div>
+    <div class="head" style="padding:14px 16px 0"><div><h3>Aktivitas per hari</h3><p class="hint help" style="margin-top:4px">Mis. pembersihan, antri BBM. Naik/turun barang di gudang dihitung otomatis dari muatan. Aktivitas yang tidak masuk jam shift dijalankan lebih dulu dan menggeser jam mulai.</p></div><button class="btn" type="button" id="addA">＋ Tambah aktivitas</button></div>
+    <div class="tbl-wrap lock"><table><thead><tr><th>Jenis aktivitas</th><th class="num">Durasi (menit)</th><th>Hari</th><th title="Setelah kembali = persiapan rit berikutnya">Waktu pelaksanaan</th><th>Berlaku</th><th>Masuk jam shift</th><th></th></tr></thead><tbody>${acts || `<tr><td colspan="7" class="empty">Belum ada aktivitas.</td></tr>`}</tbody></table></div>
   </div>
   <div class="card pad">
     <details class="adv"><summary>Lalu lintas &amp; jalan (lanjutan)</summary>
       <div class="grid2">
         <div style="display:grid;gap:12px;align-content:start">
-          <div class="field"><label>Faktor jarak jalan (tanpa tol)</label>${num("params.lalin.faktorJalan", L.faktorJalan)}<span class="hint help">Plan memakai jarak rute jalan sebenarnya (tanpa tol) dari server rute. Faktor ini hanya dipakai sebagai cadangan bila jarak jalan belum bisa diambil: jarak garis lurus × faktor = perkiraan jarak jalan.</span></div>
-          <div class="field"><label>Batas antar kota</label><div class="row">${num("params.lalin.batasAntarKotaKm", L.batasAntarKotaKm, "1", 'style="max-width:110px"')}<span>km garis lurus</span></div><span class="hint help">Perjalanan antar titik yang lebih jauh dari batas ini memakai faktor antar kota; yang lebih dekat memakai faktor dalam kota.</span></div>
+          <div class="field"><label>Faktor jarak jalan (tanpa tol)</label>${num("params.lalin.faktorJalan", L.faktorJalan)}<span class="hint help">Cadangan bila jarak jalan belum ada: garis lurus × faktor.</span></div>
+          <div class="field"><label>Batas antar kota</label><div class="row">${num("params.lalin.batasAntarKotaKm", L.batasAntarKotaKm, "1", 'style="max-width:110px"')}<span>km garis lurus</span></div><span class="hint help">Lebih jauh dari batas ini memakai faktor antar kota.</span></div>
         </div>
         <div style="display:grid;gap:12px;align-content:start">
-          <div class="field"><label>Faktor macet (pengali waktu tempuh)</label><span class="hint help">Waktu tempuh = jarak jalan ÷ kecepatan kendaraan × faktor ini. Contoh: 40 km/jam × faktor 1,65 ≈ rata-rata 24 km/jam di dalam kota.</span>
+          <div class="field"><label>Faktor macet (pengali waktu tempuh)</label><span class="hint help">Waktu tempuh = jarak ÷ kecepatan × faktor.</span>
             <div class="brow" style="grid-template-columns:1fr 90px"><span>Dalam kota</span>${num("params.lalin.fDalamKota", L.fDalamKota)}</div>
             <div class="brow" style="grid-template-columns:1fr 90px"><span>Antar kota</span>${num("params.lalin.fAntarKota", L.fAntarKota)}</div></div>
           <div class="field"><label>Jam sibuk (faktor tambahan)</label>${peaks || '<span class="off">Tidak ada</span>'}<div><button class="btn sm" type="button" id="addPeak">＋ Tambah jam sibuk</button></div></div>
@@ -787,7 +785,7 @@ function startDeep() {
 function deepNoteHtml() {
   if (!deepJob.run) return "";
   const pct = deepJob.n ? Math.round(deepJob.k / deepJob.n * 100) : 0;
-  return `<div class="banner info"><span class="spin" aria-hidden="true"></span><div><b>Optimasi berjalan… <span id="deepPct">${pct}% (${esc(deepJob.fase)})</span></b>. Plan di bawah adalah hasil cepat; akan diganti otomatis bila ditemukan yang lebih efisien.</div><button class="btn sm" type="button" id="btnStopDeep">Hentikan</button></div>`;
+  return `<div class="banner info"><span class="spin" aria-hidden="true"></span><div><b>Optimasi berjalan… <span id="deepPct">${pct}% (${esc(deepJob.fase)})</span></b>. Plan di bawah hasil cepat, akan diganti bila ada yang lebih hemat.</div><button class="btn sm" type="button" id="btnStopDeep">Hentikan</button></div>`;
 }
 function deepNote() {
   const el = document.getElementById("deepNote"), pc = document.getElementById("deepPct");
@@ -825,7 +823,7 @@ function weeksCard() {
   if (!planWeeks || planWeeks.length < 2) return "";
   const T = weeksTotal(planWeeks), M = weekCache.meta || {};
   const rows = planWeeks.map((P, w) => { const t = weeksTotal([P]); return `<tr class="${w === weekSel ? "sel" : ""}"><td><button type="button" class="btn sm ghost" data-week="${w}">${esc(weekLabel(w))}</button></td><td class="num mono">${t.rit}</td><td class="num mono">${t.kunj}</td><td class="num mono">${fmtNum(t.km)} km</td><td class="num mono">${fmtNum(t.jam, 1)} jam</td><td class="num mono" style="${t.un ? "color:var(--bad);font-weight:600" : ""}">${t.un}</td></tr>`; }).join("");
-  return `<div class="card pad" style="display:grid;gap:10px"><div><h3>Siklus ${planWeeks.length} minggu</h3><p class="hint help" style="margin-top:4px">Ada store dengan frekuensi 1x per 2–5 minggu, jadi plan dibuat per minggu dan berulang setiap ${planWeeks.length} minggu${M.exact === false ? " (kombinasi periode terlalu panjang, siklus dipotong " + planWeeks.length + " minggu)" : ""}. Rute store mingguan (hari, kendaraan, rit dan urutan) sama setiap minggu; store 1x per 2–5 minggu disisipkan ke rute itu pada minggu kirimnya, dengan rit tambahan bila tidak muat. Minggu kirim store dibagi rata otomatis agar beban tiap minggu seimbang; bisa dikunci di tab Store (kolom Minggu ke). Rute ini dipakai permanen dan berulang (Minggu 1, Minggu 2, …) sampai plan baru dibuat.</p></div>
+  return `<div class="card pad" style="display:grid;gap:10px"><div><h3>Siklus ${planWeeks.length} minggu</h3><p class="hint help" style="margin-top:4px">Plan berulang tiap ${planWeeks.length} minggu${M.exact === false ? " (siklus dipotong)" : ""}. Rute mingguan sama tiap minggu; store 1x per 2–5 minggu disisipkan di minggu kirimnya.</p></div>
     <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th>Minggu</th><th class="num">Rit</th><th class="num">Kunjungan</th><th class="num">Jarak</th><th class="num">Jam kerja</th><th class="num">Belum terlayani</th></tr></thead><tbody>${rows}<tr class="tot"><td><b>Total siklus</b></td><td class="num mono"><b>${T.rit}</b></td><td class="num mono"><b>${T.kunj}</b></td><td class="num mono"><b>${fmtNum(T.km)} km</b></td><td class="num mono"><b>${fmtNum(T.jam, 1)} jam</b></td><td class="num mono"><b>${T.un}</b></td></tr></tbody></table></div></div>`;
 }
 function vehLabel(v) { return (v.jenis || "Kendaraan") + (v.plat ? " · " + v.plat : ""); }
@@ -851,34 +849,13 @@ function vehTable(plan) {
   const S = vehSummary(plan);
   const pctCell = p => `<td class="num mono">${fmtNum(p * 100)}% <span class="meter"><i style="width:${Math.min(100, p * 100)}%"></i></span></td>`;
   const tr = (lbl, r, b) => `<tr${b ? ' style="font-weight:700;background:var(--surface2)"' : ""}><td>${lbl}</td><td class="num mono">${r.rit}</td><td class="num mono">${r.kunj}</td><td class="num mono">${fmtNum(r.del)} kg <span class="sub">${ton(r.del)}</span></td><td class="num mono">${fmtNum(r.pick)} kg <span class="sub">${ton(r.pick)}</span></td><td class="num mono">${fmtNum(r.km, 1)} km</td>${pctCell(r.jamPct)}${pctCell(r.muatPct)}</tr>`;
-  return `<div class="card"><div class="head" style="padding:14px 16px 0"><div><h3>Ringkasan per kendaraan</h3><p class="hint help" style="margin-top:4px">% jam kerja = rata-rata durasi per shift dibanding ${fmtNum(+state.params.jamShift, +state.params.jamShift % 1 ? 1 : 0)} jam kerja per shift. % muatan = rata-rata isi per rit dibanding kapasitas kendaraan (muatan diantar atau dinaikkan, yang lebih besar).</p></div></div>
+  return `<div class="card"><div class="head" style="padding:14px 16px 0"><div><h3>Ringkasan per kendaraan</h3><p class="hint help" style="margin-top:4px">% jam kerja = rata-rata shift dibanding ${fmtNum(+state.params.jamShift, +state.params.jamShift % 1 ? 1 : 0)} jam. % muatan = rata-rata isi rit dibanding kapasitas.</p></div></div>
     <div class="tbl-wrap"><table><thead><tr><th>Kendaraan</th><th class="num">Total rit</th><th class="num">Total kunjungan</th><th class="num">Muatan diantar</th><th class="num">Muatan dinaikkan</th><th class="num">Jarak tempuh</th><th class="num">% jam kerja</th><th class="num">% muatan</th></tr></thead><tbody>
-    ${S.rows.map(r => tr(`<div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-width:150px"><b>${esc(r.v.jenis)}</b>${r.v.plat ? `<span class="plate">${esc(r.v.plat)}</span>` : ""}<span class="pill">${esc(r.v.bbm || "Solar")}</span></div>`, r)).join("")}
+    ${S.rows.map(r => tr(`<div style="display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;min-width:150px"><b>${esc(r.v.jenis)}</b>${r.v.plat ? `<span class="plate">${esc(r.v.plat)}</span>` : ""}</div>`, r)).join("")}
     ${S.rows.length > 1 ? tr("Total", S.total, true) : ""}
     </tbody></table></div></div>`;
 }
 
-function optCard(plan) {
-  const O = plan.opt.dasar && plan.opt.dasarInfo ? plan.opt.dasarInfo : plan.opt, A = O.awal, B = O.akhir;
-  const row = (lbl, a, b, fmt, unit, lowerBetter = true) => {
-    const ch = a ? (b - a) / a * 100 : 0; const good = lowerBetter ? b < a - 1e-9 : b > a + 1e-9; const bad = lowerBetter ? b > a + 1e-9 : b < a - 1e-9;
-    return `<tr><td>${lbl}</td><td class="num mono">${fmt(a)} ${unit}</td><td class="num mono"><b>${fmt(b)} ${unit}</b></td><td class="num mono" style="color:${good ? "var(--ok)" : bad ? "var(--bad)" : "var(--muted)"}">${Math.abs(ch) < 0.05 ? "–" : (ch > 0 ? "+" : "") + fmtNum(ch, 1) + "%"}</td></tr>`;
-  };
-  const f0 = x => fmtNum(x), f1 = x => fmtNum(x, 1), fp = x => fmtNum(x * 100);
-  return `<div class="card pad" style="display:grid;gap:12px">
-    <div class="head"><div><h3>Hasil optimasi otomatis</h3><p class="hint help" style="margin-top:4px">${O !== plan.opt ? "Angka di bawah untuk rute dasar store mingguan, yang dipakai sama setiap minggu. " : ""}Dibandingkan dengan rute awal (penyusunan biasa tanpa optimasi). Mesin mencoba ${O.starts} variasi${O.mendalam ? " + " + O.rr + " kali susun ulang (optimasi tingkat " + (state.params.tingkatOptimasi || "sedang") + ")" : ""} dalam ${fmtNum(O.ms / 1000, 1)} detik.${plan.opt.biasa ? " Dibanding plan cepat: " + plan.opt.biasa.rit + " → " + plan.opt.akhir.rit + " rit, " + fmtNum(plan.opt.biasa.km) + " → " + fmtNum(plan.opt.akhir.km) + " km, " + fmtNum(plan.opt.biasa.jam, 1) + " → " + fmtNum(plan.opt.akhir.jam, 1) + " jam kerja." : ""} Urutan prioritas: semua store terlayani, lalu jumlah rit paling sedikit, lalu jam kerja dan jarak paling pendek.</p></div></div>
-    <div>
-      <div class="tbl-wrap" style="max-width:760px"><table><thead><tr><th>Ukuran</th><th class="num">Rute awal</th><th class="num">Hasil optimasi</th><th class="num">Perubahan</th></tr></thead><tbody>
-        ${row("Belum terlayani", A.unserved, B.unserved, f0, "kunjungan")}
-        ${row("Jumlah rit", A.rit, B.rit, f0, "rit")}
-        ${row("Jarak tempuh", A.km, B.km, f0, "km")}
-        ${row("Total jam kerja", A.jam, B.jam, f1, "jam")}
-        ${row("Rata-rata isi muatan", A.isi, B.isi, fp, "%", false)}
-        ${row("Rata-rata jam kerja / shift", A.rit ? A.jam / A.rit : 0, B.rit ? B.jam / B.rit : 0, x => fmtNum(x, 1) + " jam (" + fmtNum(x / (plan.H / 60) * 100) + "%)", "", false)}
-      </tbody></table></div>
-    </div>
-  </div>`;
-}
 
 function fairCard(plan) {
   const F = plan.opt && plan.opt.fair; if (!F) return "";
@@ -891,7 +868,7 @@ function fairCard(plan) {
   const rows = F.kriteria.map(k => `<tr><td>${lbl[k]}</td>${V.map((v, i) => `<td class="num mono">${fmt(k, val(F.sebelum, i, k))} → <b>${fmt(k, val(F.sesudah, i, k))}</b></td>`).join("")}<td class="num mono">${fmt(k, spread(F.sebelum, k))} → <b>${fmt(k, spread(F.sesudah, k))}</b> ${unit[k]}</td></tr>`).join("");
   const A = F.mSebelum, B = plan.opt.akhir;
   return `<div class="card pad" style="display:grid;gap:12px">
-    <div class="head"><div><h3>Fairness antar kendaraan</h3><p class="hint help" style="margin-top:4px">Sebelum → sesudah pemerataan (tingkat ${esc(F.tingkat)}).${F.kgRelatif ? " Total muatan ditulis sebagai kelipatan kapasitas kendaraan (diantar + dinaikkan selama seminggu)." : ""} Selisih = beban kendaraan paling berat dikurangi paling ringan; makin kecil makin adil. Biaya pemerataan: jarak ${fmtNum(A.km)} → ${fmtNum(B.km)} km, jam kerja ${fmtNum(A.jam, 1)} → ${fmtNum(B.jam, 1)} jam, rit ${A.rit} → ${B.rit}.</p></div></div>
+    <div class="head"><div><h3>Fairness antar kendaraan</h3><p class="hint help" style="margin-top:4px">Sebelum → sesudah pemerataan (tingkat ${esc(F.tingkat)}).${F.kgRelatif ? " Muatan ditulis sebagai kelipatan kapasitas." : ""} Selisih kecil = lebih adil. Biaya: jarak ${fmtNum(A.km)} → ${fmtNum(B.km)} km, jam kerja ${fmtNum(A.jam, 1)} → ${fmtNum(B.jam, 1)} jam, rit ${A.rit} → ${B.rit}.</p></div></div>
     <div class="tbl-wrap"><table><thead><tr><th>Kriteria</th>${V.map(v => `<th class="num">${esc(v.jenis)} <span class="plate">${esc(v.plat || "")}</span></th>`).join("")}<th class="num">Selisih</th></tr></thead><tbody>${rows}</tbody></table></div>
   </div>`;
 }
@@ -904,10 +881,10 @@ function renderPlan() {
   const capUsed = T.length ? T.reduce((a, t) => a + Math.max(t.kgDel, t.kgPick) / (+t.veh.kapasitasKg || 1), 0) / T.length : 0;
   const nVisit = T.reduce((a, t) => a + t.stops.length, 0);
   const avgDur = T.length ? T.reduce((a, t) => a + t.dur, 0) / T.length : 0, avgPct = avgDur / (plan.H || 480);
-  let html = weekBarHtml() + `<div class="head"><div><h2>Plan Distribusi Mingguan${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p>Gudang asal: <b>${esc(plan.depot.nama)}</b>. Disusun dan dioptimasi otomatis dari data input.</p><details class="help"><summary>Cara mesin menyusun plan</summary>Mesin mencoba banyak variasi pembagian hari dan rute, memindah serta menukar store antar rit, kendaraan, dan hari, lalu memilih yang paling efisien (semua terlayani, rit paling sedikit, jam kerja dan jarak terpendek) tanpa melanggar kapasitas, jam shift, jam istirahat, dan jam buka store.</details></div>
+  let html = weekBarHtml() + `<div class="head"><div><h2>Plan Distribusi Mingguan${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p>Gudang: <b>${esc(plan.depot.nama)}</b></p><p class="help">Urutan prioritas: semua store terlayani, rit paling sedikit, lalu jam kerja dan jarak terpendek. Kapasitas, jam shift, istirahat, dan jam buka dipatuhi.</p></div>
     <button class="btn" type="button" onclick="exportExcel()">⬇ Unduh Excel</button></div>
     ${dirtyBanner()}
-    ${planSavedAt ? `<div class="hint" style="margin:-4px 0 12px">📌 Menampilkan plan terakhir yang disimpan (${esc(new Date(planSavedAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}). Klik ▶ Buat Plan untuk menghitung ulang.</div>` : ""}
+    ${planSavedAt ? `<div class="hint" style="margin:-4px 0 12px">📌 Plan tersimpan (${esc(new Date(planSavedAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}). Klik ▶ Buat Plan untuk hitung ulang.</div>` : ""}
     <div id="deepNote">${deepNoteHtml()}</div>
     <div id="roadNote">${roadNoteHtml()}</div>
     <div class="tiles">
@@ -923,8 +900,7 @@ function renderPlan() {
   html += weeksCard();
   html += vehTable(plan);
   // kartu "Fairness antar kendaraan" disembunyikan atas permintaan Gandi (pengaturan fairness di Parameter tetap berlaku)
-  if (plan.opt) html += optCard(plan);
-  if (plan.unserved.length) html += `<div class="banner bad"><div><b>${plan.unserved.length} kunjungan tidak muat di jadwal.</b> <br>${plan.unserved.map(u => "• " + esc(u.store.nama) + " (" + HARI[u.day] + "): " + esc(u.reason)).join("<br>")}<br>Coba tambah kendaraan/shift, tambah hari beroperasi store, atau perpanjang jam kerja shift.</div></div>`;
+  if (plan.unserved.length) html += `<div class="banner bad"><div><b>${plan.unserved.length} kunjungan tidak muat di jadwal.</b> <br>${plan.unserved.map(u => "• " + esc(u.store.nama) + " (" + HARI[u.day] + "): " + esc(u.reason)).join("<br>")}<br>Coba tambah kendaraan/shift, hari beroperasi, atau jam kerja.</div></div>`;
   if (plan.warn.length) html += `<div class="banner warn"><div>${plan.warn.map(esc).join("<br>")}</div></div>`;
   for (const d of plan.days) {
     const td = T.filter(t => t.day === d);
@@ -1003,7 +979,7 @@ function renderGantt() {
     });
   });
   svg += labels + `</svg>`;
-  el.innerHTML = weekBarHtml() + `<div class="head"><div><h2>Gantt Armada${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p class="help">Satu baris per kendaraan per shift per hari (Shift 1 dan Shift 2 terpisah). Arahkan kursor ke bar untuk detail. Garis putus merah = batas ${state.params.jamShift} jam shift.</p></div></div>
+  el.innerHTML = weekBarHtml() + `<div class="head"><div><h2>Gantt Armada${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p class="help">Satu baris per kendaraan, shift, dan hari. Arahkan kursor ke bar untuk detail. Garis merah putus = batas ${state.params.jamShift} jam.</p></div></div>
     ${dirtyBanner()}
     <div class="legend"><span><i class="sw" style="background:var(--seg-act)"></i>Aktivitas gudang (loading, BBM, dll.)</span><span><i class="sw" style="background:var(--seg-drive)"></i>Perjalanan</span><span><i class="sw" style="background:var(--seg-drop)"></i>Menurunkan barang</span><span><i class="sw" style="background:var(--seg-pick)"></i>Menaikkan barang</span><span><i class="sw" style="background:var(--seg-wait)"></i>Menunggu store buka</span><span><i class="sw" style="background:var(--brk);outline:1px solid var(--line)"></i>Istirahat</span></div>
     <div class="card gantt-wrap" id="gantt">${svg}</div>`;
@@ -1086,8 +1062,8 @@ async function hitungJarak(manual) {
   if (got) {
     if (plan && !plan.error) runPlan(true); renderTab();
     if (ghToken() && !wasUnsaved) { await commitSave(); }
-    else if (ghToken()) { save(); toast("Jarak jalan sebenarnya sudah dipakai. Tekan 💾 Simpan agar tersimpan untuk semua.", 5000); }
-    else toast("Plan dihitung ulang memakai jarak jalan sebenarnya (" + got + " pasangan titik).", 4000);
+    else if (ghToken()) { save(); toast("Jarak jalan sudah dipakai. Tekan 💾 Simpan.", 5000); }
+    else toast("Plan dihitung ulang dengan jarak jalan (" + got + " pasangan titik).", 4000);
   } else { roadNote(); toast("Jarak jalan belum bisa diambil" + (roadJob.err ? " (" + roadJob.err + ")" : "") + ". Plan memakai perkiraan.", 5000); }
 }
 function maybeHitungJarak() { // otomatis bila ada pasangan titik yang belum punya jarak jalan
@@ -1097,10 +1073,10 @@ function maybeHitungJarak() { // otomatis bila ada pasangan titik yang belum pun
   hitungJarak(false);
 }
 function roadNoteHtml() {
-  if (roadJob.run) return `<div class="banner info"><span class="spin" aria-hidden="true"></span><div><b>Menghitung jarak jalan sebenarnya…</b> ${roadJob.done}/${roadJob.total} bagian. Plan akan dihitung ulang otomatis setelah selesai.</div></div>`;
+  if (roadJob.run) return `<div class="banner info"><span class="spin" aria-hidden="true"></span><div><b>Menghitung jarak jalan sebenarnya…</b> ${roadJob.done}/${roadJob.total} bagian. Plan dihitung ulang setelah selesai.</div></div>`;
   const J = plan && plan.jarak; if (!J) return "";
   const tot = J.real + J.est;
-  if (!J.est) return tot ? `<div class="hint" style="margin:-4px 0 12px">🛣 Jarak dan waktu tempuh memakai <b>rute jalan sebenarnya</b> (tanpa tol${blokCfg().nama.length ? ", menghindari jalan yang diblok" : ""}).</div>` : "";
+  if (!J.est) return tot ? `<div class="hint" style="margin:-4px 0 12px">🛣 Jarak memakai <b>rute jalan sebenarnya</b> (tanpa tol${blokCfg().nama.length ? ", hindari jalan diblok" : ""}).</div>` : "";
   return `<div class="banner warn"><div><b>${J.real ? fmtNum(J.est) + " dari " + fmtNum(tot) + " perjalanan" : "Jarak"} masih memakai perkiraan</b> (garis lurus × ${fmtNum(+state.params.lalin.faktorJalan || 1.65, 2)}).${roadJob.err ? " Server rute: " + esc(roadJob.err) + "." : ""}</div><button class="btn sm" type="button" id="btnJarak">🛣 Hitung jarak jalan</button></div>`;
 }
 function roadNote() {
@@ -1125,7 +1101,7 @@ function ensureMap() {
 }
 function updateMapNote() {
   const n = $("#mapNote"); if (!n) return;
-  if (!tileOk && tileErr >= 1) n.innerHTML = `<div class="banner info"><div><b>Peta dasar tidak bisa dimuat di halaman ini</b> (akses ke server peta dibatasi), jadi rute digambar sebagai garis lurus antar titik. Untuk peta dasar abu-abu dan rute mengikuti jalan, unduh aplikasi ini lewat <b>Data → Unduh aplikasi ini (HTML)</b> lalu buka file-nya di Chrome/Edge.</div></div>`;
+  if (!tileOk && tileErr >= 1) n.innerHTML = `<div class="banner info"><div><b>Peta dasar tidak bisa dimuat di sini</b>, rute digambar garis lurus. Untuk peta lengkap buka <a href="${PAGES_URL}" target="_blank" rel="noopener">${PAGES_URL.replace("https://", "")}</a>.</div></div>`;
   else n.innerHTML = "";
 }
 /* Rute jalan: Valhalla (FOSSGIS) dengan jalan tol DIBLOK (exclude_tolls) — termasuk Tol Reformasi, Tol Ir. Sutami, Tol Pelabuhan. */
@@ -1303,7 +1279,7 @@ function drawPoints() {
       .bindPopup(`<b>${esc(x.nama)}</b><br>${esc([x.alamat, x.kota].filter(Boolean).join(", "))}<br>${fmtNum(x.beratKg)} kg · ${x.loading === "Menaikkan" ? "Menaikkan barang" : "Menurunkan barang"}${zn ? "<br>Zona " + zn + (+x.zonaManual === zn ? " 🔒 (dipindah manual)" : "") : ""}<br><i>Belum ada rute</i>${Z ? zoneMoveHtml(x, Z) : ""}`);
   });
   if (D) { bounds.push([D.lat, D.lng]); L.marker([D.lat, D.lng], { icon: L.divIcon({ html: '<div class="depotpin"><span>G</span></div>', className: "", iconSize: [22, 22] }), zIndexOffset: 1000 }).addTo(mapLayer).bindPopup(`<b>${esc(D.nama)}</b><br>Origin / gudang`); }
-  $("#mapLegend").innerHTML = Z ? Z.zones.map(z => `<span><i class="sw" style="background:${zoneColor(z.no)}"></i>Zona ${z.no} · ${z.n} store · ${fmtNum(z.kg)} kg</span>`).join("") + (Z.zones.some(z => z.manual) ? `<span>🔒 ${Z.zones.reduce((a, z) => a + z.manual, 0)} store dipindah manual <button type="button" class="btn sm" data-zreset="1">Kembalikan otomatis</button></span>` : "") + `<span class="hint help">Klik titik untuk memindah store ke zona lain. Belum ada rute: zona dibuat dari jarak titik terdekat, jumlah store tiap zona rata (${fmtNum(Z.target, Z.target % 1 ? 1 : 0)} store per zona).</span>` : `<span><i class="sw" style="background:#6b7280;border-radius:50%;width:10px;height:10px"></i>Store aktif, belum ada rute (${st.length})</span>`;
+  $("#mapLegend").innerHTML = Z ? Z.zones.map(z => `<span><i class="sw" style="background:${zoneColor(z.no)}"></i>Zona ${z.no} · ${z.n} store · ${fmtNum(z.kg)} kg</span>`).join("") + (Z.zones.some(z => z.manual) ? `<span>🔒 ${Z.zones.reduce((a, z) => a + z.manual, 0)} store dipindah manual <button type="button" class="btn sm" data-zreset="1">Kembalikan otomatis</button></span>` : "") + `<span class="hint help">Klik titik untuk pindah zona. Zona dibuat dari titik terdekat, ±${fmtNum(Z.target, Z.target % 1 ? 1 : 0)} store per zona.</span>` : `<span><i class="sw" style="background:#6b7280;border-radius:50%;width:10px;height:10px"></i>Store aktif, belum ada rute (${st.length})</span>`;
   mapBounds = bounds.length > 1 ? bounds : null; map._userMoved = false;
   if (mapBounds) map.fitBounds(mapBounds, { padding: [30, 30] });
 }
@@ -1392,8 +1368,8 @@ function exportExcel() {
   WK.forEach(P => P.trips.forEach(t => { t.stops.forEach((s, i) => det.push([...pre(P), HARI[t.day], t.veh.jenis, t.veh.plat, t.shift, i + 1, s.store.nama, s.store.alamat || "", s.store.kota || "", s.store.loading === "Menaikkan" ? "Menaikkan barang" : "Menurunkan barang", +s.store.beratKg, +(s.store.beratKg / 1000).toFixed(3), +s.km.toFixed(1), Math.round(s.drive), fmtJam(s.depart), fmtJam(s.arr), fmtJam(s.start), fmtJam(s.fin), Math.round(s.brk), Math.round(s.wait), (s.store.buka || "") + "-" + (s.store.tutup || ""), s.store.lat, s.store.lng])); det.push([...pre(P), HARI[t.day], t.veh.jenis, t.veh.plat, t.shift, "↩", "Kembali ke " + plan.depot.nama, "", "", "Kembali ke gudang", "", "", +t.backKm.toFixed(1), Math.round(t.backMin), fmtJam(t.backDep), fmtJam(t.ret), "", "", Math.round(t.backBrk), "", "", P.depot.lat, P.depot.lng]); }));
   const gan = [[...H0, "Hari", "Kendaraan", "Plat", "Shift", "Kegiatan", "Jenis", "Mulai", "Selesai", "Durasi (menit)"]];
   WK.forEach(P => P.trips.forEach(t => t.segs.forEach(s => gan.push([...pre(P), HARI[t.day], t.veh.jenis, t.veh.plat, t.shift, s.label, s.type, fmtJam(s.start), fmtJam(s.end), Math.round(s.end - s.start)]))));
-  const veh = [["Jenis", "Plat", "Kapasitas (kg)", "Kapasitas (ton)", "Kecepatan (km/jam)", "Maks shift/hari", "Maks km/rit", "Maks radius dari gudang (km)", "Bahan bakar", "Hari aktif distribusi", "Aktif"]];
-  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", v.bbm || "Solar", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
+  const veh = [["Jenis", "Plat", "Kapasitas (kg)", "Kapasitas (ton)", "Kecepatan (km/jam)", "Maks shift/hari", "Maks km/rit", "Maks radius dari gudang (km)", "Hari aktif distribusi", "Aktif"]];
+  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
   const sto = storeRows();
   const par = [["Parameter", "Nilai"], ["Jam kerja per shift (jam)", state.params.jamShift], ["Optimasi", state.params.optimasiMendalam !== false ? "Aktif, tingkat " + (state.params.tingkatOptimasi || "sedang") : "Tidak aktif"], ["Rit rapat", state.params.ritRapat && state.params.ritRapat.aktif ? "Aktif, batas " + (state.params.ritRapat.km || 5) + " km antar store" : "Tidak aktif"], ["Jam mulai aktivitas", state.params.jamMulai], ["Rasio waktu loading/unloading store (kg/menit)", state.params.rasioKgMenit], ["Rasio waktu loading/unloading gudang (kg/menit)", state.params.rasioGudangKgMenit || state.params.rasioKgMenit], ["Hari distribusi", HARI.filter((h, d) => state.params.hari[d]).join(", ")], [], ["Aktivitas", "Durasi (menit)", "Hari", "Waktu pelaksanaan", "Berlaku", "Masuk jam shift"]];
   par.push(["Menaikkan/menurunkan barang di gudang", "Otomatis: muatan rit ÷ rasio loading/unloading", "Setiap hari", "Sebelum berangkat / setelah pulang", "Setiap rit", "Ya"]);
@@ -1555,17 +1531,12 @@ $("#menuPop").addEventListener("click", e => {
   const b = e.target.closest("[data-act]"); if (!b) return; $("#menuPop").hidden = true;
   const a = b.dataset.act;
   if (a === "excel") exportExcel();
-  if (a === "export") saveFile("Data_Input_Distribusi_" + stamp() + ".json", JSON.stringify(state, null, 1), "application/json");
-  if (a === "import") $("#fileJson").click();
   if (a === "importStore") { if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat."); $("#fileStore").click(); }
   if (a === "template") storeTemplate();
   if (a === "github") ghDialog();
   if (a === "muatbersama") muatBersama();
-  if (a === "html") { let h = PRISTINE; state._stamp = Date.now(); state._savedAt = Date.now(); try { localStorage.setItem(LS_KEY, JSON.stringify(state)); unsaved = false; saveStatus(); } catch (e) {} const inj = "<script>window.INIT_STATE=" + JSON.stringify(state).replace(/</g, "\\u003c") + ";<\/script>\n"; const at = h.indexOf("<script>\n/*BOOT*/"); if (at >= 0) h = h.slice(0, at) + inj + h.slice(at); saveFile("Perencana_Distribusi.html", h, "text/html"); }
-  if (a === "sample") askConfirm("Ganti semua data input dengan contoh data Lazuna?", [["Ya, muat contoh", () => { state = normalize(clone(SAMPLE)); save(); stopDeep(); plan = null; planWeeks = null; renderTab(); toast("Contoh data dimuat. Klik ▶ Buat Plan untuk membuat plan."); }]]);
   if (a === "clear") askConfirm("Kosongkan semua kendaraan dan store? Parameter dan jam istirahat tetap.", [["Ya, kosongkan", () => { state.vehicles = []; state.stores = []; save(); plan = null; renderTab(); }]]);
 });
-$("#fileJson").onchange = e => { const f = e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => { try { state = normalize(JSON.parse(rd.result)); save(); stopDeep(); plan = null; planWeeks = null; renderTab(); toast("Data input dimuat. Klik ▶ Buat Plan untuk membuat plan."); } catch (er) { toast("File JSON tidak valid", 4000); } }; rd.readAsText(f); e.target.value = ""; };
 $("#fileStore").onchange = e => { const f = e.target.files[0]; if (f) importStores(f); e.target.value = ""; };
 
 /* ---------- mulai ---------- */

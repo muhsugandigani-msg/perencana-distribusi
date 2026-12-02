@@ -258,16 +258,12 @@ details.adv[open] summary { margin-bottom: 12px; }
         <button class="btn" id="btnMenu" type="button" aria-haspopup="true">Data ▾</button>
         <div class="menu-pop" id="menuPop" hidden>
           <button type="button" data-act="excel">Unduh plan (Excel)</button>
-          <button type="button" data-act="export">Simpan data input (JSON)</button>
-          <button type="button" data-act="import">Buka data input (JSON)</button>
           <button type="button" data-act="importStore">Upload store dari Excel (update/tambah)</button>
           <button type="button" data-act="template">Unduh template store (Excel)</button>
           <hr>
           <button type="button" data-act="muatbersama">⟳ Muat data bersama terbaru</button>
           <button type="button" data-act="github">🔗 Simpan bersama (GitHub)…</button>
-          <button type="button" data-act="html">Unduh aplikasi ini (HTML)</button>
           <hr>
-          <button type="button" data-act="sample">Muat contoh data Lazuna</button>
           <button type="button" data-act="clear">Kosongkan semua data</button>
         </div>
       </div>
@@ -287,18 +283,18 @@ details.adv[open] summary { margin-bottom: 12px; }
 <dialog class="ghdlg" id="ghDlg" aria-labelledby="ghTitle">
   <form method="dialog" class="in-dlg" id="ghForm">
     <h3 id="ghTitle">Simpan bersama lewat GitHub</h3>
-    <p>Dengan token GitHub, tombol <b>💾 Simpan</b> menyimpan data ke repo <b>perencana-distribusi</b>, sehingga semua orang yang membuka link web ini melihat data terakhir. Tanpa token, web hanya menampilkan data bersama dan perubahan Anda tersimpan di browser ini saja.</p>
-    <p><b>Cara membuat token (sekali saja):</b></p>
+    <p>Dengan token, <b>💾 Simpan</b> mengirim data ke GitHub sehingga semua perangkat melihat data yang sama. Tanpa token, perubahan hanya tersimpan di browser ini.</p>
+    <p><b>Buat token (sekali saja):</b></p>
     <ol>
-      <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (login sebagai pemilik repo).</li>
-      <li>Isi nama token, misalnya "Perencana Distribusi", dan pilih masa berlaku.</li>
-      <li>Di <b>Repository access</b> pilih <b>Only select repositories</b>, lalu pilih <b>perencana-distribusi</b>.</li>
-      <li>Di <b>Permissions → Repository permissions</b>, ubah <b>Contents</b> menjadi <b>Read and write</b>. Yang lain biarkan.</li>
-      <li>Klik <b>Generate token</b>, salin token (diawali <code>github_pat_</code>), lalu tempel di bawah.</li>
+      <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> </li>
+      <li>Isi nama dan masa berlaku.</li>
+      <li><b>Repository access</b>: <b>Only select repositories</b> → <b>perencana-distribusi</b>.</li>
+      <li><b>Permissions</b>: <b>Contents</b> = <b>Read and write</b>.</li>
+      <li><b>Generate token</b>, salin (diawali <code>github_pat_</code>), tempel di bawah.</li>
     </ol>
     <div class="field"><label for="ghTok">Token GitHub</label><input class="in" id="ghTok" type="password" autofocus autocomplete="off" spellcheck="false" placeholder="github_pat_…"></div>
     <div class="gst" id="ghStatus" aria-live="polite"></div>
-    <p class="note">Token hanya disimpan di browser ini, tidak pernah masuk ke kode atau repo. Repo ini publik, jadi data yang disimpan (nama store, alamat, koordinat) bisa dibaca siapa saja.</p>
+    <p class="note">Token hanya disimpan di browser ini. Repo publik: data store bisa dibaca siapa saja.</p>
     <div class="acts">
       <button class="btn ghost" type="button" id="ghDel">Hapus token</button>
       <button class="btn" value="close" type="submit">Tutup</button>
@@ -315,14 +311,13 @@ details.adv[open] summary { margin-bottom: 12px; }
   <section class="panel" id="p-plan" hidden></section>
   <section class="panel" id="p-gantt" hidden></section>
   <section class="panel" id="p-peta" hidden>
-    <div class="head"><div><h2>Peta Rute</h2><p class="help">Peta dasar abu-abu, hanya rute dan titik store yang berwarna. Pilih semua hari (warna per hari) atau satu hari (warna per rit).</p></div></div>
+    <div class="head"><div><h2>Peta Rute</h2><p class="help">Semua hari: warna per hari. Satu hari: warna per rit.</p></div></div>
     <div class="maptools" id="mapTools"></div>
     <div id="mapNote"></div>
     <div id="map"></div>
     <div class="legend" id="mapLegend"></div>
   </section>
 </main>
-<input type="file" id="fileJson" accept=".json,application/json" hidden>
 <input type="file" id="fileStore" accept=".xlsx,.xls,.csv" hidden>
 <div class="tip" id="tip" hidden></div>
 <div class="toast" id="toast" hidden></div>
@@ -335,6 +330,5 @@ details.adv[open] summary { margin-bottom: 12px; }
 const SAMPLE = /*SAMPLE*/;
 </script>
 <script>
-const PRISTINE = "<!doctype html>\n" + document.documentElement.outerHTML; // diambil di sini agar seluruh dokumen sudah terbaca
 /*APP*/
 </script>
