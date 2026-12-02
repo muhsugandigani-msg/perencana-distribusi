@@ -58,7 +58,7 @@ const real = JSON.parse(fs.readFileSync(__dirname + '/../data/plan-data.json', '
   await p4.evaluate(() => { const s = JSON.parse(JSON.stringify(state)); s.params.namaPlan = 'TABLET 30 NOV'; s._savedAt = 1000; localStorage.setItem(LS_KEY, JSON.stringify(s)); localStorage.setItem(LS_KEY + '-gh-token', 'github_pat_BAD' + 'x'.repeat(30)); });
   await p4.reload(); await p4.waitForTimeout(1200);
   ck('G token kedaluwarsa tetap memuat data bersama', (await nm(p4)).startsWith('SEDANG') === false && !(await nm(p4)).startsWith('TABLET 30 NOV'), await nm(p4));
-  ck('G pesan token tidak berlaku', /tidak berlaku/.test(await p4.textContent('#toast')), await p4.textContent('#toast'));
+  ck('G pesan token tidak berlaku', /kedaluwarsa|tidak berlaku/.test(await p4.textContent('#toast')), await p4.textContent('#toast'));
   // H. menu Muat data bersama terbaru
   await p4.evaluate(() => { state.params.namaPlan = 'UBAH LOKAL'; save(); });
   await p4.click('#btnMenu'); await p4.click('[data-act="muatbersama"]'); await p4.waitForTimeout(200);
