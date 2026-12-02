@@ -91,12 +91,19 @@ function ghHeaders(json) {
 }
 function b64enc(str) { const u = new TextEncoder().encode(str); let bin = ""; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); }
 function b64dec(b64) { const bin = atob(String(b64).replace(/\s/g, "")); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); }
+let ghTokenBad = false; // token di browser ini ditolak GitHub (kedaluwarsa/dicabut): membaca tetap jalan tanpa token
 async function ghGetFile() { // -> {sha, data} | {sha:null} bila belum ada
-  const r = await fetch(`${GH_API}/contents/${GH.path}?ref=${GH.branch}&t=${Date.now()}`, { headers: ghHeaders(), cache: "no-store" });
+  const url = `${GH_API}/contents/${GH.path}?ref=${GH.branch}&t=${Date.now()}`;
+  let r = await fetch(url, { headers: ghHeaders(), cache: "no-store" });
+  if ((r.status === 401 || r.status === 403) && ghToken()) { // repo publik: baca ulang tanpa token
+    const h = ghHeaders(); delete h.Authorization;
+    r = await fetch(url, { headers: h, cache: "no-store" });
+    if (r.ok && !ghTokenBad) { ghTokenBad = true; setTimeout(() => toast("Token GitHub di perangkat ini sudah tidak berlaku. Data bersama tetap dimuat, tetapi untuk menyimpan bersama pasang token baru di menu Data → Simpan bersama (GitHub).", 8000), 400); }
+  } else if (r.ok) ghTokenBad = false;
   if (r.status === 404) return { sha: null, data: null };
   if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
   const j = await r.json(); let txt = j.content ? b64dec(j.content) : "";
-  if (!txt && j.download_url) txt = await (await fetch(`${GH_API}/contents/${GH.path}?ref=${GH.branch}`, { headers: Object.assign(ghHeaders(), { Accept: "application/vnd.github.raw+json" }), cache: "no-store" })).text();
+  if (!txt && j.download_url) txt = await (await fetch(`${GH_API}/contents/${GH.path}?ref=${GH.branch}`, { headers: (h => { if (ghTokenBad) delete h.Authorization; h.Accept = "application/vnd.github.raw+json"; return h; })(ghHeaders()), cache: "no-store" })).text();
   return { sha: j.sha, data: txt ? JSON.parse(txt) : null };
 }
 async function ghPutFile(data, sha) {
@@ -150,6 +157,11 @@ function sharedBanner() { // data bersama tidak terjangkau (mis. dibuka sebagai 
   b.innerHTML = onPages ? `<span>Data bersama tidak bisa dimuat (cek internet). Yang tampil adalah data terakhir di perangkat ini.</span> <button class="btn sm" type="button" id="sharedRetry">Coba lagi</button>`
     : `<span>Versi ini tidak bisa membaca data bersama, jadi datanya bisa berbeda dengan perangkat lain. Buka link ini agar data sama di semua perangkat:</span> <a href="${PAGES_URL}" target="_blank" rel="noopener">${PAGES_URL.replace("https://", "")}</a>`;
   const r = document.getElementById("sharedRetry"); if (r) r.onclick = () => loadShared();
+}
+async function muatBersama() { // menu Data → Muat data bersama terbaru (paksa, menimpa data di perangkat ini)
+  const go = async () => { try { const f = await ghGetFile(); shared.ok = true; sharedBanner(); if (!f.data) return toast("Data bersama di GitHub masih kosong."); applyShared(f); } catch (e) { shared.ok = false; sharedBanner(); toast("Data bersama tidak bisa dimuat. Cek koneksi internet lalu coba lagi.", 5000); } };
+  if (unsaved || (ghToken() && shared.src !== "github" && state._savedAt)) askConfirm("Data di perangkat ini akan diganti dengan data bersama dari GitHub. Lanjutkan?", [["Ya, muat data bersama", go]]);
+  else go();
 }
 function recheckShared() { if (document.visibilityState === "visible" && Date.now() - lastSharedCheck > 20000 && sharedChecked) loadShared(true); }
 document.addEventListener("visibilitychange", recheckShared);
@@ -1548,6 +1560,7 @@ $("#menuPop").addEventListener("click", e => {
   if (a === "importStore") { if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat."); $("#fileStore").click(); }
   if (a === "template") storeTemplate();
   if (a === "github") ghDialog();
+  if (a === "muatbersama") muatBersama();
   if (a === "html") { let h = PRISTINE; state._stamp = Date.now(); state._savedAt = Date.now(); try { localStorage.setItem(LS_KEY, JSON.stringify(state)); unsaved = false; saveStatus(); } catch (e) {} const inj = "<script>window.INIT_STATE=" + JSON.stringify(state).replace(/</g, "\\u003c") + ";<\/script>\n"; const at = h.indexOf("<script>\n/*BOOT*/"); if (at >= 0) h = h.slice(0, at) + inj + h.slice(at); saveFile("Perencana_Distribusi.html", h, "text/html"); }
   if (a === "sample") askConfirm("Ganti semua data input dengan contoh data Lazuna?", [["Ya, muat contoh", () => { state = normalize(clone(SAMPLE)); save(); stopDeep(); plan = null; planWeeks = null; renderTab(); toast("Contoh data dimuat. Klik ▶ Buat Plan untuk membuat plan."); }]]);
   if (a === "clear") askConfirm("Kosongkan semua kendaraan dan store? Parameter dan jam istirahat tetap.", [["Ya, kosongkan", () => { state.vehicles = []; state.stores = []; save(); plan = null; renderTab(); }]]);

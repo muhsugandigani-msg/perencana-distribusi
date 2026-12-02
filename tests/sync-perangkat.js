@@ -7,7 +7,7 @@ const real = JSON.parse(fs.readFileSync(__dirname + '/../data/plan-data.json', '
   const ck = (name, cond, extra) => { console.log((cond ? 'OK  ' : 'GAGAL ') + name + (extra !== undefined ? ' | ' + extra : '')); if (!cond) ok = false; };
   const mk = async (vp) => {
     const ctx = await b.newContext(vp ? { viewport: vp, isMobile: true, hasTouch: true } : { viewport: { width: 1400, height: 900 } });
-    await ctx.route('https://api.github.com/**', r => { if (block) return r.abort(); gets++; const H = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
+    await ctx.route('https://api.github.com/**', r => { if (block) return r.abort(); gets++; if ((r.request().headers()['authorization'] || '').includes('BAD')) return r.fulfill({ status: 401, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); const H = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
       return r.fulfill({ status: 200, headers: H, body: JSON.stringify({ sha, content: Buffer.from(remote).toString('base64') }) }); });
     await ctx.route('https://*.tile.openstreetmap.org/**', r => r.abort()); await ctx.route('https://fonts.*/**', r => r.abort());
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); return p;
@@ -53,6 +53,18 @@ const real = JSON.parse(fs.readFileSync(__dirname + '/../data/plan-data.json', '
   ck('F HP: tidak ada geser horizontal halaman', ov <= 1, 'lebih ' + ov + 'px');
   await p3.screenshot({ path: process.env.SHOT || '/tmp/hp.png' });
   for (const t of ['kendaraan', 'store', 'gantt', 'peta']) { await p3.evaluate(t => setTab(t), t); await p3.waitForTimeout(500); const o = await p3.evaluate(() => document.documentElement.scrollWidth - innerWidth); ck('F HP tab ' + t, o <= 1, 'lebih ' + o + 'px'); if (process.env.SHOT) await p3.screenshot({ path: process.env.SHOT.replace('.png', '-' + t + '.png') }); }
+  // G. tablet dengan token kedaluwarsa + data lama -> tetap memuat data bersama
+  const p4 = await mk({ width: 1280, height: 800 }); await p4.goto(url);
+  await p4.evaluate(() => { const s = JSON.parse(JSON.stringify(state)); s.params.namaPlan = 'TABLET 30 NOV'; s._savedAt = 1000; localStorage.setItem(LS_KEY, JSON.stringify(s)); localStorage.setItem(LS_KEY + '-gh-token', 'github_pat_BAD' + 'x'.repeat(30)); });
+  await p4.reload(); await p4.waitForTimeout(1200);
+  ck('G token kedaluwarsa tetap memuat data bersama', (await nm(p4)).startsWith('SEDANG') === false && !(await nm(p4)).startsWith('TABLET 30 NOV'), await nm(p4));
+  ck('G pesan token tidak berlaku', /tidak berlaku/.test(await p4.textContent('#toast')), await p4.textContent('#toast'));
+  // H. menu Muat data bersama terbaru
+  await p4.evaluate(() => { state.params.namaPlan = 'UBAH LOKAL'; save(); });
+  await p4.click('#btnMenu'); await p4.click('[data-act="muatbersama"]'); await p4.waitForTimeout(200);
+  ck('H tanya dulu bila ada perubahan', /akan diganti/.test(await p4.textContent('#confirmBox')));
+  await p4.click('#confirmBox [data-ci="0"]'); await p4.waitForTimeout(600);
+  ck('H data bersama dimuat', !(await nm(p4)).startsWith('UBAH LOKAL'), await nm(p4));
   ck('tanpa error JS', !errs.length, errs.join(' ; '));
   await b.close(); process.exit(ok ? 0 : 1);
 })();
