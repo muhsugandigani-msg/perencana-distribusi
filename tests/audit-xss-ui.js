@@ -33,7 +33,7 @@ const W = +(process.argv[2] || 1300), H = W < 600 ? 844 : 900, xssOn = process.a
   await p.keyboard.press('Escape');
   // excel
   let excel = 'n/a';
-  try { await p.click('#btnMenu'); const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('#menuPop >> text=/Excel/i')]); excel = dl.suggestedFilename(); } catch (e) { excel = 'gagal: ' + e.message.slice(0, 80); }
+  try { if (await p.$eval('#menuPop', e => e.hidden)) await p.click('#btnMenu'); const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 8000 }), p.click('[data-act="excel"]')]); excel = dl.suggestedFilename(); } catch (e) { excel = 'gagal: ' + e.message.slice(0, 80); }
   const x = await p.evaluate(() => window.__x || []);
   console.log(JSON.stringify({ W, xss: x, errs, cons: cons.slice(0, 8), overflow: over, menu: items, excel }, null, 1));
   await b.close();

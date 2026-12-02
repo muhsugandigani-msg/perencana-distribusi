@@ -49,6 +49,10 @@ function normalize(s) {
   // kolom Kota/Kabupaten baru: store contoh yang alamatnya otomatis ikut alamat & kota dari data contoh
   s.stores.forEach(x => { if (x.kota == null) { const smp = SAMPLE.stores.find(y => y.id === x.id && Math.abs(y.lat - x.lat) < 1e-6 && Math.abs(y.lng - x.lng) < 1e-6); if (smp) { x.kota = smp.kota; if (x.alamatAuto !== false) x.alamat = smp.alamat; } } });
   s.vehicles.forEach(x => { x.id = String(x.id || uid("v")); x.bbm = /bensin/i.test(x.bbm || "") ? "Bensin" : "Solar"; for (const k of ["maksKmRit", "maksRadiusKm"]) { const v = num(x[k]); if (v != null && v > 0) x[k] = v; else delete x[k]; } if (Array.isArray(x.hariAktif)) { const h = [...new Set(x.hariAktif.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (h.length === 7) delete x.hariAktif; else x.hariAktif = h; } else delete x.hariAktif; });
+  // kecepatan rata-rata di Parameter (Gandi 2026-12-02); kendaraan dengan kecepatan sama dikosongkan sekali agar ikut parameter (hasil plan tetap sama)
+  let preKec = null; // salinan sebelum migrasi kecepatan, agar plan tersimpan tidak dianggap "data berubah"
+  if (!s.params.kecV1) { preKec = { vehicles: clone(s.vehicles), params: clone(s.params) }; if (!(+s.params.kecepatan > 0)) s.params.kecepatan = 40; s.params.kecV1 = true; s.vehicles.forEach(x => { if (!(+x.kecepatan > 0) || +x.kecepatan === +s.params.kecepatan) delete x.kecepatan; }); }
+  if (!(+s.params.kecepatan > 0)) s.params.kecepatan = 40;
   if (!(+s.params.rasioGudangKgMenit > 0)) s.params.rasioGudangKgMenit = +s.params.rasioKgMenit > 0 ? +s.params.rasioKgMenit : 30; // data lama: rasio gudang = rasio store
   if (!isObj(s.params.ritRapat)) s.params.ritRapat = { aktif: true, km: 5 }; // rit rapat (Gandi 2026-11-27), aktif default
   if (!(+s.params.ritRapat.km > 0)) s.params.ritRapat.km = 5;
@@ -69,6 +73,7 @@ function normalize(s) {
   s.params.jalanBlok.daftar = arrObj(s.params.jalanBlok.daftar).map(x => Object.assign({ id: uid("j"), aktif: true }, x));
   s.jarakJalan = cleanJarak(s.jarakJalan);
   if (!(isObj(s.savedPlan) && Array.isArray(s.savedPlan.weeks) && s.savedPlan.weeks.length && s.savedPlan.weeks.length <= 12 && s.savedPlan.weeks.every(isObj))) delete s.savedPlan;
+  if (preKec && s.savedPlan && s.savedPlan.sig === inputSig(Object.assign({}, s, { vehicles: preKec.vehicles, params: preKec.params }))) s.savedPlan.sig = inputSig(s);
   return s;
 }
 /* Simpan: perubahan baru tersimpan saat tombol "Simpan" (atau Ctrl+S) ditekan.
@@ -103,7 +108,7 @@ async function ghGetFile() { // -> {sha, data} | {sha:null} bila belum ada
   if (r.status === 404) return { sha: null, data: null };
   if (!r.ok) throw Object.assign(new Error("GitHub " + r.status), { status: r.status });
   const j = await r.json(); let txt = j.content ? b64dec(j.content) : "";
-  if (!txt && j.download_url) txt = await (await fetch(`${GH_API}/contents/${GH.path}?ref=${GH.branch}`, { headers: (h => { if (ghTokenBad) delete h.Authorization; h.Accept = "application/vnd.github.raw+json"; return h; })(ghHeaders()), cache: "no-store" })).text();
+  if (!txt && j.download_url) { const rr = await fetch(`${GH_API}/contents/${GH.path}?ref=${GH.branch}`, { headers: (h => { if (ghTokenBad) delete h.Authorization; h.Accept = "application/vnd.github.raw+json"; return h; })(ghHeaders()), cache: "no-store" }); if (!rr.ok) throw Object.assign(new Error("GitHub " + rr.status), { status: rr.status }); txt = await rr.text(); }
   return { sha: j.sha, data: txt ? JSON.parse(txt) : null };
 }
 async function ghPutFile(data, sha) {
@@ -313,6 +318,8 @@ document.addEventListener("input", e => {
   if (el.dataset.ton) { const s = document.getElementById(el.dataset.ton); if (s) s.textContent = ton(v); }
   if (el.dataset.link) onLink(el, v);
   if (el.dataset.k === "params.titikGudang") onGateLink(v);
+  { const m = el.dataset.k.match(/^breaks\.(\d)\.(\d+)\.(mulai|selesai)$/) || el.dataset.k.match(/^params\.lalin\.jamSibuk\.()(\d+)\.(mulai|selesai)$/); if (m) { const r = getPath(el.dataset.k.replace(/\.(mulai|selesai)$/, "")), n = document.getElementById(m[1] !== "" ? "bm" + m[1] + "_" + m[2] : "pk" + m[2]); if (n && r) n.textContent = rangeBad(r); } }
+  if (/^params\.(kecepatan|lalin\.f)/.test(el.dataset.k)) { const k = document.getElementById("kecInfo"); if (k) k.innerHTML = kecInfo(state.params); }
   if (el.dataset.alamat != null) { const st = state.stores[+el.dataset.alamat]; if (st) st.alamatAuto = false; }
   save();
 });
@@ -329,7 +336,7 @@ function onGateLink(v, fromLatLng) {
   const P = state.params, r = parseKoordinat(v), msg = $("#gMsg");
   const li = document.querySelector('[data-k="params.titikGudang"]'); if (li) li.title = v || "";
   if (!v) { P.jalurGudang = {}; ["gAlamat", "gKota", "gLat", "gLng"].forEach(id => { const x = document.getElementById(id); if (x) x.value = ""; }); if (msg) msg.textContent = ""; return; }
-  if (!r || r.lat == null) { if (msg) { msg.className = "msg bad"; msg.textContent = r && r.short ? "Link pendek (maps.app.goo.gl) tidak bisa dibaca; buka link lalu salin alamat lengkapnya, atau isi latitude & longitude." : "Koordinat tidak terbaca dari link."; } return; }
+  if (!r || r.lat == null) { if (msg) { msg.className = "msg bad"; msg.textContent = r && r.short ? "Link pendek tidak terbaca: buka dulu, lalu salin URL lengkapnya, atau isi koordinat." : "Koordinat tidak terbaca dari link."; } return; }
   if (!fromLatLng) { const la = $("#gLat"), lo = $("#gLng"); if (la) la.value = r.lat; if (lo) lo.value = r.lng; }
   const J = P.jalurGudang = isObj(P.jalurGudang) ? P.jalurGudang : {};
   if (J.lat === r.lat && J.lng === r.lng && J.alamat) return;
@@ -470,7 +477,6 @@ function markDirty() {
 function dirtyBanner() { return `<div class="banner warn" id="dirtyBanner" ${planDirty ? "" : "hidden"}><b>Data input berubah.</b> Hasil di bawah memakai data lama. <button class="btn sm" type="button" onclick="runPlan();renderTab()">Buat ulang plan</button></div>`; }
 
 /* Parameter: pembagian tugas kendaraan (optimasi mendalam) */
-const FAIR_K = [["rit", "Jumlah shift (rit)"], ["toko", "Jumlah toko dikunjungi"], ["jam", "Jam kerja"], ["kg", "Total muatan"], ["km", "Jarak tempuh"], ["s2", "Jumlah Shift 2 (pulang malam)"]];
 function tugasCard(p) {
   const F = p.fairness;
   const lvl = (k, v) => `<select class="in" data-k="${k}" style="max-width:150px">${[["ringan", "Ringan"], ["sedang", "Sedang"], ["kuat", "Kuat"]].map(([a, b]) => `<option value="${a}" ${v === a ? "selected" : ""}>${b}</option>`).join("")}</select>`;
@@ -496,6 +502,13 @@ function tugasCard(p) {
     </div>`;
 }
 
+/* Ringkasan kecepatan efektif (Parameter) */
+function kecInfo(p) {
+  const v = +p.kecepatan > 0 ? +p.kecepatan : 40, L = p.lalin || {}, f = x => fmtNum(v / (+x > 0 ? +x : 1));
+  const own = state.vehicles.filter(x => x.aktif !== false && +x.kecepatan > 0);
+  return `Efektif: dalam kota ±${f(L.fDalamKota)} km/jam, antar kota ±${f(L.fAntarKota)} km/jam.` + (own.length ? " Kecepatan sendiri: " + own.map(x => esc((x.jenis || "") + (x.plat ? " " + x.plat : "")) + " " + fmtNum(+x.kecepatan)).join(", ") + " km/jam." : "");
+}
+
 /* ---------- 1. Kendaraan ---------- */
 /* Hari aktif distribusi per kendaraan: dropdown centang (tidak diisi = semua hari) */
 function hariAktifLabel(v) { if (!Array.isArray(v.hariAktif)) return "Semua hari"; const on = v.hariAktif.filter(d => state.params.hari[d]); return on.length ? on.map(d => HARI3[d]).join(", ") : "Tidak ada hari"; }
@@ -518,7 +531,7 @@ function renderKendaraan() {
     <td><input class="in" list="jenisList" data-k="vehicles.${i}.jenis" value="${esc(v.jenis)}" style="min-width:130px"></td>
     <td><input class="in mono" data-k="vehicles.${i}.plat" value="${esc(v.plat)}" style="min-width:110px"></td>
     <td><input class="in num" type="number" min="0" step="50" data-t="num" data-k="vehicles.${i}.kapasitasKg" data-ton="vt${i}" value="${v.kapasitasKg ?? ""}" style="min-width:90px"><span class="sub" id="vt${i}">${ton(v.kapasitasKg)}</span></td>
-    <td><input class="in num" type="number" min="1" step="1" data-t="num" data-k="vehicles.${i}.kecepatan" value="${v.kecepatan ?? ""}" style="min-width:70px"></td>
+    <td><input class="in num" type="number" min="1" step="1" data-t="num" data-k="vehicles.${i}.kecepatan" value="${v.kecepatan ?? ""}" placeholder="${fmtNum(+state.params.kecepatan || 40)}" title="Kosong = ikut Parameter" style="min-width:70px"></td>
     <td><input class="in num" type="number" min="1" max="4" step="1" data-t="num" data-k="vehicles.${i}.maksShift" value="${v.maksShift ?? 1}" style="min-width:60px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksKmRit" value="${v.maksKmRit ?? ""}" placeholder="bebas" style="min-width:80px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksRadiusKm" value="${v.maksRadiusKm ?? ""}" placeholder="bebas" style="min-width:80px"></td>
@@ -532,7 +545,7 @@ function renderKendaraan() {
     <tbody>${rows || `<tr><td colspan="10" class="empty">Belum ada kendaraan. Klik "Tambah kendaraan".</td></tr>`}</tbody></table></div>
     <p class="hint">Total kapasitas armada aktif: <b>${fmtNum(totCap)} kg (${ton(totCap)})</b> per rit.</p>
     <datalist id="jenisList">${JENIS.map(j => `<option value="${j}">`).join("")}</datalist>`;
-  $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Pickup", plat: "", kapasitasKg: 1000, kecepatan: 40, maksShift: 1, bbm: "Solar" }); save(); renderKendaraan(); };
+  $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Pickup", plat: "", kapasitasKg: 1000, maksShift: 1, bbm: "Solar" }); save(); renderKendaraan(); };
 }
 
 /* ---------- 2. Store ---------- */
@@ -665,10 +678,11 @@ function renderStore() {
 }
 
 /* ---------- 3. Istirahat ---------- */
+function rangeBad(r) { const a = toMin(r.mulai), b = toMin(r.selesai); return a != null && b != null && b <= a ? "Jam selesai harus setelah jam mulai (baris ini diabaikan)." : ""; }
 function renderIstirahat() {
   const el = $("#p-istirahat");
   const cards = HARI.map((h, d) => {
-    const rows = state.breaks[d].map((b, i) => `<div class="brow"><input class="in mono" type="time" data-k="breaks.${d}.${i}.mulai" value="${esc(b.mulai)}"><span class="hint">s/d</span><input class="in mono" type="time" data-k="breaks.${d}.${i}.selesai" value="${esc(b.selesai)}"><button class="btn icon" type="button" data-del="breaks.${d}|${i}" aria-label="Hapus">✕</button></div>`).join("");
+    const rows = state.breaks[d].map((b, i) => `<div class="brow"><input class="in mono" type="time" data-k="breaks.${d}.${i}.mulai" value="${esc(b.mulai)}"><span class="hint">s/d</span><input class="in mono" type="time" data-k="breaks.${d}.${i}.selesai" value="${esc(b.selesai)}"><button class="btn icon" type="button" data-del="breaks.${d}|${i}" aria-label="Hapus">✕</button><span class="msg bad" id="bm${d}_${i}" style="grid-column:1/-1">${rangeBad(b)}</span></div>`).join("");
     return `<div class="card daycard ${state.params.hari[d] ? "" : "off"}"><div class="hrow"><span class="dot" style="background:var(--d${d})"></span><h3>${h}</h3>${state.params.hari[d] ? "" : '<span class="pill">libur</span>'}</div>
       ${rows || '<span class="off">Tanpa jam istirahat</span>'}
       <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm" type="button" data-addb="${d}">＋ Tambah istirahat</button><button class="btn sm ghost" type="button" data-copyb="${d}">Salin ke semua hari</button></div></div>`;
@@ -695,7 +709,7 @@ function renderParameter() {
     <td><select class="in" data-k="params.aktivitas.${i}.berlaku" style="min-width:120px"><option value="semua" ${a.berlaku !== "shift1" ? "selected" : ""}>Setiap shift</option><option value="shift1" ${a.berlaku === "shift1" ? "selected" : ""}>Shift 1 saja</option></select></td>
     <td style="text-align:center"><input type="checkbox" data-k="params.aktivitas.${i}.dihitung" ${a.dihitung ? "checked" : ""} aria-label="Masuk jam shift"></td>
     <td><button class="btn icon" type="button" data-del="params.aktivitas|${i}" aria-label="Hapus">✕</button></td></tr>`).join("");
-  const peaks = L.jamSibuk.map((j, i) => `<div class="brow" style="grid-template-columns:1fr auto 1fr 80px auto"><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.mulai" value="${esc(j.mulai)}"><span class="hint">s/d</span><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.selesai" value="${esc(j.selesai)}"><input class="in num" type="number" step="0.05" min="1" data-t="num" data-k="params.lalin.jamSibuk.${i}.faktor" value="${j.faktor}" title="Faktor pengali waktu"><button class="btn icon" type="button" data-del="params.lalin.jamSibuk|${i}" aria-label="Hapus">✕</button></div>`).join("");
+  const peaks = L.jamSibuk.map((j, i) => `<div class="brow" style="grid-template-columns:1fr auto 1fr 80px auto"><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.mulai" value="${esc(j.mulai)}"><span class="hint">s/d</span><input class="in mono" type="time" data-k="params.lalin.jamSibuk.${i}.selesai" value="${esc(j.selesai)}"><input class="in num" type="number" step="0.05" min="1" data-t="num" data-k="params.lalin.jamSibuk.${i}.faktor" value="${j.faktor}" title="Faktor pengali waktu"><button class="btn icon" type="button" data-del="params.lalin.jamSibuk|${i}" aria-label="Hapus">✕</button><span class="msg bad" id="pk${i}" style="grid-column:1/-1">${rangeBad(j)}</span></div>`).join("");
   const num = (k, v, step = "0.05", extra = "") => `<input class="in num" type="number" step="${step}" data-t="num" data-k="${k}" value="${v ?? ""}" ${extra}>`;
   el.innerHTML = `<div class="head"><div><h2>4 · Parameter</h2><p class="help">Aturan shift, aktivitas, dan bongkar/muat.</p></div></div>
   <div class="grid2">
@@ -703,6 +717,7 @@ function renderParameter() {
     <div class="card pad" style="display:grid;gap:14px;align-content:start">
       <h3>Shift &amp; waktu</h3>
       <div class="field"><label for="pShift">Jam kerja per shift (termasuk loading &amp; istirahat)</label><div class="row"><input id="pShift" class="in num" type="number" min="1" max="16" step="0.5" data-t="num" data-k="params.jamShift" value="${p.jamShift}" style="max-width:110px"><span>jam</span></div><span class="hint help">Dari aktivitas pertama yang masuk jam shift sampai kembali ke gudang.</span></div>
+      <div class="field"><label for="pKec">Kecepatan rata-rata kendaraan</label><div class="row"><input id="pKec" class="in num" type="number" min="5" max="120" step="1" data-t="num" data-k="params.kecepatan" value="${p.kecepatan ?? ""}" style="max-width:110px"><span>km/jam</span></div><span class="hint" id="kecInfo">${kecInfo(p)}</span><span class="hint help">Dipakai semua kendaraan, kecuali yang punya kecepatan sendiri di tab Kendaraan. Waktu tempuh = jarak ÷ kecepatan × faktor macet.</span></div>
       <div class="field"><label for="pMulai">Jam mulai aktivitas</label><input id="pMulai" class="in mono" type="time" data-k="params.jamMulai" value="${esc(p.jamMulai)}" style="max-width:130px"></div>
       <div class="field" ${p.aktivitas.some(a => a.waktu === "setelah") ? "" : "hidden"}><label for="pHari1">Hari distribusi pertama dalam minggu (untuk aktivitas "setelah kembali")</label><select id="pHari1" class="in" data-k="params.loadingHariPertama" style="max-width:480px"><option value="malam" ${p.loadingHariPertama !== "pagi" ? "selected" : ""}>Disiapkan di akhir hari terakhir minggu lalu (mis. Sabtu sore)</option><option value="pagi" ${p.loadingHariPertama === "pagi" ? "selected" : ""}>Dilakukan pagi hari, sebelum berangkat</option></select><span class="hint help">Pilih pagi bila hari terakhir (mis. Sabtu) tidak perlu loading sore.</span></div>
       <div class="field"><label for="pRasio">Rasio waktu loading/unloading store</label><div class="row"><input id="pRasio" class="in num" type="number" min="1" step="1" data-t="num" data-k="params.rasioKgMenit" value="${p.rasioKgMenit}" style="max-width:110px"><span>kg per menit</span></div><span class="hint help">Bongkar/muat di store. Contoh: 900 kg ÷ ${p.rasioKgMenit || 30} = ${fmtNum(900 / (p.rasioKgMenit || 30))} menit.</span></div>
@@ -857,21 +872,6 @@ function vehTable(plan) {
 }
 
 
-function fairCard(plan) {
-  const F = plan.opt && plan.opt.fair; if (!F) return "";
-  const V = plan.vehicles, H = 60;
-  const val = (T, i, k) => k === "jam" ? T[i].jam / H : k === "kg" ? (F.kgRelatif ? T[i].kg / F.cap[i] : T[i].kg / 1000) : T[i][k];
-  const unit = { rit: "rit", toko: "toko", jam: "jam", kg: F.kgRelatif ? "× kapasitas" : "ton", km: "km", s2: "shift 2" };
-  const lbl = Object.fromEntries(FAIR_K);
-  const fmt = (k, x) => fmtNum(x, k === "jam" || k === "kg" ? 1 : 0);
-  const spread = (T, k) => { const xs = V.map((v, i) => val(T, i, k)); return Math.max(...xs) - Math.min(...xs); };
-  const rows = F.kriteria.map(k => `<tr><td>${lbl[k]}</td>${V.map((v, i) => `<td class="num mono">${fmt(k, val(F.sebelum, i, k))} → <b>${fmt(k, val(F.sesudah, i, k))}</b></td>`).join("")}<td class="num mono">${fmt(k, spread(F.sebelum, k))} → <b>${fmt(k, spread(F.sesudah, k))}</b> ${unit[k]}</td></tr>`).join("");
-  const A = F.mSebelum, B = plan.opt.akhir;
-  return `<div class="card pad" style="display:grid;gap:12px">
-    <div class="head"><div><h3>Fairness antar kendaraan</h3><p class="hint help" style="margin-top:4px">Sebelum → sesudah pemerataan (tingkat ${esc(F.tingkat)}).${F.kgRelatif ? " Muatan ditulis sebagai kelipatan kapasitas." : ""} Selisih kecil = lebih adil. Biaya: jarak ${fmtNum(A.km)} → ${fmtNum(B.km)} km, jam kerja ${fmtNum(A.jam, 1)} → ${fmtNum(B.jam, 1)} jam, rit ${A.rit} → ${B.rit}.</p></div></div>
-    <div class="tbl-wrap"><table><thead><tr><th>Kriteria</th>${V.map(v => `<th class="num">${esc(v.jenis)} <span class="plate">${esc(v.plat || "")}</span></th>`).join("")}<th class="num">Selisih</th></tr></thead><tbody>${rows}</tbody></table></div>
-  </div>`;
-}
 function renderPlan() {
   const el = $("#p-plan");
   if (!plan) { el.innerHTML = '<div class="head"><div><h2>Plan Distribusi Mingguan</h2></div></div><div class="empty">Belum ada plan. Periksa data di tab 1–4, lalu klik <b>▶ Buat Plan</b> di kanan atas.</div>'; return; }
@@ -909,9 +909,8 @@ function renderPlan() {
     if (!td.length) html += `<div class="card empty">Tidak ada rit.</div>`;
     for (const t of td) {
       const pct = t.kgDel / (+t.veh.kapasitasKg || 1);
-      const over = t.dur > plan.H + 0.5;
       html += `<div class="card trip"><div class="trip-h"><span class="veh">${esc(t.veh.jenis)}</span>${t.veh.plat ? `<span class="plate">${esc(t.veh.plat)}</span>` : ""}<span class="pill ok">Shift ${t.shift}</span>
-        <div class="meta"><span>Mulai shift <b>${fmtJam(t.shiftStart)}</b></span><span>Berangkat <b>${fmtJam(t.dep)}</b></span><span>Kembali <b>${fmtJam(t.ret)}</b></span>${t.end > t.ret + 0.5 ? `<span>Selesai di gudang <b>${fmtJam(t.end)}</b></span>` : ""}<span>Durasi <b class="${over ? "" : ""}">${fmtNum(t.dur / 60, 1)} jam</b></span><span>Muatan <b>${fmtNum(t.kgDel)} kg</b> <span class="meter"><i style="width:${Math.min(100, pct * 100)}%"></i></span> ${fmtNum(pct * 100)}%</span>${t.kgPick ? `<span>Dinaikkan <b>${fmtNum(t.kgPick)} kg</b></span>` : ""}<span><b>${fmtNum(t.km, 1)}</b> km</span></div>
+        <div class="meta"><span>Mulai shift <b>${fmtJam(t.shiftStart)}</b></span><span>Berangkat <b>${fmtJam(t.dep)}</b></span><span>Kembali <b>${fmtJam(t.ret)}</b></span>${t.end > t.ret + 0.5 ? `<span>Selesai di gudang <b>${fmtJam(t.end)}</b></span>` : ""}<span>Durasi <b>${fmtNum(t.dur / 60, 1)} jam</b></span><span>Muatan <b>${fmtNum(t.kgDel)} kg</b> <span class="meter"><i style="width:${Math.min(100, pct * 100)}%"></i></span> ${fmtNum(pct * 100)}%</span>${t.kgPick ? `<span>Dinaikkan <b>${fmtNum(t.kgPick)} kg</b></span>` : ""}<span><b>${fmtNum(t.km, 1)}</b> km</span></div>
         <a href="${gmapsLink(t)}" target="_blank" rel="noopener">Buka di Google Maps ↗</a></div>
         <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Store</th><th>Kegiatan</th><th class="num">Berat</th><th class="num">Jarak</th><th class="num">Tempuh</th><th class="num">Jam berangkat</th><th class="num">Jam tiba</th><th class="num">Mulai bongkar/muat</th><th class="num">Jam selesai</th><th class="num" title="Jam istirahat yang terpotong antara berangkat dan selesai">Istirahat</th><th>Jam buka</th></tr></thead><tbody>
         ${t.stops.map((s, i) => `<tr><td class="mono">${i + 1}</td><td>${esc(s.store.nama)}</td><td>${s.store.loading === "Menaikkan" ? '<span class="tag pick">Menaikkan</span>' : '<span class="tag drop">Menurunkan</span>'}</td><td class="num mono">${fmtNum(s.store.beratKg)} kg</td><td class="num mono">${fmtNum(s.km, 1)} km</td><td class="num mono">${fmtNum(s.drive)} mnt</td><td class="num mono">${fmtJam(s.depart)}</td><td class="num mono">${fmtJam(s.arr)}</td><td class="num mono">${fmtJam(s.start)}${s.wait > 0.5 ? `<span class="sub">tunggu buka ${fmtNum(s.wait)} mnt</span>` : ""}</td><td class="num mono"><b>${fmtJam(s.fin)}</b></td><td class="num mono">${s.brk > 0.5 ? fmtNum(s.brk) + " mnt" : "–"}</td><td class="mono">${esc(s.store.buka || "")}–${esc(s.store.tutup || "")}</td></tr>`).join("")}
@@ -1369,9 +1368,9 @@ function exportExcel() {
   const gan = [[...H0, "Hari", "Kendaraan", "Plat", "Shift", "Kegiatan", "Jenis", "Mulai", "Selesai", "Durasi (menit)"]];
   WK.forEach(P => P.trips.forEach(t => t.segs.forEach(s => gan.push([...pre(P), HARI[t.day], t.veh.jenis, t.veh.plat, t.shift, s.label, s.type, fmtJam(s.start), fmtJam(s.end), Math.round(s.end - s.start)]))));
   const veh = [["Jenis", "Plat", "Kapasitas (kg)", "Kapasitas (ton)", "Kecepatan (km/jam)", "Maks shift/hari", "Maks km/rit", "Maks radius dari gudang (km)", "Hari aktif distribusi", "Aktif"]];
-  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
+  state.vehicles.forEach(v => veh.push([v.jenis, v.plat, +v.kapasitasKg, +(v.kapasitasKg / 1000).toFixed(2), +v.kecepatan > 0 ? +v.kecepatan : +state.params.kecepatan || 40, +v.maksShift, +v.maksKmRit > 0 ? +v.maksKmRit : "Bebas", +v.maksRadiusKm > 0 ? +v.maksRadiusKm : "Bebas", hariAktifLabel(v), v.aktif !== false ? "Ya" : "Tidak"]));
   const sto = storeRows();
-  const par = [["Parameter", "Nilai"], ["Jam kerja per shift (jam)", state.params.jamShift], ["Optimasi", state.params.optimasiMendalam !== false ? "Aktif, tingkat " + (state.params.tingkatOptimasi || "sedang") : "Tidak aktif"], ["Rit rapat", state.params.ritRapat && state.params.ritRapat.aktif ? "Aktif, batas " + (state.params.ritRapat.km || 5) + " km antar store" : "Tidak aktif"], ["Jam mulai aktivitas", state.params.jamMulai], ["Rasio waktu loading/unloading store (kg/menit)", state.params.rasioKgMenit], ["Rasio waktu loading/unloading gudang (kg/menit)", state.params.rasioGudangKgMenit || state.params.rasioKgMenit], ["Hari distribusi", HARI.filter((h, d) => state.params.hari[d]).join(", ")], [], ["Aktivitas", "Durasi (menit)", "Hari", "Waktu pelaksanaan", "Berlaku", "Masuk jam shift"]];
+  const par = [["Parameter", "Nilai"], ["Jam kerja per shift (jam)", state.params.jamShift], ["Kecepatan rata-rata kendaraan (km/jam)", +state.params.kecepatan || 40], ["Optimasi", state.params.optimasiMendalam !== false ? "Aktif, tingkat " + (state.params.tingkatOptimasi || "sedang") : "Tidak aktif"], ["Rit rapat", state.params.ritRapat && state.params.ritRapat.aktif ? "Aktif, batas " + (state.params.ritRapat.km || 5) + " km antar store" : "Tidak aktif"], ["Jam mulai aktivitas", state.params.jamMulai], ["Rasio waktu loading/unloading store (kg/menit)", state.params.rasioKgMenit], ["Rasio waktu loading/unloading gudang (kg/menit)", state.params.rasioGudangKgMenit || state.params.rasioKgMenit], ["Hari distribusi", HARI.filter((h, d) => state.params.hari[d]).join(", ")], [], ["Aktivitas", "Durasi (menit)", "Hari", "Waktu pelaksanaan", "Berlaku", "Masuk jam shift"]];
   par.push(["Menaikkan/menurunkan barang di gudang", "Otomatis: muatan rit ÷ rasio loading/unloading", "Setiap hari", "Sebelum berangkat / setelah pulang", "Setiap rit", "Ya"]);
   state.params.aktivitas.forEach(a => par.push([a.nama, a.durasi, HARI3.filter((h, d) => a.hari[d]).join(", "), a.waktu === "setelah" ? "Setelah kembali ke gudang" : "Sebelum berangkat", a.berlaku === "shift1" ? "Shift 1 saja" : "Setiap shift", a.dihitung ? "Ya" : "Tidak"]));
   // (pengaturan prioritas solar & fairness dihapus atas permintaan Gandi)
@@ -1535,7 +1534,7 @@ $("#menuPop").addEventListener("click", e => {
   if (a === "template") storeTemplate();
   if (a === "github") ghDialog();
   if (a === "muatbersama") muatBersama();
-  if (a === "clear") askConfirm("Kosongkan semua kendaraan dan store? Parameter dan jam istirahat tetap.", [["Ya, kosongkan", () => { state.vehicles = []; state.stores = []; save(); plan = null; renderTab(); }]]);
+  if (a === "clear") askConfirm("Kosongkan semua kendaraan dan store? Parameter dan jam istirahat tetap.", [["Ya, kosongkan", () => { stopDeep(); state.vehicles = []; state.stores = []; save(); plan = null; planWeeks = null; mapDrawn = null; renderTab(); }]]);
 });
 $("#fileStore").onchange = e => { const f = e.target.files[0]; if (f) importStores(f); e.target.value = ""; };
 
