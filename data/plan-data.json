@@ -54,6 +54,15 @@
    "kapasitasKg": 6000,
    "maksShift": 1,
    "bbm": "Solar"
+  },
+  {
+   "id": "ve5qlna",
+   "aktif": true,
+   "jenis": "EKSPEDISI",
+   "plat": "EKPEDISI",
+   "kapasitasKg": 6000,
+   "maksShift": 1,
+   "bbm": "Solar"
   }
  ],
  "stores": [
@@ -2190,7 +2199,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796747990726,
+ "_savedAt": 1796748103497,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6975,8 +6984,8 @@
   "t": 1796747978670
  },
  "savedPlan": {
-  "at": 1796747990726,
-  "sig": "gpjwrl:35312",
+  "at": 1796748103497,
+  "sig": "wyycp2:35427",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -12758,7 +12767,7 @@
       "unserved": 0
      },
      "starts": 9,
-     "ms": 2386,
+     "ms": 2389,
      "bobot": {
       "unserved": 10000,
       "rit": 60,
