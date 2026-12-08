@@ -1443,7 +1443,7 @@
   "kecepatan": 40,
   "kecV1": true
  },
- "_savedAt": 1796225294878,
+ "_savedAt": 1796734710655,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -3389,7 +3389,7 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1796225294878,
+  "at": 1796734710655,
   "sig": "szw3ne:20230",
   "weekSel": 0,
   "meta": {
