@@ -76,10 +76,17 @@ function roadTable(state) { // -> {km(a,b) -> km|null} memakai lookup numerik ce
 /* ---------- Frekuensi lebih jarang dari seminggu (1x per 2–5 minggu) ----------
    Disimpan sebagai frek pecahan: 0,5 = 1x/2 minggu, 0,333 = 1x/3 minggu, 0,25 = 1x/4 minggu, 0,2 = 1x/5 minggu.
    Plan dibuat per minggu dalam satu siklus; minggu kirim tiap store dibagi rata otomatis (bisa dikunci lewat mingguKe). */
+/* Ekspedisi (Gandi 2026-12-09): kendaraan berjenis "Ekspedisi" hanya mengantar store berjenis antaran Ekspedisi,
+   dan store Ekspedisi hanya diantar kendaraan ekspedisi. Kendaraan ekspedisi tidak terikat batas jam kerja shift
+   (tetap ikut jam buka store, istirahat, dan selesai sebelum tengah malam). Tanpa kendaraan ekspedisi aktif,
+   store Ekspedisi tidak masuk plan (dikirim di luar armada). */
+function isEksVeh(v) { return /eksp|exped/i.test(String((v && v.jenis) || "")); }
+function adaEks(state) { return (state.vehicles || []).some(v => v.aktif !== false && +v.kapasitasKg > 0 && isEksVeh(v)); }
+function ikutRute(s, state) { return s.aktif !== false && s.antaran !== "Origin" && (s.antaran !== "Ekspedisi" || adaEks(state)); }
 function periodeOf(s) { const f = +s.frek; return f > 0 && f < 1 ? Math.max(2, Math.min(5, Math.round(1 / f))) : 1; }
 function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 function weekMeta(state) {
-  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin" && s.antaran !== "Ekspedisi");
+  const stores = state.stores.filter(s => ikutRute(s, state));
   const per = stores.filter(s => periodeOf(s) > 1);
   if (!per.length) return { H: 1, off: {}, exact: true };
   const P = [...new Set(per.map(periodeOf))]; const L = P.reduce((a, b) => a * b / gcd(a, b), 1);
@@ -114,7 +121,7 @@ function* weeksGen(state, opts) {
   if (meta.H <= 1) { const P = yield* planGen(state, opts); if (P && !P.error) { P.week = 0; P.nMinggu = 1; } out.push(P); out.meta = meta; return out; }
   const bs = baseState(state);
   let base = null;
-  if (bs.stores.some(s => s.antaran !== "Origin" && s.antaran !== "Ekspedisi" && s.aktif !== false)) {
+  if (bs.stores.some(s => ikutRute(s, bs))) {
     base = yield* planGen(bs, opts);
     if (base && base.error) base = null; // error yang sama akan muncul di plan tiap minggu
   }
@@ -218,6 +225,7 @@ function makeCtx(state, day) {
 /* Simulasi satu rit. stops: array store (pengantaran dulu, lalu penjemputan). */
 function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
   const segs = [];
+  const eks = isEksVeh(veh); // ekspedisi: rit selesai di store terakhir, tidak kembali ke gudang (Gandi 2026-12-09)
   const shiftNo = ctx.skip1 ? shiftNo0 + 1 : shiftNo0; // shift 1 dipakai aktivitas (pembersihan): rit pertama = shift 2
   if (ctx.skip1 && t0 < ctx.s1end) t0 = ctx.s1end;
   let t = t0, shiftStart = null;
@@ -256,7 +264,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
     out.push({ store: s, km: lg.km, drive: lg.min, depart: ts, arr, start: st, fin: t, brk: ctx.overlap(ts, t), wait: buka != null && arr < buka ? buka - arr : 0 });
     pos = pt;
   }
-  const back = ctx.leg(pos, [depot.lat, depot.lng], t, speed);
+  const back = eks ? { min: 0, km: 0 } : ctx.leg(pos, [depot.lat, depot.lng], t, speed);
   t = ctx.advance(t, 0); const tb = t; t = ctx.advance(t, back.min); km += back.km;
   if (detail && back.min > 0) segs.push({ type: "jalan", start: tb, end: t, label: "Kembali ke " + depot.nama, km: back.km });
   // barang yang dinaikkan di store (mis. PRODUKSI) diturunkan di gudang setelah pulang, rasio sama dengan store (Gandi 2026-11-27)
@@ -268,7 +276,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
   const cap = +veh.kapasitasKg || 0;
   if (kgDel > cap + 1e-6) { ok = false; why = "Muatan melebihi kapasitas"; }
   if (kgPick > cap + 1e-6) { ok = false; why = "Barang yang dinaikkan melebihi kapasitas"; }
-  if (stops.length && endCounted - shiftStart > ctx.H + 1e-6) { ok = false; why = "Melebihi jam kerja shift"; }
+  if (stops.length && !eks && endCounted - shiftStart > ctx.H + 1e-6) { ok = false; why = "Melebihi jam kerja shift"; }
   // Batas rute pendek per kendaraan (mis. pickup hemat BBM): kosong = tanpa batas
   const vnm = (veh.jenis || "Kendaraan") + (veh.plat ? " " + veh.plat : "");
   const maxR = +veh.maksRadiusKm, maxK = +veh.maksKmRit;
@@ -277,6 +285,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
   // Akses kendaraan per store: kosong = semua jenis kendaraan boleh
   const vj = normJenis(veh.jenis);
   for (const s of stops) if (!aksesOk(s, vj)) { ok = false; why = s.nama + " hanya bisa dilayani " + s.akses.join(" / ") + " (akses kendaraan)"; break; }
+  for (const s of stops) if ((s.antaran === "Ekspedisi") !== eks) { ok = false; why = eks ? vnm + " hanya mengantar store Ekspedisi" : s.nama + " hanya diantar kendaraan ekspedisi"; break; }
   if (maxK > 0 && km > maxK + 1e-6) { ok = false; why = "Rit " + km.toFixed(1) + " km melebihi maks jarak per rit " + vnm + " (" + maxK + " km)"; }
   if (end > 24 * 60) { ok = false; why = "Melewati tengah malam"; }
   // kunci kendaraan / shift dari Peta Rute (Gandi 2026-11-27)
@@ -502,7 +511,7 @@ function* buildPlanCore(state, opts) {
   const vehicles = state.vehicles.filter(v => v.aktif !== false && +v.kapasitasKg > 0);
   if (!vehicles.length) return { error: "Belum ada kendaraan aktif." };
   if (!days.length) return { error: "Pilih minimal satu hari distribusi." };
-  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin" && s.antaran !== "Ekspedisi");
+  const stores = state.stores.filter(s => ikutRute(s, state));
   const noCoord = stores.filter(s => s.lat == null || s.lng == null || isNaN(s.lat) || isNaN(s.lng));
   noCoord.forEach(s => warn.push("\"" + s.nama + "\" dilewati karena belum ada koordinat."));
   const zeroF = stores.filter(s => !noCoord.includes(s) && !(Math.round(+s.frek) > 0));
@@ -1216,4 +1225,4 @@ function* buildPlanCore(state, opts) {
   }
 }
 
-if (typeof module !== "undefined") module.exports = { kunciHari, zonePreview, gatePt, prioOf, vehOnDay, aksesOk, normJenis, buildPlan, planGen, buildWeeks, weeksGen, baseState, weekMeta, weekState, periodeOf, roadCfgKey, ptKey, normJalan, roadTable, parseKoordinat, fmtJam, toMin, HARI, simulate, makeCtx };
+if (typeof module !== "undefined") module.exports = { isEksVeh, adaEks, ikutRute, kunciHari, zonePreview, gatePt, prioOf, vehOnDay, aksesOk, normJenis, buildPlan, planGen, buildWeeks, weeksGen, baseState, weekMeta, weekState, periodeOf, roadCfgKey, ptKey, normJalan, roadTable, parseKoordinat, fmtJam, toMin, HARI, simulate, makeCtx };

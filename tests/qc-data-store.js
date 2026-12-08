@@ -26,7 +26,9 @@ const GEO = { road: 'Jalan Uji', suburb: 'Kel Uji', city_district: 'Kec Uji', to
   const R = await p.evaluate(() => ({ err: plan && plan.error, un: spareUn(), rit: weeksTotal(planWeeks || [plan]).rit, siapa: [...new Set((planWeeks || [plan]).flatMap(P => P.unserved.map(u => u.store.nama.replace('Lazuna Chicken ', '') + (u.reason ? ' (' + u.reason + ')' : ''))))] }));
   ok(!R.err, 'Buat Plan selesai', JSON.stringify(R));
   ok(R.un === 0, 'semua kunjungan terlayani', R.un);
-  if (ek.length) ok(await p.evaluate(ek => [...planWeeks || [plan]].every(P => P.trips.every(t => t.stops.every(x => !ek.includes(x.store.id))) && P.unserved.every(u => !ek.includes(u.store.id))), ek), 'store Ekspedisi tidak masuk rute & tidak dihitung belum terlayani', ek.length);
+  if (ek.length) ok(await p.evaluate(ek => { const W = planWeeks || [plan]; const tr = W.flatMap(P => P.trips); const eks = adaEks(state);
+    return tr.every(t => t.stops.every(x => ek.includes(x.store.id) === (eks && isEksVeh(t.veh)))) && (eks || W.every(P => P.unserved.every(u => !ek.includes(u.store.id)))); }, ek),
+    'store Ekspedisi hanya diantar kendaraan ekspedisi (atau tidak masuk plan bila tak ada)', ek.length);
   for (const t of ['plan', 'gantt', 'peta', 'store', 'kendaraan', 'istirahat', 'parameter']) { await p.click(`[data-tab="${t}"]`); await p.waitForTimeout(700); ok(await p.isVisible('#p-' + t), 'tab ' + t); }
   for (const a of ['excel', 'unduhStore', 'template']) {
     const has = await p.evaluate(a => !!document.querySelector(`[data-act="${a}"]`), a); if (!has) { console.log('lewati ' + a + ' (tak ada tombol)'); continue; }
