@@ -6,12 +6,12 @@
    "jenis": "CDD Box",
    "plat": "DD 0001 LZ",
    "kapasitasKg": 6000,
-   "maksShift": 2,
+   "maksShift": 1,
    "bbm": "Solar"
   },
   {
    "id": "vtt5ge9",
-   "aktif": true,
+   "aktif": false,
    "jenis": "Pickup Box",
    "plat": "DD 0002 LZ",
    "kapasitasKg": 1500,
@@ -21,7 +21,7 @@
   },
   {
    "id": "vfaooj7",
-   "aktif": false,
+   "aktif": true,
    "jenis": "CDD Box",
    "plat": "DD 0003 LZ",
    "kapasitasKg": 6000,
@@ -30,7 +30,7 @@
   },
   {
    "id": "v2",
-   "aktif": false,
+   "aktif": true,
    "jenis": "Traga Box",
    "plat": "DD 0004 LZ",
    "kapasitasKg": 2500,
@@ -2172,7 +2172,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796746695514,
+ "_savedAt": 1796746786256,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -4118,8 +4118,8 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1796746695514,
-  "sig": "b7jfgr:35068",
+  "at": 1796746786256,
+  "sig": "1vpvfzz:35067",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -4164,14 +4164,14 @@
        "jenis": "CDD Box",
        "plat": "DD 0001 LZ",
        "kapasitasKg": 6000,
-       "maksShift": 2,
+       "maksShift": 1,
        "bbm": "Solar"
       }
      },
      {
       "$v": "vtt5ge9",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "Pickup Box",
        "plat": "DD 0002 LZ",
        "kapasitasKg": 1500,
@@ -4296,7 +4296,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -4554,7 +4554,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -4663,7 +4663,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
@@ -4932,7 +4932,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -5139,7 +5139,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -5301,7 +5301,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
@@ -5570,7 +5570,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -5877,7 +5877,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -6043,7 +6043,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
@@ -6261,7 +6261,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -6519,7 +6519,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -6622,7 +6622,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
@@ -6838,7 +6838,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -7094,7 +7094,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -7199,7 +7199,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
@@ -7469,7 +7469,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -7778,7 +7778,7 @@
         "jenis": "CDD Box",
         "plat": "DD 0001 LZ",
         "kapasitasKg": 6000,
-        "maksShift": 2,
+        "maksShift": 1,
         "bbm": "Solar"
        }
       },
@@ -7989,7 +7989,7 @@
       "veh": {
        "$v": "vtt5ge9",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Pickup Box",
         "plat": "DD 0002 LZ",
         "kapasitasKg": 1500,
