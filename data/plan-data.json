@@ -1546,8 +1546,8 @@
    "id": "sb5f5kq",
    "aktif": true,
    "nama": "Lazuna Chicken BTP 3",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan mapala, Tamalanrea",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.135253,+119.507421?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=7597a9d3-a2fd-4ec2-84ca-1e232fbfd5f4",
    "lat": -5.135253,
    "lng": 119.507421,
@@ -1565,14 +1565,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sdpwp2e",
    "aktif": true,
    "nama": "Lazuna Chicken TUPAI (RS LABUANG BAJI)",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Tupai, Mamajang Dalam, Mamajang",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.162946,+119.419643?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=d236c439-df78-4235-8625-c0cdec37d351",
    "lat": -5.162946,
    "lng": 119.419643,
@@ -1590,14 +1591,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sa5ygn3",
    "aktif": true,
    "nama": "Lazuna Chicken RS FAISAL",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan R.S.I Faisal VI, Banta-Bantaeng, Rappocini",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.163535,+119.433020?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=9ea4b534-f80e-4d1b-bc87-b743801f9ba2",
    "lat": -5.163535,
    "lng": 119.43302,
@@ -1615,14 +1617,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "s8n43g6",
    "aktif": true,
    "nama": "Lazuna Chicken ZUNAFE",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.116852,+119.511469?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=533caffa-9b7d-4b05-a000-e3b51cac3112",
    "lat": -5.116852,
    "lng": 119.511469,
@@ -1640,7 +1643,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "seeudnh",
@@ -1672,8 +1676,8 @@
    "id": "spv5gko",
    "aktif": true,
    "nama": "Lazuna Chicken LAMADUKELLENG",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Lamadukelleng, Losari, Ujung Pandang",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.144857,+119.410981?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=b89f8d08-6dc4-4911-b153-9dd82e2eba58",
    "lat": -5.144857,
    "lng": 119.410981,
@@ -1691,7 +1695,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sj827zd",
@@ -1749,8 +1754,8 @@
    "id": "s4oo7y6",
    "aktif": true,
    "nama": "Lazuna Chicken MACCOPA MAROS",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Jenderal Sudirman, Sanggalea, Turikale",
+   "kota": "Kabupaten Maros",
    "link": "https://www.google.com/maps/search/-5.035839,+119.570903?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=3102d938-5988-4469-93e5-bf4723b0962b",
    "lat": -5.035839,
    "lng": 119.570903,
@@ -1768,14 +1773,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "s6esk4w",
    "aktif": true,
    "nama": "Lazuna Chicken RAYA PENDIDIKAN",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Raya Pendidikan, Tidung, Rappocini",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.170178,+119.438413?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=92b96d2e-4858-4056-915d-7b9330654d12",
    "lat": -5.170178,
    "lng": 119.438413,
@@ -1793,14 +1799,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "s1ha20w",
    "aktif": true,
    "nama": "Lazuna Chicken TANJUNG BUNGA",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Johar, Tanjung Merdeka, Tamalate",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.175045,+119.391544?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=db353844-96e3-42f2-9bcd-e7798748ba78",
    "lat": -5.175045,
    "lng": 119.391544,
@@ -1818,7 +1825,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "srkwent",
@@ -1876,8 +1884,8 @@
    "id": "s55hx9e",
    "aktif": true,
    "nama": "Lazuna Chicken PARE-PARE 2",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Sakinah, Bumi Harapan, Bacukiki Barat",
+   "kota": "Kota Parepare",
    "link": "https://www.google.com/maps/search/-4.031777,+119.632480?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=d82b6fc2-e2b1-4dec-b1ce-79257e307959",
    "lat": -4.031777,
    "lng": 119.63248,
@@ -1895,14 +1903,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sn7nx51",
    "aktif": true,
    "nama": "Lazuna Chicken PINRANG",
    "alamat": "Jalan Jenderal Sudirman, Jaya, Pinrang",
-   "kota": "",
+   "kota": "Kabupaten Pinrang",
    "link": "https://www.google.com/maps/place/Mie+Gacoan+Pinrang/@-3.7987708,119.6518326,16a,75y,95.22h,80.54t/data=!3m7!1e1!3m5!1sYnV-BU1dWrkxRgEN9cRO2w!2e0!6shttps:%2F%2Fstreetviewpixels-pa.clients6.google.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D9.457281622513264%26panoid%3DYnV-BU1dWrkxRgEN9cRO2w%26yaw%3D95.21794716618834!7i16384!8i8192!4m14!1m7!3m6!1s0x2d944d00273b8b13:0xb3eaade19b5bba77!2sMie+Gacoan+Pinrang!8m2!3d-3.8123914!4d119.6523464!16s%2Fg%2F11x_yv6816!3m5!1s0x2d944d00273b8b13:0xb3eaade19b5bba77!8m2!3d-3.8123914!4d119.6523464!16s%2Fg%2F11x_yv6816?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
    "lat": -3.8123914,
    "lng": 119.6523464,
@@ -2163,7 +2172,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796746668859,
+ "_savedAt": 1796746695514,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -4109,8 +4118,8 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1796746668859,
-  "sig": "bi7g5o:34335",
+  "at": 1796746695514,
+  "sig": "b7jfgr:35068",
   "weekSel": 0,
   "meta": {
    "H": 1,
