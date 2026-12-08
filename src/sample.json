@@ -1364,6 +1364,6 @@
    "aktif": true,
    "tingkat": "sedang"
   },
-  "optimasiMendalam": true
+  "optimasiMendalam": false
  }
 }

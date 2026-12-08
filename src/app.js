@@ -74,6 +74,8 @@ function normalize(s) {
   s.jarakJalan = cleanJarak(s.jarakJalan);
   if (!(isObj(s.savedPlan) && Array.isArray(s.savedPlan.weeks) && s.savedPlan.weeks.length && s.savedPlan.weeks.length <= 12 && s.savedPlan.weeks.every(isObj))) delete s.savedPlan;
   if (preKec && s.savedPlan && s.savedPlan.sig === inputSig(Object.assign({}, s, { vehicles: preKec.vehicles, params: preKec.params }))) s.savedPlan.sig = inputSig(s);
+  // Optimasi dimatikan sebagai default (Gandi 2026-12-08: optimasi 30–45 dtk tapi tidak memberi plan lebih baik); dijalankan sekali, centang di Parameter tetap bisa dinyalakan lagi
+  if (!s.params.optimasiOffV1) { const pre = clone(s.params); s.params.optimasiMendalam = false; s.params.optimasiOffV1 = true; if (s.savedPlan && s.savedPlan.sig === inputSig(Object.assign({}, s, { params: pre }))) s.savedPlan.sig = inputSig(s); }
   return s;
 }
 /* Simpan: perubahan baru tersimpan saat tombol "Simpan" (atau Ctrl+S) ditekan.
