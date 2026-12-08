@@ -18,12 +18,15 @@ const GEO = { road: 'Jalan Uji', suburb: 'Kel Uji', city_district: 'Kec Uji', to
   const S = await p.evaluate(() => state.stores.map(s => ({ n: s.nama, lat: s.lat, lng: s.lng, al: s.alamat, k: s.kota })));
   ok(S.every(s => s.lat != null && Math.abs(s.lat) <= 90 && Math.abs(s.lng) <= 180), 'semua store punya lat/long', S.filter(s => s.lat == null).length);
   ok(S.every(s => s.al && s.k), 'semua store punya alamat & kota', S.filter(s => !s.al || !s.k).map(s => s.n).join(', '));
-  ok(await p.evaluate(() => unsaved), 'perubahan otomatis menunggu tombol Simpan');
+  const kurang = JSON.parse(raw).stores.filter(s => !s.alamat || !s.kota || s.lat == null).length;
+  if (kurang) ok(await p.evaluate(() => unsaved), 'perubahan otomatis menunggu tombol Simpan', kurang + ' store dilengkapi');
+  const ek = JSON.parse(raw).stores.filter(s => s.antaran === 'Ekspedisi' && s.aktif !== false).map(s => s.id);
   await p.click('#btnPlan');
   await p.waitForFunction(() => plan && !planDirty && !(typeof deepJob !== 'undefined' && deepJob.run), null, { timeout: 240000 }).catch(() => {});
   const R = await p.evaluate(() => ({ err: plan && plan.error, un: spareUn(), rit: weeksTotal(planWeeks || [plan]).rit, siapa: [...new Set((planWeeks || [plan]).flatMap(P => P.unserved.map(u => u.store.nama.replace('Lazuna Chicken ', '') + (u.reason ? ' (' + u.reason + ')' : ''))))] }));
   ok(!R.err, 'Buat Plan selesai', JSON.stringify(R));
   ok(R.un === 0, 'semua kunjungan terlayani', R.un);
+  if (ek.length) ok(await p.evaluate(ek => [...planWeeks || [plan]].every(P => P.trips.every(t => t.stops.every(x => !ek.includes(x.store.id))) && P.unserved.every(u => !ek.includes(u.store.id))), ek), 'store Ekspedisi tidak masuk rute & tidak dihitung belum terlayani', ek.length);
   for (const t of ['plan', 'gantt', 'peta', 'store', 'kendaraan', 'istirahat', 'parameter']) { await p.click(`[data-tab="${t}"]`); await p.waitForTimeout(700); ok(await p.isVisible('#p-' + t), 'tab ' + t); }
   for (const a of ['excel', 'unduhStore', 'template']) {
     const has = await p.evaluate(a => !!document.querySelector(`[data-act="${a}"]`), a); if (!has) { console.log('lewati ' + a + ' (tak ada tombol)'); continue; }

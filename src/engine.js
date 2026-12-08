@@ -79,7 +79,7 @@ function roadTable(state) { // -> {km(a,b) -> km|null} memakai lookup numerik ce
 function periodeOf(s) { const f = +s.frek; return f > 0 && f < 1 ? Math.max(2, Math.min(5, Math.round(1 / f))) : 1; }
 function gcd(a, b) { return b ? gcd(b, a % b) : a; }
 function weekMeta(state) {
-  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin");
+  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin" && s.antaran !== "Ekspedisi");
   const per = stores.filter(s => periodeOf(s) > 1);
   if (!per.length) return { H: 1, off: {}, exact: true };
   const P = [...new Set(per.map(periodeOf))]; const L = P.reduce((a, b) => a * b / gcd(a, b), 1);
@@ -114,7 +114,7 @@ function* weeksGen(state, opts) {
   if (meta.H <= 1) { const P = yield* planGen(state, opts); if (P && !P.error) { P.week = 0; P.nMinggu = 1; } out.push(P); out.meta = meta; return out; }
   const bs = baseState(state);
   let base = null;
-  if (bs.stores.some(s => s.antaran !== "Origin" && s.aktif !== false)) {
+  if (bs.stores.some(s => s.antaran !== "Origin" && s.antaran !== "Ekspedisi" && s.aktif !== false)) {
     base = yield* planGen(bs, opts);
     if (base && base.error) base = null; // error yang sama akan muncul di plan tiap minggu
   }
@@ -202,7 +202,7 @@ function makeCtx(state, day) {
     const dep = advance(t, 0); if (ss == null) ss = dep;
     const D = (state.stores || []).find(s => s.antaran === "Origin" && s.aktif !== false && s.lat != null);
     let minTrip = Infinity;
-    if (D) for (const s of state.stores) if (s !== D && s.aktif !== false && s.lat != null && s.antaran !== "Origin") {
+    if (D) for (const s of state.stores) if (s !== D && s.aktif !== false && s.lat != null && s.antaran !== "Origin" && s.antaran !== "Ekspedisi") {
       const m = leg([D.lat, D.lng], [s.lat, s.lng], null, vDef).min + (+s.beratKg || 0) / rate + (+s.beratKg || 0) / rateG + leg([s.lat, s.lng], [D.lat, D.lng], null, vDef).min;
       if (m < minTrip) minTrip = m;
     }
@@ -292,7 +292,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
 function zonePreview(state) {
   const days = (state.params.hari || []).map((x, i) => x ? i : -1).filter(i => i >= 0);
   const D = days.length; if (!D) return null;
-  const st = state.stores.filter(x => x.aktif !== false && x.antaran !== "Origin" && x.lat != null && x.lng != null);
+  const st = state.stores.filter(x => x.aktif !== false && x.antaran !== "Origin" && x.antaran !== "Ekspedisi" && x.lat != null && x.lng != null);
   if (!st.length) return null;
   const pt = x => [x.lat, x.lng], kgOf = () => 1, kgReal = x => +x.beratKg || 0; // yang diratakan: jumlah titik
   const fOf = () => 1;
@@ -502,7 +502,7 @@ function* buildPlanCore(state, opts) {
   const vehicles = state.vehicles.filter(v => v.aktif !== false && +v.kapasitasKg > 0);
   if (!vehicles.length) return { error: "Belum ada kendaraan aktif." };
   if (!days.length) return { error: "Pilih minimal satu hari distribusi." };
-  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin");
+  const stores = state.stores.filter(s => s.aktif !== false && s.antaran !== "Origin" && s.antaran !== "Ekspedisi");
   const noCoord = stores.filter(s => s.lat == null || s.lng == null || isNaN(s.lat) || isNaN(s.lng));
   noCoord.forEach(s => warn.push("\"" + s.nama + "\" dilewati karena belum ada koordinat."));
   const zeroF = stores.filter(s => !noCoord.includes(s) && !(Math.round(+s.frek) > 0));
