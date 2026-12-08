@@ -1338,8 +1338,8 @@
    "id": "s1iqajf",
    "aktif": true,
    "nama": "Lazuna Chicken BATANGASE MAROS",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Bontoa, Mandai",
+   "kota": "Kabupaten Maros",
    "link": "https://www.google.com/maps/search/-5.048504,+119.554003?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=969ce62f-fb1b-41c0-b35c-68060f18b279",
    "lat": -5.048504,
    "lng": 119.554003,
@@ -1357,7 +1357,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sxtp9r0",
@@ -1389,8 +1390,8 @@
    "id": "skimyh3",
    "aktif": true,
    "nama": "Lazuna Chicken RAJAWALI",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Rajawali, Panambungan, Mariso",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.152324,+119.410730?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=d27c32fc-7b52-441b-82f7-1da54bc99496",
    "lat": -5.152324,
    "lng": 119.41073,
@@ -1408,14 +1409,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sn27i38",
    "aktif": true,
    "nama": "Lazuna Chicken ARIEF RATE",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.147579,+119.412879?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=8adf7865-8dd7-47c6-a177-2c7115bbf244",
    "lat": -5.147579,
    "lng": 119.412879,
@@ -1433,7 +1435,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "s9cg8pf",
@@ -1465,8 +1468,8 @@
    "id": "sclagzq",
    "aktif": true,
    "nama": "Lazuna Chicken NUSANTARA",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Nusantara Baru, Butung, Wajo",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.123459,+119.409518?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=a18c831d-cf0b-47b3-9bbe-636608db6b18",
    "lat": -5.123459,
    "lng": 119.409518,
@@ -1484,14 +1487,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sdaglaq",
    "aktif": true,
    "nama": "Lazuna Chicken TODDOPULI (RS HERMINA)",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Toddopuli Raya Timur No. 7, Paropo, Manggala",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.162064,+119.456896?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=89b71d23-d91a-41c2-a955-cfa6ec447c38",
    "lat": -5.162064,
    "lng": 119.456896,
@@ -1509,14 +1513,15 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "s9l169f",
    "aktif": true,
    "nama": "Lazuna Chicken DG NGEPPE (RS HAJI)",
-   "alamat": "",
-   "kota": "",
+   "alamat": "Jalan Daeng Ngeppe, Balang Baru, Tamalate",
+   "kota": "Kota Makassar",
    "link": "https://www.google.com/maps/search/-5.179008,+119.415740?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=a5f68333-5f0d-4995-b18d-1380b4e071eb",
    "lat": -5.179008,
    "lng": 119.41574,
@@ -1534,7 +1539,8 @@
     4,
     5,
     6
-   ]
+   ],
+   "alamatAuto": true
   },
   {
    "id": "sb5f5kq",
@@ -2157,7 +2163,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796746631433,
+ "_savedAt": 1796746668859,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -4103,8 +4109,8 @@
   "t": 1795700232718
  },
  "savedPlan": {
-  "at": 1796746631433,
-  "sig": "w148zz:33955",
+  "at": 1796746668859,
+  "sig": "bi7g5o:34335",
   "weekSel": 0,
   "meta": {
    "H": 1,
