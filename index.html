@@ -4452,7 +4452,7 @@ function weeksCard() {
 }
 function vehLabel(v) { return (v.jenis || "Kendaraan") + (v.plat ? " · " + v.plat : ""); }
 function gmapsLink(t) {
-  const d = plan.depot; const pts = [[d.lat, d.lng]].concat(gatePt(state) ? [gatePt(state)] : [], t.stops.map(s => [s.store.lat, s.store.lng]), gatePt(state) ? [gatePt(state)] : [], [[d.lat, d.lng]]);
+  const d = plan.depot, pulang = !isEksVeh(t.veh); const pts = [[d.lat, d.lng]].concat(gatePt(state) ? [gatePt(state)] : [], t.stops.map(s => [s.store.lat, s.store.lng]), pulang && gatePt(state) ? [gatePt(state)] : [], pulang ? [[d.lat, d.lng]] : []);
   return "https://www.google.com/maps/dir/" + pts.map(p => p[0] + "," + p[1]).join("/") + "/data=!4m4!4m3!2m1!2b1!3e0";
 }
 function tripColor(t, i) { const pal = ["#2563eb", "#e11d48", "#16a34a", "#9333ea", "#ea8c00", "#0891b2", "#be185d", "#4d7c0f", "#7c3aed", "#c2410c"]; return pal[i % pal.length]; }
@@ -4558,11 +4558,11 @@ function renderPlan() {
     for (const t of td) {
       const pct = t.kgDel / (+t.veh.kapasitasKg || 1);
       html += `<div class="card trip"><div class="trip-h"><span class="veh">${esc(t.veh.jenis)}</span>${t.veh.plat ? `<span class="plate">${esc(t.veh.plat)}</span>` : ""}<span class="pill ok">Shift ${t.shift}</span>
-        <div class="meta"><span>Mulai shift <b>${fmtJam(t.shiftStart)}</b></span><span>Berangkat <b>${fmtJam(t.dep)}</b></span><span>Kembali <b>${fmtJam(t.ret)}</b></span>${t.end > t.ret + 0.5 ? `<span>Selesai di gudang <b>${fmtJam(t.end)}</b></span>` : ""}<span>Durasi <b>${fmtNum(t.dur / 60, 1)} jam</b></span><span>Muatan <b>${fmtNum(t.kgDel)} kg</b> <span class="meter"><i style="width:${Math.min(100, pct * 100)}%"></i></span> ${fmtNum(pct * 100)}%</span>${t.kgPick ? `<span>Dinaikkan <b>${fmtNum(t.kgPick)} kg</b></span>` : ""}<span><b>${fmtNum(t.km, 1)}</b> km</span></div>
+        <div class="meta"><span>Mulai shift <b>${fmtJam(t.shiftStart)}</b></span><span>Berangkat <b>${fmtJam(t.dep)}</b></span><span>${isEksVeh(t.veh) ? "Selesai" : "Kembali"} <b>${fmtJam(t.ret)}</b></span>${t.end > t.ret + 0.5 ? `<span>Selesai di gudang <b>${fmtJam(t.end)}</b></span>` : ""}<span>Durasi <b>${fmtNum(t.dur / 60, 1)} jam</b></span><span>Muatan <b>${fmtNum(t.kgDel)} kg</b> <span class="meter"><i style="width:${Math.min(100, pct * 100)}%"></i></span> ${fmtNum(pct * 100)}%</span>${t.kgPick ? `<span>Dinaikkan <b>${fmtNum(t.kgPick)} kg</b></span>` : ""}<span><b>${fmtNum(t.km, 1)}</b> km</span></div>
         <a href="${gmapsLink(t)}" target="_blank" rel="noopener">Buka di Google Maps ↗</a></div>
         <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Store</th><th>Kegiatan</th><th class="num">Berat</th><th class="num">Jarak</th><th class="num">Tempuh</th><th class="num">Jam berangkat</th><th class="num">Jam tiba</th><th class="num">Mulai bongkar/muat</th><th class="num">Jam selesai</th><th class="num" title="Jam istirahat yang terpotong antara berangkat dan selesai">Istirahat</th><th>Jam buka</th></tr></thead><tbody>
         ${t.stops.map((s, i) => `<tr><td class="mono">${i + 1}</td><td>${esc(s.store.nama)}</td><td>${s.store.loading === "Menaikkan" ? '<span class="tag pick">Menaikkan</span>' : '<span class="tag drop">Menurunkan</span>'}</td><td class="num mono">${fmtNum(s.store.beratKg)} kg</td><td class="num mono">${fmtNum(s.km, 1)} km</td><td class="num mono">${fmtNum(s.drive)} mnt</td><td class="num mono">${fmtJam(s.depart)}</td><td class="num mono">${fmtJam(s.arr)}</td><td class="num mono">${fmtJam(s.start)}${s.wait > 0.5 ? `<span class="sub">tunggu buka ${fmtNum(s.wait)} mnt</span>` : ""}</td><td class="num mono"><b>${fmtJam(s.fin)}</b></td><td class="num mono">${s.brk > 0.5 ? fmtNum(s.brk) + " mnt" : "–"}</td><td class="mono">${esc(s.store.buka || "")}–${esc(s.store.tutup || "")}</td></tr>`).join("")}
-        <tr><td class="mono">↩</td><td colspan="3" class="hint">Kembali ke ${esc(plan.depot.nama)}</td><td class="num mono">${fmtNum(t.backKm, 1)} km</td><td class="num mono">${fmtNum(t.backMin)} mnt</td><td class="num mono">${fmtJam(t.backDep)}</td><td class="num mono"><b>${fmtJam(t.ret)}</b></td><td></td><td></td><td class="num mono">${t.backBrk > 0.5 ? fmtNum(t.backBrk) + " mnt" : "–"}</td><td></td></tr>
+        ${isEksVeh(t.veh) ? `<tr><td class="mono">■</td><td colspan="10" class="hint">Ekspedisi selesai di store terakhir (tidak kembali ke gudang)</td></tr>` : `<tr><td class="mono">↩</td><td colspan="3" class="hint">Kembali ke ${esc(plan.depot.nama)}</td><td class="num mono">${fmtNum(t.backKm, 1)} km</td><td class="num mono">${fmtNum(t.backMin)} mnt</td><td class="num mono">${fmtJam(t.backDep)}</td><td class="num mono"><b>${fmtJam(t.ret)}</b></td><td></td><td></td><td class="num mono">${t.backBrk > 0.5 ? fmtNum(t.backBrk) + " mnt" : "–"}</td><td></td></tr>`}
         ${t.segs.filter(g => g.after).map(g => `<tr><td class="mono">⟳</td><td colspan="5" class="hint">${esc(g.label)}</td><td class="num mono">${fmtJam(g.start)}</td><td></td><td></td><td class="num mono"><b>${fmtJam(g.end)}</b></td><td class="num mono">${(() => { const b = (plan.ctxBreaks[t.day] || []).reduce((s, [p, q]) => s + Math.max(0, Math.min(q, g.end) - Math.max(p, g.start)), 0); return b > 0.5 ? fmtNum(b) + " mnt" : "–"; })()}</td><td></td></tr>`).join("")}
         </tbody></table></div></div>`;
     }
@@ -4661,12 +4661,23 @@ function mergeJarak(src) { // gabungkan matriks lain (cache browser / data bersa
   let n = 0; for (const key in src.d) { const [a, b] = key.split(":").map(Number); if (src.k[a] == null || src.k[b] == null) continue; const kk = at(src.k[a]) + ":" + at(src.k[b]); if (J.d[kk] == null) { J.d[kk] = src.d[key]; n++; } }
   J.t = Math.max(J.t || 0, src.t || 0); return n;
 }
+/* Titik store Ekspedisi hanya dilalui kendaraan ekspedisi: pasangan yang perlu jaraknya hanya antar titik ekspedisi
+   dan gudang/jalur gudang (store dalam kota <-> store luar kota tidak pernah satu rit). */
+function eksKeys() {
+  if (!adaEks(state)) return null;
+  const eks = new Set(state.stores.filter(s => s.aktif !== false && s.antaran === "Ekspedisi" && s.lat != null).map(s => ptKey(s.lat, s.lng)));
+  const hub = new Set(state.stores.filter(s => s.aktif !== false && s.antaran === "Origin" && s.lat != null).map(s => ptKey(s.lat, s.lng)));
+  const G = gatePt(state); if (G) hub.add(ptKey(G[0], G[1]));
+  return { eks, hub };
+}
 function jarakMissing() { // pasangan titik (dari -> ke) yang belum punya jarak jalan
   const cfg = roadCfgKey(state), pts = jarakPts(); const J = state.jarakJalan && state.jarakJalan.cfg === cfg ? state.jarakJalan : null;
-  const idx = J ? new Map(J.k.map((k, i) => [k, i])) : new Map(); const miss = [];
-  pts.forEach(a => pts.forEach(b => { if (a === b) return; const i = idx.get(a), j = idx.get(b); if (i == null || j == null || J.d[i + ":" + j] == null) miss.push([a, b]); }));
+  const idx = J ? new Map(J.k.map((k, i) => [k, i])) : new Map(); const miss = []; const E = eksKeys();
+  const perlu = (a, b) => !E || !(E.eks.has(a) || E.eks.has(b)) || ((E.eks.has(a) || E.hub.has(a)) && (E.eks.has(b) || E.hub.has(b)));
+  pts.forEach(a => pts.forEach(b => { if (a === b || !perlu(a, b)) return; const i = idx.get(a), j = idx.get(b); if (i == null || j == null || J.d[i + ":" + j] == null) miss.push([a, b]); }));
   return { pts, miss };
 }
+const MATRIX_KM = 140; // server matriks menolak pasangan berjarak garis lurus >150 km ("Path distance exceeds the max distance limit")
 function saveJarakLocal() { try { localStorage.setItem(JARAK_LS, JSON.stringify(state.jarakJalan || null)); } catch (e) {} }
 async function valhallaMatrix(src, tgt) {
   const cfg = blokCfg(); const zona = cfg.nama.flatMap(n => blokTitik[n] || []).slice(-50);
@@ -4684,18 +4695,36 @@ async function valhallaMatrix(src, tgt) {
 }
 async function hitungJarak(manual) {
   if (roadJob.run) return;
-  const { pts, miss } = jarakMissing(); if (!miss.length) { if (manual) toast("Semua jarak sudah memakai rute jalan sebenarnya."); return; }
+  const { pts, miss: miss0 } = jarakMissing(); if (!miss0.length) { if (manual) toast("Semua jarak sudah memakai rute jalan sebenarnya."); return; }
+  // pasangan titik ekspedisi (luar kota) atau yang jauh diambil satu per satu lewat server rute (tanpa batas 150 km)
+  const E = eksKeys(), kp = k => k.split(",").map(Number);
+  const jauh = ([a, b]) => (E && (E.eks.has(a) || E.eks.has(b))) || hav(kp(a), kp(b)) > MATRIX_KM;
+  const miss = miss0.filter(x => !jauh(x)), ruteList = miss0.filter(jauh);
   const cfg = roadCfgKey(state); if (!state.jarakJalan || state.jarakJalan.cfg !== cfg) state.jarakJalan = { cfg, k: [], d: {}, t: 0 };
   const J = state.jarakJalan, idx = new Map(J.k.map((k, i) => [k, i])); const at = k => { let i = idx.get(k); if (i == null) { i = J.k.length; J.k.push(k); idx.set(k, i); } return i; };
   // permintaan seminimal mungkin: baris penuh untuk titik baru, sisanya per kolom; tiap permintaan maks. 100 pasangan (batas server publik)
   const bySrc = new Map(); miss.forEach(([a, b]) => { if (!bySrc.has(a)) bySrc.set(a, new Set()); bySrc.get(a).add(b); });
   const full = pts.filter(a => bySrc.has(a) && bySrc.get(a).size > pts.length / 2), fullSet = new Set(full);
   const rest = miss.filter(([a]) => !fullSet.has(a)), blocks = [];
-  const chunk = (S, T) => { const tsz = Math.max(1, Math.min(T.length, S.length < 10 ? Math.floor(MAXP / S.length) : 10)); for (let j = 0; j < T.length; j += tsz) { const Tc = T.slice(j, j + tsz), n = Math.max(1, Math.floor(MAXP / Tc.length)); for (let i = 0; i < S.length; i += n) blocks.push([S.slice(i, i + n), Tc]); } };
-  if (full.length) chunk(full, pts);
+  // blok yang memuat pasangan >MATRIX_KM dipecah lagi (pasangan itu sendiri tidak diminta lewat matriks)
+  const aman = (S, T) => { if (!S.length || !T.length) return; if (!S.some(x => T.some(y => x !== y && hav(kp(x), kp(y)) > MATRIX_KM))) { blocks.push([S, T]); return; }
+    if (S.length === 1 && T.length === 1) return; if (S.length >= T.length) { const m = S.length >> 1; aman(S.slice(0, m), T); aman(S.slice(m), T); } else { const m = T.length >> 1; aman(S, T.slice(0, m)); aman(S, T.slice(m)); } };
+  const chunk = (S, T) => { const tsz = Math.max(1, Math.min(T.length, S.length < 10 ? Math.floor(MAXP / S.length) : 10)); for (let j = 0; j < T.length; j += tsz) { const Tc = T.slice(j, j + tsz), n = Math.max(1, Math.floor(MAXP / Tc.length)); for (let i = 0; i < S.length; i += n) aman(S.slice(i, i + n), Tc); } };
+  if (full.length) chunk(full, pts.filter(k => !(E && E.eks.has(k))));
   if (rest.length) chunk([...new Set(rest.map(x => x[0]))], [...new Set(rest.map(x => x[1]))]);
   const wasUnsaved = unsaved; let got = 0, failed = 0;
-  Object.assign(roadJob, { run: true, done: 0, total: blocks.length, err: "" }); roadNote();
+  Object.assign(roadJob, { run: true, done: 0, total: blocks.length + ruteList.length, err: "" }); roadNote();
+  for (const [a, b] of ruteList) {
+    try {
+      const cfgB = blokCfg(), zona = cfgB.nama.flatMap(n => blokTitik[n] || []).slice(-50), loc = k => { const [la, ln] = kp(k); return { lat: la, lon: ln }; };
+      const body = { locations: [loc(a), loc(b)], costing: "auto", costing_options: { auto: cfgB.tol ? { exclude_tolls: true, use_tolls: 0 } : {} }, directions_options: { units: "km" } };
+      if (zona.length) body.exclude_locations = zona.map(([la, ln]) => ({ lat: la, lon: ln }));
+      const j = await valhalla(body);
+      if (j && j.trip && j.trip.summary && typeof j.trip.summary.length === "number") { J.d[at(a) + ":" + at(b)] = +j.trip.summary.length.toFixed(2); got++; }
+      else { failed++; roadJob.err = String((j && j.error) || "rute tidak ditemukan").slice(0, 120); }
+    } catch (e) { failed++; roadJob.err = e.name === "AbortError" ? "server rute tidak menjawab" : String(e.message || e).slice(0, 120); }
+    roadJob.done++; roadNote();
+  }
   for (const [S, T] of blocks) {
     try {
       const rows = await valhallaMatrix(S, T);
@@ -4704,7 +4733,7 @@ async function hitungJarak(manual) {
     roadJob.done++; roadNote();
   }
   J.t = Date.now(); roadJob.run = false;
-  if (failed || got < miss.length) roadJob.failKey = cfg + "|" + pts.length;
+  if (failed || got < miss0.length) roadJob.failKey = cfg + "|" + pts.length;
   saveJarakLocal();
   if (got) {
     if (plan && !plan.error) runPlan(true); renderTab();
@@ -4943,7 +4972,8 @@ async function drawMap() {
   const lines = [];
   trips.forEach((t, i) => {
     const col = mapDay === "all" ? dayColor(t.day) : tripColor(t, i);
-    const pts = [[d0.lat, d0.lng]].concat(gatePt(state) ? [gatePt(state)] : [], t.stops.map(s => [s.store.lat, s.store.lng]), gatePt(state) ? [gatePt(state)] : [], [[d0.lat, d0.lng]]);
+    const pulang = !isEksVeh(t.veh); // ekspedisi selesai di store terakhir
+    const pts = [[d0.lat, d0.lng]].concat(gatePt(state) ? [gatePt(state)] : [], t.stops.map(s => [s.store.lat, s.store.lng]), pulang && gatePt(state) ? [gatePt(state)] : [], pulang ? [[d0.lat, d0.lng]] : []);
     pts.forEach(p => bounds.push(p));
     const dash = t.shift > 1 ? "8 6" : null;
     const pl = L.polyline(pts, { color: col, weight: mapDay === "all" ? 3 : 4, opacity: .85, dashArray: dash }).addTo(mapLayer);
