@@ -36,6 +36,24 @@
    "kapasitasKg": 2500,
    "maksShift": 1,
    "bbm": "Solar"
+  },
+  {
+   "id": "vcdd005",
+   "aktif": true,
+   "jenis": "CDD Box",
+   "plat": "DD 0005 LZ",
+   "kapasitasKg": 6000,
+   "maksShift": 1,
+   "bbm": "Solar"
+  },
+  {
+   "id": "vcdd006",
+   "aktif": true,
+   "jenis": "CDD Box",
+   "plat": "DD 0006 LZ",
+   "kapasitasKg": 6000,
+   "maksShift": 1,
+   "bbm": "Solar"
   }
  ],
  "stores": [
@@ -2172,7 +2190,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796747236741,
+ "_savedAt": 1796747864693,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
