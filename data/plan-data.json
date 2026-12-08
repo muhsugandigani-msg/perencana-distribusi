@@ -2177,7 +2177,7 @@
    "aktif": true,
    "tingkat": "sedang"
   },
-  "optimasiMendalam": false,
+  "optimasiMendalam": true,
   "loadingHariPertama": "malam",
   "mingguMulai": "2026-11-30",
   "titikGudang": "https://www.google.com/maps/place/5%C2%B006'07.5%22S+119%C2%B028'39.3%22E/@-5.102094,119.477585,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.102094!4d119.477585?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
@@ -2189,7 +2189,7 @@
   },
   "loadMuatanV1": true,
   "posLoadingGudang": 1,
-  "tingkatOptimasi": "sedang",
+  "tingkatOptimasi": "tinggi",
   "rasioGudangKgMenit": 60,
   "ritRapat": {
    "aktif": true,
@@ -2199,7 +2199,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796749978432,
+ "_savedAt": 1796750651398,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
