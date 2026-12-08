@@ -656,7 +656,7 @@ function renderStore() {
     </div>
     <div class="addways">
       <div class="card way"><div><b>Cara 1 · Manual</b><span class="hint help">Isi nama dan tempel link Maps.</span></div><button class="btn primary" type="button" id="addS">＋ Tambah store</button></div>
-      <div class="card way"><div><b>Cara 2 · Upload Excel</b><span class="hint help">Nama sama diperbarui, nama baru ditambah.</span>${lastImport ? `<span class="imp ok">✓ ${esc(lastImport)}</span>` : ""}</div><div class="btns"><button class="btn" type="button" id="tplS">⤓ Unduh template</button><button class="btn primary" type="button" id="upS">⤒ Upload Excel</button></div></div>
+      <div class="card way"><div><b>Cara 2 · Upload Excel</b><span class="hint help">Nama sama diperbarui, nama baru ditambah.</span>${lastImport ? `<span class="imp ok">✓ ${esc(lastImport)}</span>` : ""}</div><div class="btns"><button class="btn" type="button" id="dlS">⤓ Unduh data store</button><button class="btn" type="button" id="tplS">⤓ Unduh template</button><button class="btn primary" type="button" id="upS">⤒ Upload Excel</button></div></div>
     </div>
     ${nOrigin === 0 ? `<div class="banner bad"><b>Belum ada Origin.</b> Tandai gudang dengan Jenis Antaran "Origin".</div>` : nOrigin > 1 ? `<div class="banner warn">Ada ${nOrigin} titik Origin aktif. Yang dipakai hanya yang paling atas.</div>` : ""}
     <div class="card tbl-wrap lock pin2"><table>
@@ -664,6 +664,7 @@ function renderStore() {
     <tbody>${rows || `<tr><td colspan="18" class="empty">Tidak ada store.</td></tr>`}</tbody></table></div>
     <p class="hint">${act.length} store tujuan aktif · total muatan per minggu <b>${fmtNum(wk)} kg (${ton(wk)})</b>. Link pendek (maps.app.goo.gl) tidak terbaca: buka dulu, lalu salin URL lengkapnya.</p>`;
   $("#tplS").onclick = storeTemplate;
+  $("#dlS").onclick = storeDownload;
   $("#upS").onclick = () => { if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat."); $("#fileStore").click(); };
   $("#addS").onclick = () => { state.stores.push({ id: uid("s"), aktif: true, nama: "Store baru", alamat: "", link: "", lat: null, lng: null, buka: "08:00", tutup: "21:00", beratKg: 500, frek: 1, antaran: "Tujuan", loading: "Menurunkan", hariOperasi: [0, 1, 2, 3, 4, 5, 6] }); storeFilter = ""; save(); renderStore(); };
   $("#geoAll").onclick = async () => {
@@ -1467,6 +1468,22 @@ function storeTemplate() {
   const ws = XLSX.utils.aoa_to_sheet([STORE_HEAD, ...contoh]);
   ws["!cols"] = STORE_HEAD.map(h => ({ wch: /Nama|Alamat|Link/.test(h) ? 30 : 16 }));
   XLSX.utils.book_append_sheet(wb, ws, "Store");
+  addPetunjukStore(wb);
+  saveFile("Template_Store.xlsx", new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" })), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+}
+function storeDownload() {
+  if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat.");
+  if (!state.stores.length) return toast("Belum ada data store.");
+  const wb = XLSX.utils.book_new();
+  const ws = XLSX.utils.aoa_to_sheet(storeRows());
+  ws["!cols"] = STORE_HEAD.map(h => ({ wch: /Nama|Alamat|Link/.test(h) ? 30 : 16 }));
+  ws["!autofilter"] = { ref: "A1:" + XLSX.utils.encode_col(STORE_HEAD.length - 1) + "1" };
+  XLSX.utils.book_append_sheet(wb, ws, "Store");
+  addPetunjukStore(wb);
+  saveFile("Data_Store_" + stamp() + ".xlsx", new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" })), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+  toast(state.stores.length + " store diunduh");
+}
+function addPetunjukStore(wb) {
   const pet = [["Kolom", "Keterangan"],
     ["Nama store", "Wajib. Kunci pencocokan: nama yang sama (huruf besar/kecil & spasi diabaikan) akan MEMPERBARUI store yang sudah ada."],
     ["Link maps", "Link titik Google Maps (URL lengkap). Latitude/longitude & alamat terisi otomatis dari link."],
@@ -1485,7 +1502,6 @@ function storeTemplate() {
     ["Aturan upload", "Store yang sama = diperbarui dengan data terbaru. Store baru = ditambahkan. Store yang tidak ada di file = tetap ada (tidak dihapus). Sel kosong tidak menimpa data lama."]];
   const wp = XLSX.utils.aoa_to_sheet(pet); wp["!cols"] = [{ wch: 24 }, { wch: 110 }];
   XLSX.utils.book_append_sheet(wb, wp, "Petunjuk");
-  saveFile("Template_Store.xlsx", new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" })), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 }
 function importStores(file) {
   const rd = new FileReader();
@@ -1572,6 +1588,7 @@ $("#menuPop").addEventListener("click", e => {
   if (a === "excel") exportExcel();
   if (a === "importStore") { if (typeof XLSX === "undefined") return toast("Library Excel gagal dimuat."); $("#fileStore").click(); }
   if (a === "template") storeTemplate();
+  if (a === "unduhStore") storeDownload();
   if (a === "github") ghDialog();
   if (a === "muatbersama") muatBersama();
   if (a === "clear") askConfirm("Kosongkan semua kendaraan dan store? Parameter dan jam istirahat tetap.", [["Ya, kosongkan", () => { stopDeep(); state.vehicles = []; state.stores = []; save(); plan = null; planWeeks = null; mapDrawn = null; renderTab(); }]]);
