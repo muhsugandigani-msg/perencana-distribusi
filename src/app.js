@@ -125,6 +125,18 @@ function applyShared(f, quiet) {
   try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} markSynced(shared.at);
   unsaved = false; if (!loadSavedPlan()) planDirty = true; renderTab(); saveStatus(); // tampilkan plan terakhir yang disimpan; plan baru dibuat saat tombol "Buat Plan" diklik
   if (!quiet) toast("Data bersama terbaru dimuat dari GitHub.");
+  lengkapiAlamat();
+}
+/* Store yang sudah punya koordinat tapi alamat/kota masih kosong (mis. store baru dari upload Excel) diisi otomatis
+   sekali per sesi. Hanya di perangkat yang punya token simpan, supaya perangkat lain tidak tertahan "belum disimpan". */
+const alamatDicoba = new Set();
+async function lengkapiAlamat() {
+  if (!ghToken()) return;
+  const list = state.stores.filter(s => s.lat != null && s.lng != null && (!String(s.alamat || "").trim() || !String(s.kota || "").trim()) && !alamatDicoba.has(s.id));
+  if (!list.length) return;
+  list.forEach(s => alamatDicoba.add(s.id));
+  const ok = await isiAlamatBanyak(list);
+  if (ok) toast(ok + " store dilengkapi alamat/kota otomatis. Klik Simpan agar masuk data bersama.", 6000);
 }
 /* Data bersama = sumber utama (Gandi 2026-12-01: buka di laptop/tablet/HP datanya harus sama).
    Membaca data bersama TIDAK perlu token (repo publik); token hanya untuk menyimpan.
@@ -389,7 +401,7 @@ let geoLast = 0; const geoTimers = {};
 function fmtAlamat(ad) {
   if (!ad) return "";
   const jalan = ad.road ? ad.road + (ad.house_number ? " No. " + ad.house_number : "") : (ad.commercial || ad.industrial || ad.amenity || ad.neighbourhood || "");
-  const parts = [jalan, ad.suburb || ad.village || ad.hamlet, ad.city_district || ad.district || ad.municipality || ad.town || ad.village];
+  const parts = [jalan, ad.suburb || ad.village || ad.hamlet, ad.city_district || ad.district || ad.subdistrict || ad.municipality || ad.town || ad.village];
   return parts.filter((x, i, arr) => x && arr.indexOf(x) === i).join(", ");
 }
 // 98 kota (bukan kabupaten) di Indonesia; OSM kadang menandai ibu kota kabupaten sebagai "city"
@@ -397,7 +409,7 @@ const KOTA_ID = new Set("banda aceh,langsa,lhokseumawe,sabang,subulussalam,binja
 function fmtKota(ad) {
   if (!ad) return "";
   const pre = (n, p) => /^(kota|kabupaten|kab\.)\s/i.test(n) ? n.replace(/^kab\.\s*/i, "Kabupaten ") : p + " " + n;
-  const kab = ad.county || ad.regency, kota = ad.city;
+  const kab = ad.county || ad.regency, kota = ad.city || ad.town;
   if (kab) return pre(kab, "Kabupaten");
   if (kota) return pre(kota, KOTA_ID.has(kota.toLowerCase().replace(/^kota\s+/, "").trim()) ? "Kota" : "Kabupaten");
   return "";
@@ -1610,7 +1622,7 @@ $("#fileStore").onchange = e => { const f = e.target.files[0]; if (f) importStor
   try { mergeJarak(JSON.parse(localStorage.getItem(JARAK_LS) || "null")); } catch (e) {}
   loadSavedPlan(); // plan terakhir yang disimpan langsung tampil; plan baru hanya dibuat saat tombol "Buat Plan" diklik
   setTab(t);
-  loadShared();
+  loadShared().then(() => lengkapiAlamat());
 })();
 window.addEventListener("resize", () => { clearTimeout(ganttRs); ganttRs = setTimeout(() => { const w = $("#p-gantt").clientWidth; if (tab === "gantt" && plan && Math.abs(w - ganttW) > 40) renderGantt(); }, 200); });
 
