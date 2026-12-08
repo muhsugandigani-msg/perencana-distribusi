@@ -43,7 +43,7 @@ function normalize(s) {
   s.params.lalin.jamSibuk = arrObj(s.params.lalin.jamSibuk);
   ["pusat", "fPusat", "fPusatLuar", "fPinggir"].forEach(k => delete s.params.lalin[k]);
   const num = v => v === "" || v == null || isNaN(+v) ? null : +v;
-  s.stores.forEach(x => { x.id = String(x.id || uid("s")); x.nama = String(x.nama ?? ""); const dl = v => [...new Set(v.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (!Array.isArray(x.hariOperasi)) x.hariOperasi = Array.isArray(x.hariTetap) && x.hariTetap.length ? x.hariTetap : [0, 1, 2, 3, 4, 5, 6]; x.hariOperasi = dl(x.hariOperasi); delete x.hariTetap; x.lat = num(x.lat); x.lng = num(x.lng); if (x.lat != null && (Math.abs(x.lat) > 90 || Math.abs(x.lng ?? 0) > 180)) { x.lat = null; x.lng = null; } x.beratKg = num(x.beratKg) ?? 0; x.frek = num(x.frek) ?? 1; if (x.frek < 0) x.frek = 0; const mk = num(x.mingguKe); if (mk >= 1 && mk <= 5) x.mingguKe = Math.round(mk); else delete x.mingguKe; const ak = aksesList(x.akses); if (ak.length) x.akses = ak; else delete x.akses; if (x.prioritas !== "Tinggi" && x.prioritas !== "Rendah") delete x.prioritas; });
+  s.stores.forEach(x => { x.id = String(x.id || uid("s")); x.nama = String(x.nama ?? ""); const dl = v => [...new Set(v.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (!Array.isArray(x.hariOperasi)) x.hariOperasi = Array.isArray(x.hariTetap) && x.hariTetap.length ? x.hariTetap : [0, 1, 2, 3, 4, 5, 6]; x.hariOperasi = dl(x.hariOperasi); delete x.hariTetap; x.lat = num(x.lat); x.lng = num(x.lng); if (x.lat != null && (Math.abs(x.lat) > 90 || Math.abs(x.lng ?? 0) > 180)) { x.lat = null; x.lng = null; } if (x.lat == null || x.lng == null) { const pk = parseKoordinat(x.link); if (pk && pk.lat != null) { x.lat = pk.lat; x.lng = pk.lng; } else { x.lat = null; x.lng = null; } } x.beratKg = num(x.beratKg) ?? 0; x.frek = num(x.frek) ?? 1; if (x.frek < 0) x.frek = 0; const mk = num(x.mingguKe); if (mk >= 1 && mk <= 5) x.mingguKe = Math.round(mk); else delete x.mingguKe; const ak = aksesList(x.akses); if (ak.length) x.akses = ak; else delete x.akses; if (x.prioritas !== "Tinggi" && x.prioritas !== "Rendah") delete x.prioritas; });
   // alamat lama "Makassar" pada store contoh -> pakai alamat hasil koordinat
   s.stores.forEach(x => { if (String(x.alamat || "").trim().toLowerCase() === "makassar") { const smp = SAMPLE.stores.find(y => y.id === x.id && Math.abs(y.lat - x.lat) < 1e-6 && Math.abs(y.lng - x.lng) < 1e-6); if (smp) { x.alamat = smp.alamat; x.alamatAuto = true; } } });
   // kolom Kota/Kabupaten baru: store contoh yang alamatnya otomatis ikut alamat & kota dari data contoh
@@ -1520,7 +1520,7 @@ function importStores(file) {
       const has = (r, k) => c[k] >= 0 && String(r[c[k]] ?? "").trim() !== "";
       const normT = v => { if (typeof v === "number" && v >= 0 && v < 1.0001) v = fmtJam(Math.min(1439, Math.round(v * 1440))); const m = toMin(v); return m == null ? "" : fmtJam(m); };
       const byName = new Map(); state.stores.forEach((s, i) => { const k = normNama(s.nama); if (!byName.has(k)) byName.set(k, i); });
-      const touched = new Set(); let upd = 0, add = 0; const added = []; const geo = [];
+      const touched = new Set(); let upd = 0, add = 0, badKoord = 0; const tanpaKoord = []; const added = []; const geo = [];
       for (const r of rows.slice(1)) {
         const nama = String(cell(r, "nama") || "").trim(); if (!nama) continue;
         const key = normNama(nama);
@@ -1533,10 +1533,16 @@ function importStores(file) {
         if (has(r, "antaran")) s.antaran = /orig/i.test(cell(r, "antaran")) ? "Origin" : "Tujuan";
         if (has(r, "alamat")) { s.alamat = String(cell(r, "alamat")).trim(); s.alamatAuto = false; }
         if (has(r, "kota")) s.kota = String(cell(r, "kota")).trim();
+        // Koordinat: kolom lat/long Excel dipakai bila nilainya masuk akal; bila kosong/tidak wajar
+        // (Excel berlocale Indonesia bisa membuang titik desimal: -5.1019978 -> -51019978) atau jauh (>~5 km)
+        // dari titik di link, koordinat diambil dari link titik maps. Tidak terbaca sama sekali -> nilai lama tetap.
         let lat = has(r, "lat") ? parseNum(cell(r, "lat"), true) : NaN, lng = has(r, "lng") ? parseNum(cell(r, "lng"), true) : NaN;
+        if (!(Math.abs(lat) <= 90 && Math.abs(lng) <= 180) || (lat === 0 && lng === 0)) { if (has(r, "lat") || has(r, "lng")) badKoord++; lat = NaN; lng = NaN; }
         const oldLat = s.lat, oldLng = s.lng;
-        if (has(r, "link")) { const link = String(cell(r, "link")).trim(); s.link = link; if (isNaN(lat) || isNaN(lng)) { const p = parseKoordinat(link); if (p && p.lat != null) { lat = p.lat; lng = p.lng; } } }
+        if (has(r, "link")) { const link = String(cell(r, "link")).trim(); s.link = link; const p = parseKoordinat(link); if (p && p.lat != null && (isNaN(lat) || Math.abs(lat - p.lat) > 0.05 || Math.abs(lng - p.lng) > 0.05)) { lat = p.lat; lng = p.lng; } }
         if (!isNaN(lat) && !isNaN(lng)) { s.lat = lat; s.lng = lng; }
+        else if (s.lat == null) { const p = parseKoordinat(s.link); if (p && p.lat != null) { s.lat = p.lat; s.lng = p.lng; } }
+        if (s.lat == null) tanpaKoord.push(s.nama);
         const moved = s.lat != null && (oldLat !== s.lat || oldLng !== s.lng);
         if (moved && !has(r, "alamat")) { s.alamatAuto = true; if (!has(r, "kota")) s.kota = ""; }
         if (s.lat != null && (moved || !s.alamat || !s.kota)) geo.push(s);
@@ -1554,7 +1560,7 @@ function importStores(file) {
       if (!touched.size) throw new Error("tidak ada baris store");
       const tetap = state.stores.length - touched.size;
       save(); storeFilter = ""; setTab("store");
-      const msg = `Upload "${file.name}": ${upd} store diperbarui, ${add} ditambah, ${tetap} tetap.`;
+      const msg = `Upload "${file.name}": ${upd} store diperbarui, ${add} ditambah, ${tetap} tetap.` + (badKoord ? ` ${badKoord} baris lat/long tidak wajar diabaikan (koordinat diambil dari link).` : "") + (tanpaKoord.length ? ` ${tanpaKoord.length} store belum punya koordinat (cek link titik maps): ${tanpaKoord.slice(0, 5).join(", ")}${tanpaKoord.length > 5 ? ", …" : ""}.` : "");
       lastImport = msg; renderStore(); toast(msg, 5000);
       isiAlamatBanyak([...new Set(geo)]);
     } catch (e) { toast("Upload gagal: " + e.message, 4000); }

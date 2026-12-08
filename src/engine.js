@@ -25,7 +25,8 @@ function parseKoordinat(txt) {
     new RegExp("/place/" + num + ",\\s*" + num),
     new RegExp("/dir/[^/]*?" + num + ",\\s*" + num),
     new RegExp("^" + num + "\\s*[, ]\\s*" + num + "$"),
-    new RegExp(num + ",\\s*" + num),
+    new RegExp("/search/" + num + ",[\\s+]*" + num),
+    new RegExp(num + ",[\\s+]*" + num),
   ];
   for (const p of pats) {
     const m = txt.match(p);
