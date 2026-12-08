@@ -931,7 +931,7 @@
    "tutup": "22:00",
    "beratKg": 4697,
    "frek": 1,
-   "antaran": "Tujuan",
+   "antaran": "Ekspedisi",
    "loading": "Menurunkan",
    "alamatAuto": false,
    "hariOperasi": [
@@ -983,7 +983,7 @@
    "tutup": "22:00",
    "beratKg": 3617.8,
    "frek": 1,
-   "antaran": "Tujuan",
+   "antaran": "Ekspedisi",
    "loading": "Menurunkan",
    "alamatAuto": false,
    "hariOperasi": [
@@ -1867,7 +1867,7 @@
    "tutup": "22:00",
    "beratKg": 1293,
    "frek": 1,
-   "antaran": "Tujuan",
+   "antaran": "Ekspedisi",
    "loading": "Menurunkan",
    "hariOperasi": [
     0,
@@ -1893,7 +1893,7 @@
    "tutup": "22:00",
    "beratKg": 1293,
    "frek": 1,
-   "antaran": "Tujuan",
+   "antaran": "Ekspedisi",
    "loading": "Menurunkan",
    "hariOperasi": [
     0,
@@ -1919,7 +1919,7 @@
    "tutup": "22:00",
    "beratKg": 1573,
    "frek": 1,
-   "antaran": "Tujuan",
+   "antaran": "Ekspedisi",
    "loading": "Menurunkan",
    "hariOperasi": [
     0,
@@ -2172,7 +2172,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796746786256,
+ "_savedAt": 1796747236741,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
