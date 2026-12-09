@@ -1587,7 +1587,7 @@
   },
   {
    "id": "sj827zd",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken MONCONGLOE",
    "alamat": "Jalan Poros Batas Kota Makassar - Pamanjengan - Benteng Gajah, Katimbang, Biringkanaya",
    "kota": "Kabupaten Maros",
@@ -1717,7 +1717,7 @@
   },
   {
    "id": "sjngoun",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken BAKSO RAPPANG",
    "alamat": "Jalan Tamalanrea Raya, Tamalanrea",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796817806526,
+ "_savedAt": 1796817830879,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796817806526,
-  "sig": "keqjw5:34338",
+  "at": 1796817830879,
+  "sig": "t4kla7:34336",
   "weekSel": 0,
   "meta": {
    "H": 1,
