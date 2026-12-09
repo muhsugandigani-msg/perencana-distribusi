@@ -33,7 +33,7 @@
    "aktif": true,
    "jenis": "Traga Box",
    "plat": "DD 0004 LZ",
-   "kapasitasKg": 2500,
+   "kapasitasKg": 3500,
    "maksShift": 1,
    "bbm": "Solar"
   },
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796800873178,
+ "_savedAt": 1796801625617,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796800873178,
-  "sig": "12r6iob:34688",
+  "at": 1796801625617,
+  "sig": "1xglkbw:34688",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -7008,7 +7008,7 @@
        "aktif": true,
        "jenis": "Traga Box",
        "plat": "DD 0004 LZ",
-       "kapasitasKg": 2500,
+       "kapasitasKg": 3500,
        "maksShift": 1,
        "bbm": "Solar"
       }
@@ -7428,7 +7428,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
@@ -8239,7 +8239,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
@@ -9295,7 +9295,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
@@ -9880,7 +9880,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
@@ -10567,7 +10567,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
@@ -11476,7 +11476,7 @@
         "aktif": true,
         "jenis": "Traga Box",
         "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
+        "kapasitasKg": 3500,
         "maksShift": 1,
         "bbm": "Solar"
        }
