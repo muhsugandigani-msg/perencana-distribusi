@@ -1639,7 +1639,7 @@
   },
   {
    "id": "s5t8790",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken MANGGA 3",
    "alamat": "Jalan Kotipa Raya, Katimbang, Biringkanaya",
    "kota": "Kota Makassar",
@@ -1665,7 +1665,7 @@
   },
   {
    "id": "s1ha20w",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken TANJUNG BUNGA",
    "alamat": "Jalan Johar, Tanjung Merdeka, Tamalate",
    "kota": "Kota Makassar",
@@ -1691,7 +1691,7 @@
   },
   {
    "id": "srkwent",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken PATTALASSANG",
    "alamat": "Sunggumanai, Pattallassang",
    "kota": "Kabupaten Gowa",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796818327959,
+ "_savedAt": 1796818343475,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796818327959,
-  "sig": "19178h5:34334",
+  "at": 1796818343475,
+  "sig": "fa170o:34331",
   "weekSel": 0,
   "meta": {
    "H": 1,
