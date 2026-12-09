@@ -1171,7 +1171,7 @@
   },
   {
    "id": "slmht0j",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken SERUNI",
    "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
    "kota": "Kota Makassar",
@@ -1353,7 +1353,7 @@
   },
   {
    "id": "s9cg8pf",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken PONGTIKU",
    "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796815821961,
+ "_savedAt": 1796815998390,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796815821961,
-  "sig": "18r4l5n:34356",
+  "at": 1796815998390,
+  "sig": "sfnm05:34354",
   "weekSel": 0,
   "meta": {
    "H": 1,
