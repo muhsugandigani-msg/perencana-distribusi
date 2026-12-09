@@ -39,7 +39,7 @@
   },
   {
    "id": "vcdd005",
-   "aktif": true,
+   "aktif": false,
    "jenis": "CDD Box",
    "plat": "DD 0005 LZ",
    "kapasitasKg": 6000,
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796793585056,
+ "_savedAt": 1796793826474,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796793585056,
-  "sig": "uhw0xl:34698",
+  "at": 1796793826474,
+  "sig": "58910k:34699",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -7016,7 +7016,7 @@
      {
       "$v": "vcdd005",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "CDD Box",
        "plat": "DD 0005 LZ",
        "kapasitasKg": 6000,
@@ -7655,7 +7655,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
@@ -8614,7 +8614,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
@@ -9724,7 +9724,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
@@ -10736,7 +10736,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
@@ -11744,7 +11744,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
@@ -12803,7 +12803,7 @@
       "veh": {
        "$v": "vcdd005",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0005 LZ",
         "kapasitasKg": 6000,
