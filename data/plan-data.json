@@ -1311,7 +1311,7 @@
   },
   {
    "id": "s1iqajf",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken BATANGASE MAROS",
    "alamat": "Bontoa, Mandai",
    "kota": "Kabupaten Maros",
@@ -1337,7 +1337,7 @@
   },
   {
    "id": "sxtp9r0",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken KAKATUA",
    "alamat": "Mariso",
    "kota": "Kota Makassar",
@@ -1363,7 +1363,7 @@
   },
   {
    "id": "skimyh3",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken RAJAWALI",
    "alamat": "Jalan Rajawali, Panambungan, Mariso",
    "kota": "Kota Makassar",
@@ -1805,7 +1805,7 @@
   },
   {
    "id": "s8n43g6",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken ZUNAFE",
    "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
    "kota": "Kota Makassar",
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796799890159,
+ "_savedAt": 1796800218036,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796799890159,
-  "sig": "13ixck8:34695",
+  "at": 1796800218036,
+  "sig": "1yzr2zw:34691",
   "weekSel": 0,
   "meta": {
    "H": 1,
