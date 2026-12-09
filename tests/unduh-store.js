@@ -10,8 +10,8 @@ const { chromium } = require('playwright'); const XLSX = require(process.env.XLS
   const [dl] = await Promise.all([p.waitForEvent('download'), p.click('#dlS')]);
   const f = '/tmp/unduh-store.xlsx'; await dl.saveAs(f);
   const wb = XLSX.readFile(f); const rows = XLSX.utils.sheet_to_json(wb.Sheets.Store, { header: 1 });
-  const tpl = await p.evaluate(() => STORE_HEAD);
-  const ok1 = JSON.stringify(rows[0]) === JSON.stringify(tpl) && rows.length - 1 === n && wb.SheetNames.includes('Petunjuk');
+  const tpl = await p.evaluate(() => ["No", ...STORE_HEAD]);
+  const ok1 = JSON.stringify(rows[0]) === JSON.stringify(tpl) && rows.length - 1 === n && rows.slice(1).every((r, k) => r[0] === k + 1) && wb.SheetNames.includes('Petunjuk');
   console.log('nama file', dl.suggestedFilename(), '| baris', rows.length - 1, 'store', n, '| header sama template', ok1);
   await p.setInputFiles('#fileStore', f); await p.waitForTimeout(800);
   const after = await snap();
