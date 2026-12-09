@@ -2049,7 +2049,7 @@
    "aktif": true,
    "km": 5
   },
-  "kecepatan": 40,
+  "kecepatan": 50,
   "kecV1": true,
   "optimasiOffV1": true
  },
@@ -2101,7 +2101,7 @@
   },
   {
    "id": "vgz7p6h",
-   "aktif": true,
+   "aktif": false,
    "jenis": "Motor",
    "plat": "DD 1006 LZ",
    "kapasitasKg": 70,
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796804087967,
+ "_savedAt": 1796804114030,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796804087967,
-  "sig": "1yl0k5p:34349",
+  "at": 1796804114030,
+  "sig": "1a43461:34350",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -6977,7 +6977,7 @@
      {
       "$v": "vgz7p6h",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "Motor",
        "plat": "DD 1006 LZ",
        "kapasitasKg": 70,
@@ -9392,7 +9392,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -11762,7 +11762,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -14132,7 +14132,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -16502,7 +16502,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -18872,7 +18872,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -21242,7 +21242,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
@@ -23576,7 +23576,7 @@
       "veh": {
        "$v": "vgz7p6h",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1006 LZ",
         "kapasitasKg": 70,
