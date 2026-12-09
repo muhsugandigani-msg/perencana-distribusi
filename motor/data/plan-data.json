@@ -2015,7 +2015,7 @@
    ]
   },
   "fairness": {
-   "aktif": true,
+   "aktif": false,
    "tingkat": "sedang",
    "rit": true,
    "toko": true,
@@ -2074,7 +2074,7 @@
   },
   {
    "id": "vzj71al",
-   "aktif": true,
+   "aktif": false,
    "jenis": "Motor",
    "plat": "DD 1003 LZ",
    "kapasitasKg": 70,
@@ -2083,7 +2083,7 @@
   },
   {
    "id": "vixa166",
-   "aktif": true,
+   "aktif": false,
    "jenis": "Motor",
    "plat": "DD 1004 LZ",
    "kapasitasKg": 70,
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796804274710,
+ "_savedAt": 1796805451244,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [

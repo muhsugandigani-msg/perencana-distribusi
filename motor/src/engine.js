@@ -840,6 +840,47 @@ function* buildPlanCore(state, opts) {
             if (ca + cb < vc[va] + vc[vb] - 0.5) { R[va] = La; R[vb] = Lb; vc[va] = ca; vc[vb] = cb; improved = true; }
           }
         }
+      // (e) versi motor: pindahkan satu rit utuh ke motor lain (motor yang masih longgar mengambil rit dari motor yang padat,
+      //     sehingga store yang tersisa bisa digabung ke rit di dekatnya dan tidak perlu rit terpisah)
+      for (let va = 0; va < vehicles.length; va++) for (let ra = 0; ra < R[va].length; ra++) {
+        const rit = R[va][ra]; if (!rit || !rit.length) continue;
+        const La = R[va].filter((r, i) => i !== ra).map(r => r.slice()); const ca = tryVeh(va, La); if (ca == null) continue;
+        let best = null;
+        for (let vb = 0; vb < vehicles.length; vb++) {
+          if (vb === va || R[vb].filter(r => r.length).length >= ritMax(vehicles[vb])) continue;
+          for (let p = 0; p <= R[vb].length; p++) {
+            const Lb = R[vb].map(r => r.slice()); Lb.splice(p, 0, rit.slice());
+            const cb = tryVeh(vb, Lb); if (cb == null) continue;
+            const delta = (ca - vc[va]) + (cb - vc[vb]);
+            if (delta < -0.5 && (!best || delta < best.delta)) best = { delta, vb, Lb, cb };
+          }
+        }
+        if (best) { R[va] = La.filter(r => r.length); vc[va] = ca; R[best.vb] = best.Lb.filter(r => r.length); vc[best.vb] = best.cb; improved = true; ra = 1e9; }
+      }
+      // (f) versi motor: bubarkan rit kecil, semua storenya disisipkan ke rit lain (boleh motor lain) bila total lebih murah
+      for (let va = 0; va < vehicles.length; va++) for (let ra = 0; ra < R[va].length; ra++) {
+        const rit = R[va][ra]; if (!rit || !rit.length || rit.length > 3) continue;
+        const RR = R.map(L => L.map(r => r.slice())); RR[va] = RR[va].filter((r, i) => i !== ra);
+        const vc2 = vc.slice(); { const c = tryVeh(va, RR[va]); if (c == null) continue; vc2[va] = c; }
+        let ok = true;
+        for (const s of rit) {
+          let best = null;
+          for (let vb = 0; vb < vehicles.length; vb++) for (let rb = 0; rb < RR[vb].length; rb++) {
+            const base = RR[vb][rb]; if (!base.length || base.some(x => x.id === s.id)) continue;
+            for (let q = 0; q <= base.length; q++) {
+              const Lb = RR[vb].map(r => r.slice()); Lb[rb] = base.slice(0, q).concat([s], base.slice(q));
+              const cb = tryVeh(vb, Lb); if (cb == null) continue;
+              const dl = cb - vc2[vb]; if (!best || dl < best.dl) best = { dl, vb, Lb, cb };
+            }
+          }
+          if (!best) { ok = false; break; }
+          RR[best.vb] = best.Lb; vc2[best.vb] = best.cb;
+        }
+        if (ok && vc2.reduce((x, y) => x + y, 0) < vc.reduce((x, y) => x + y, 0) - 0.5) {
+          for (let vi = 0; vi < vehicles.length; vi++) { R[vi] = RR[vi].filter(r => r.length); vc[vi] = vc2[vi]; }
+          improved = true; ra = 1e9;
+        }
+      }
       // (d) rapikan urutan tiap rit (2-opt + relokasi dalam rit)
       for (let vi = 0; vi < vehicles.length; vi++) for (let ri = 0; ri < R[vi].length; ri++) {
         const simR = st => { const L = R[vi].map(r => r.slice()); L[ri] = st; const c = tryVeh(vi, L); return c == null ? { ok: false } : { ok: true, ret: c }; };
