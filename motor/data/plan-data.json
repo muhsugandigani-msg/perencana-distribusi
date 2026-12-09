@@ -1535,7 +1535,7 @@
   },
   {
    "id": "seeudnh",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken PENGAYOMAN",
    "alamat": "Jalan Pengayoman, Masale, Panakkukang",
    "kota": "Kota Makassar",
@@ -1561,7 +1561,7 @@
   },
   {
    "id": "spv5gko",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken LAMADUKELLENG",
    "alamat": "Jalan Lamadukelleng, Losari, Ujung Pandang",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796817259739,
+ "_savedAt": 1796817320305,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796817259739,
-  "sig": "q19fti:34341",
+  "at": 1796817320305,
+  "sig": "ncdc3k:34339",
   "weekSel": 0,
   "meta": {
    "H": 1,
