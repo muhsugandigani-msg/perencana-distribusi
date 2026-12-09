@@ -944,7 +944,7 @@ function renderPlan() {
   const capUsed = T.length ? T.reduce((a, t) => a + Math.max(t.kgDel, t.kgPick) / (+t.veh.kapasitasKg || 1), 0) / T.length : 0;
   const nVisit = T.reduce((a, t) => a + t.stops.length, 0);
   const avgDur = T.length ? T.reduce((a, t) => a + t.dur, 0) / T.length : 0, avgPct = avgDur / (plan.H || 480);
-  let html = weekBarHtml() + `<div class="head"><div><h2>Plan Distribusi Mingguan${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p>Gudang: <b>${esc(plan.depot.nama)}</b></p><p class="help">Urutan prioritas: semua store terlayani, rit paling sedikit, lalu jam kerja dan jarak terpendek. Kapasitas, jam shift, istirahat, dan jam buka dipatuhi.</p></div></div>
+  let html = weekBarHtml() + `<div class="head"><div><h2>Plan Distribusi Mingguan${planWeeks && planWeeks.length > 1 ? " · " + esc(weekLabel(weekSel)) : ""}</h2><p>Gudang: <b>${esc(plan.depot.nama)}</b></p><p class="help">Urutan prioritas: semua store terlayani, rit paling sedikit, lalu jam kerja dan jarak terpendek. Kapasitas, jam shift, istirahat, dan jam buka dipatuhi.</p>${plan.opt && plan.opt.harianTetap ? `<p class="help"><b>Rute harian tetap:</b> ${plan.opt.harianTetap.store} store yang dikirim setiap hari memakai rute yang sama setiap hari (motor, rit, dan urutan store sama), dihitung dari hari ${esc(HARI[plan.opt.harianTetap.hariAcuan])}.</p>` : ""}</div></div>
     ${dirtyBanner()}
     ${planSavedAt ? `<div class="hint" style="margin:-4px 0 12px">📌 Plan tersimpan (${esc(new Date(planSavedAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }))}). Klik ▶ Buat Plan untuk hitung ulang.</div>` : ""}
     <div id="deepNote">${deepNoteHtml()}</div>

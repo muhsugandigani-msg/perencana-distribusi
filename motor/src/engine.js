@@ -493,9 +493,31 @@ function buildPlan(state, opts) { // sinkron (dipakai tes & mode biasa)
 }
 /* Generator: menghasilkan progres {fase, k, n} selama optimasi mendalam agar layar bisa diperbarui. */
 function* planGen(state, opts) {
+  opts = opts || {};
+  if (state.params && state.params.ruteHarianTetap !== false && !opts.base && !opts._harian) { const H = yield* harianGen(state, opts); if (H) return H; }
   try { Object.defineProperty(state, "_roadT", { value: roadTable(state), configurable: true, enumerable: false, writable: true }); } catch (e) {}
   try { const P = yield* buildPlanCore(state, opts || {}); if (P && !P.error) P.jarak = jarakInfo(state, P); return P; }
   finally { try { delete state._roadT; } catch (e) {} }
+}
+/* Rute harian tetap (versi motor, Gandi 2026-12-09): store yang dikirim setiap hari distribusi mendapat rute yang sama
+   setiap hari (motor, rit, dan urutan store sama). Rute dihitung sekali untuk hari acuan, yaitu hari dengan aktivitas gudang
+   terlama sehingga waktunya pasti cukup di hari lain, lalu dipakai untuk semua hari. Store yang tidak dikirim setiap hari
+   hanya disisipkan ke rute itu. */
+function* harianGen(state, opts) {
+  const days = state.params.hari.map((b, i) => b ? i : -1).filter(i => i >= 0); if (days.length < 2) return null;
+  const opsOk = s => days.every(d => !Array.isArray(s.hariOperasi) || s.hariOperasi.includes(d));
+  const daily = new Set(state.stores.filter(s => ikutRute(s, state) && Math.round(+s.frek || 0) >= days.length && opsOk(s)).map(s => s.id));
+  if (!daily.size) return null;
+  const actMin = d => (state.params.aktivitas || []).filter(a => Array.isArray(a.hari) && a.hari[d]).reduce((x, a) => x + (+a.durasi || 0), 0);
+  let d0 = days[0]; days.forEach(d => { if (actMin(d) > actMin(d0)) d0 = d; });
+  const one = Object.assign({}, state, { params: Object.assign({}, state.params, { hari: state.params.hari.map((b, i) => i === d0) }),
+    stores: state.stores.filter(s => s.antaran === "Origin" || daily.has(s.id)).map(s => daily.has(s.id) ? Object.assign({}, s, { frek: 1 }) : s) });
+  const P0 = yield* planGen(one, Object.assign({}, opts, { _harian: true }));
+  if (!P0 || P0.error || !Array.isArray(P0.trips)) return null;
+  const base = { trips: days.flatMap(d => P0.trips.map(t => Object.assign({}, t, { day: d }))), unserved: days.flatMap(d => (P0.unserved || []).map(u => Object.assign({}, u, { day: d }))) };
+  const P = yield* planGen(state, Object.assign({}, opts, { base, mendalam: false, _harian: true }));
+  if (P && !P.error) { P.opt = P.opt || {}; P.opt.harianTetap = { hariAcuan: d0, store: daily.size }; if (P0.opt) P.opt.harianInfo = P0.opt; }
+  return P;
 }
 function jarakInfo(state, P) { // berapa kaki perjalanan di plan final yang memakai jarak jalan sebenarnya
   const RT = roadTable(state); let real = 0, est = 0;
