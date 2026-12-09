@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796805451244,
+ "_savedAt": 1796806041682,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796804274710,
-  "sig": "1uwjpqd:34351",
+  "at": 1796806041682,
+  "sig": "q0qh52:34354",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -6944,7 +6944,7 @@
      {
       "$v": "vzj71al",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "Motor",
        "plat": "DD 1003 LZ",
        "kapasitasKg": 70,
@@ -6955,7 +6955,7 @@
      {
       "$v": "vixa166",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "Motor",
        "plat": "DD 1004 LZ",
        "kapasitasKg": 70,
@@ -8661,7 +8661,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -9244,7 +9244,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -10923,7 +10923,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -11500,7 +11500,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -13179,7 +13179,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -13756,7 +13756,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -15435,7 +15435,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -16012,7 +16012,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -17691,7 +17691,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -18268,7 +18268,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -19947,7 +19947,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -20524,7 +20524,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
@@ -22185,7 +22185,7 @@
       "veh": {
        "$v": "vzj71al",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1003 LZ",
         "kapasitasKg": 70,
@@ -22756,7 +22756,7 @@
       "veh": {
        "$v": "vixa166",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1004 LZ",
         "kapasitasKg": 70,
