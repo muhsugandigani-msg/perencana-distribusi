@@ -2089,9 +2089,27 @@
    "kapasitasKg": 70,
    "maksShift": 1,
    "bbm": "Bensin"
+  },
+  {
+   "id": "vwywubo",
+   "aktif": false,
+   "jenis": "Motor",
+   "plat": "",
+   "kapasitasKg": 70,
+   "maksShift": 1,
+   "bbm": "Bensin"
+  },
+  {
+   "id": "vgz7p6h",
+   "aktif": false,
+   "jenis": "Motor",
+   "plat": "",
+   "kapasitasKg": 70,
+   "maksShift": 1,
+   "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796803290932,
+ "_savedAt": 1796803987279,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
