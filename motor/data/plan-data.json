@@ -1847,7 +1847,7 @@
   },
   {
    "id": "s55hx9e",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken PARE-PARE 2",
    "alamat": "Jalan Sakinah, Bumi Harapan, Bacukiki Barat",
    "kota": "Kota Parepare",
@@ -1873,7 +1873,7 @@
   },
   {
    "id": "sn7nx51",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken PINRANG",
    "alamat": "Jalan Jenderal Sudirman, Jaya, Pinrang",
    "kota": "Kabupaten Pinrang",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796815088130,
+ "_savedAt": 1796815112798,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796815088131,
-  "sig": "z2kck1:34355",
+  "at": 1796815112798,
+  "sig": "38wjbb:34357",
   "weekSel": 0,
   "meta": {
    "H": 1,
