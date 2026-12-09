@@ -1596,32 +1596,6 @@
    "alamatAuto": true
   },
   {
-   "id": "s8n43g6",
-   "aktif": true,
-   "nama": "Lazuna Chicken ZUNAFE",
-   "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
-   "kota": "Kota Makassar",
-   "link": "https://www.google.com/maps/search/-5.116852,+119.511469?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=533caffa-9b7d-4b05-a000-e3b51cac3112",
-   "lat": -5.116852,
-   "lng": 119.511469,
-   "buka": "07:00",
-   "tutup": "22:00",
-   "beratKg": 2023.7,
-   "frek": 1,
-   "antaran": "Tujuan",
-   "loading": "Menurunkan",
-   "hariOperasi": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "alamatAuto": true
-  },
-  {
    "id": "seeudnh",
    "aktif": true,
    "nama": "Lazuna Chicken PENGAYOMAN",
@@ -1685,32 +1659,6 @@
    "buka": "07:00",
    "tutup": "22:00",
    "beratKg": 874.1,
-   "frek": 1,
-   "antaran": "Tujuan",
-   "loading": "Menurunkan",
-   "hariOperasi": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "alamatAuto": true
-  },
-  {
-   "id": "sjngoun",
-   "aktif": true,
-   "nama": "Lazuna Chicken BAKSO RAPPANG",
-   "alamat": "Jalan Tamalanrea Raya, Tamalanrea",
-   "kota": "Kota Makassar",
-   "link": "https://www.google.com/maps/place/5%C2%B007'55.9%22S+119%C2%B030'02.7%22E/@-5.132192,119.50075,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.132192!4d119.50075?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
-   "lat": -5.132192,
-   "lng": 119.50075,
-   "buka": "07:00",
-   "tutup": "22:00",
-   "beratKg": 1573,
    "frek": 1,
    "antaran": "Tujuan",
    "loading": "Menurunkan",
@@ -1815,6 +1763,58 @@
    "buka": "07:00",
    "tutup": "22:00",
    "beratKg": 851.1,
+   "frek": 1,
+   "antaran": "Tujuan",
+   "loading": "Menurunkan",
+   "hariOperasi": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alamatAuto": true
+  },
+  {
+   "id": "sjngoun",
+   "aktif": true,
+   "nama": "Lazuna Chicken BAKSO RAPPANG",
+   "alamat": "Jalan Tamalanrea Raya, Tamalanrea",
+   "kota": "Kota Makassar",
+   "link": "https://www.google.com/maps/place/5%C2%B007'55.9%22S+119%C2%B030'02.7%22E/@-5.132192,119.50075,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.132192!4d119.50075?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+   "lat": -5.132192,
+   "lng": 119.50075,
+   "buka": "07:00",
+   "tutup": "22:00",
+   "beratKg": 1573,
+   "frek": 1,
+   "antaran": "Tujuan",
+   "loading": "Menurunkan",
+   "hariOperasi": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alamatAuto": true
+  },
+  {
+   "id": "s8n43g6",
+   "aktif": true,
+   "nama": "Lazuna Chicken ZUNAFE",
+   "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
+   "kota": "Kota Makassar",
+   "link": "https://www.google.com/maps/search/-5.116852,+119.511469?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=533caffa-9b7d-4b05-a000-e3b51cac3112",
+   "lat": -5.116852,
+   "lng": 119.511469,
+   "buka": "07:00",
+   "tutup": "22:00",
+   "beratKg": 2023.7,
    "frek": 1,
    "antaran": "Tujuan",
    "loading": "Menurunkan",
@@ -2199,7 +2199,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796776555770,
+ "_savedAt": 1796776858022,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -7025,8 +7025,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796776555771,
-  "sig": "3n8zu3:35426",
+  "at": 1796776858022,
+  "sig": "mbc1jf:35426",
   "weekSel": 0,
   "meta": {
    "H": 1,
