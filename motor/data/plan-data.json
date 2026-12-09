@@ -5,7 +5,7 @@
    "aktif": true,
    "jenis": "Motor 1",
    "plat": "DD 1001 LZ",
-   "kapasitasKg": 150,
+   "kapasitasKg": 100,
    "maksShift": 1,
    "bbm": "Bensin"
   },
@@ -14,7 +14,7 @@
    "aktif": true,
    "jenis": "Motor 2",
    "plat": "DD 1002 LZ",
-   "kapasitasKg": 150,
+   "kapasitasKg": 100,
    "maksShift": 1,
    "bbm": "Bensin"
   }
@@ -1366,5 +1366,5 @@
   "jalurGudang": {},
   "optimasiOffV1": true
  },
- "_savedAt": 1796778386161
+ "_savedAt": 1796778613934
 }
