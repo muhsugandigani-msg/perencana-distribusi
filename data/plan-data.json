@@ -1128,7 +1128,7 @@
   },
   {
    "id": "s43",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken Antang 2",
    "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
    "kota": "Kota Makassar",
@@ -1154,7 +1154,7 @@
   },
   {
    "id": "si6a5ih",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken Barombong",
    "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
    "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -1181,7 +1181,7 @@
   },
   {
    "id": "sgqfyld",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken LANTO DG PASEWANG",
    "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
    "kota": "Kota Makassar",
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796799056409,
+ "_savedAt": 1796799093115,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796799056409,
-  "sig": "ox4okl:34702",
+  "at": 1796799093115,
+  "sig": "58910k:34699",
   "weekSel": 0,
   "meta": {
    "H": 1,
