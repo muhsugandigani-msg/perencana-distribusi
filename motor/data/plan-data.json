@@ -1984,7 +1984,7 @@
      true,
      true,
      true,
-     false
+     true
     ],
     "berlaku": "shift1",
     "dihitung": true,
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796815572650,
+ "_savedAt": 1796815641542,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796815572650,
-  "sig": "xvhp3a:34357",
+  "at": 1796815641542,
+  "sig": "18r4l5n:34356",
   "weekSel": 0,
   "meta": {
    "H": 1,
