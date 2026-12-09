@@ -1675,7 +1675,7 @@
   },
   {
    "id": "s4oo7y6",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken MACCOPA MAROS",
    "alamat": "Jalan Jenderal Sudirman, Sanggalea, Turikale",
    "kota": "Kabupaten Maros",
@@ -1701,7 +1701,7 @@
   },
   {
    "id": "s6esk4w",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken RAYA PENDIDIKAN",
    "alamat": "Jalan Raya Pendidikan, Tidung, Rappocini",
    "kota": "Kota Makassar",
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796802631652,
+ "_savedAt": 1796802711875,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796802631652,
-  "sig": "1d11osp:34679",
+  "at": 1796802711875,
+  "sig": "1vb16sz:34677",
   "weekSel": 0,
   "meta": {
    "H": 1,
