@@ -48,7 +48,7 @@
   },
   {
    "id": "vcdd006",
-   "aktif": true,
+   "aktif": false,
    "jenis": "CDD Box",
    "plat": "DD 0006 LZ",
    "kapasitasKg": 6000,
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796783704263,
+ "_savedAt": 1796783840768,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796783704263,
-  "sig": "8qfm64:34670",
+  "at": 1796783840768,
+  "sig": "1atyq6f:34671",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -7027,7 +7027,7 @@
      {
       "$v": "vcdd006",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "CDD Box",
        "plat": "DD 0006 LZ",
        "kapasitasKg": 6000,
@@ -8558,7 +8558,7 @@
       "veh": {
        "$v": "vcdd006",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0006 LZ",
         "kapasitasKg": 6000,
@@ -10363,7 +10363,7 @@
       "veh": {
        "$v": "vcdd006",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0006 LZ",
         "kapasitasKg": 6000,
@@ -11732,7 +11732,7 @@
       "veh": {
        "$v": "vcdd006",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0006 LZ",
         "kapasitasKg": 6000,
@@ -13008,7 +13008,7 @@
       "veh": {
        "$v": "vcdd006",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "CDD Box",
         "plat": "DD 0006 LZ",
         "kapasitasKg": 6000,
