@@ -1259,7 +1259,7 @@
   },
   {
    "id": "sskk4in",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken TUN ABDUL RAZAK",
    "alamat": "Samata, Somba Opu",
    "kota": "Kabupaten Gowa",
@@ -1285,7 +1285,7 @@
   },
   {
    "id": "s8eg6a0",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
    "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
    "kota": "Kabupaten Gowa",
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796797617803,
+ "_savedAt": 1796797753293,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796797617803,
-  "sig": "1tzvp9q:34697",
+  "at": 1796797753293,
+  "sig": "13ixck8:34695",
   "weekSel": 0,
   "meta": {
    "H": 1,
