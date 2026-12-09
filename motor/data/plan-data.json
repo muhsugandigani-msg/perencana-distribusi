@@ -38,7 +38,7 @@
    "buka": "07:00",
    "tutup": "22:00",
    "beratKg": 1500,
-   "frek": 5,
+   "frek": 0,
    "antaran": "Tujuan",
    "loading": "Menaikkan",
    "alamatAuto": false,
@@ -2168,5 +2168,5 @@
    "kecepatan": 30
   }
  ],
- "_savedAt": 1796780622404
+ "_savedAt": 1796780754628
 }
