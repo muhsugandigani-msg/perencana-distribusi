@@ -1483,7 +1483,7 @@
   },
   {
    "id": "sdpwp2e",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken TUPAI (RS LABUANG BAJI)",
    "alamat": "Jalan Tupai, Mamajang Dalam, Mamajang",
    "kota": "Kota Makassar",
@@ -1509,7 +1509,7 @@
   },
   {
    "id": "sa5ygn3",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken RS FAISAL",
    "alamat": "Jalan R.S.I Faisal VI, Banta-Bantaeng, Rappocini",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796817127454,
+ "_savedAt": 1796817163519,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796817127454,
-  "sig": "1mzjbu4:34343",
+  "at": 1796817163519,
+  "sig": "q19fti:34341",
   "weekSel": 0,
   "meta": {
    "H": 1,
