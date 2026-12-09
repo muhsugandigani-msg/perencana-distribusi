@@ -2199,7 +2199,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796778200356,
+ "_savedAt": 1796781770912,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -7025,7 +7025,7 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796778200356,
+  "at": 1796781770912,
   "sig": "mbc1jf:35426",
   "weekSel": 0,
   "meta": {
@@ -13279,7 +13279,7 @@
       "unserved": 0
      },
      "starts": 49,
-     "ms": 24093,
+     "ms": 319985,
      "bobot": {
       "unserved": 10000,
       "rit": 60,
