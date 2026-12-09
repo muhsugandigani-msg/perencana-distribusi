@@ -2144,7 +2144,7 @@
    "jenis": "Motor",
    "plat": "DD 1001 LZ",
    "kapasitasKg": 100,
-   "maksShift": 1,
+   "maksShift": 2,
    "bbm": "Bensin"
   },
   {
@@ -2153,11 +2153,11 @@
    "jenis": "Motor",
    "plat": "DD 1002 LZ",
    "kapasitasKg": 100,
-   "maksShift": 1,
+   "maksShift": 2,
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796782565882,
+ "_savedAt": 1796782582130,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6928,8 +6928,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796782565883,
-  "sig": "115o47v:34633",
+  "at": 1796782582130,
+  "sig": "123io9p:34633",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -6974,7 +6974,7 @@
        "jenis": "Motor",
        "plat": "DD 1001 LZ",
        "kapasitasKg": 100,
-       "maksShift": 1,
+       "maksShift": 2,
        "bbm": "Bensin"
       }
      },
@@ -6985,7 +6985,7 @@
        "jenis": "Motor",
        "plat": "DD 1002 LZ",
        "kapasitasKg": 100,
-       "maksShift": 1,
+       "maksShift": 2,
        "bbm": "Bensin"
       }
      }
@@ -7785,7 +7785,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -8524,7 +8524,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -9257,7 +9257,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -10094,7 +10094,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -11036,7 +11036,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -11925,7 +11925,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -12762,7 +12762,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -13599,7 +13599,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -14488,7 +14488,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -15274,7 +15274,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -16164,7 +16164,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -17053,7 +17053,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -17833,7 +17833,7 @@
         "jenis": "Motor",
         "plat": "DD 1001 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
@@ -18716,7 +18716,7 @@
         "jenis": "Motor",
         "plat": "DD 1002 LZ",
         "kapasitasKg": 100,
-        "maksShift": 1,
+        "maksShift": 2,
         "bbm": "Bensin"
        }
       },
