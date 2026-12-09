@@ -771,6 +771,9 @@ tr.sel td { background: var(--surface2); }
 .tbl-wrap.lock thead th { position: sticky; top: 0; z-index: 3; box-shadow: inset 0 -1px 0 var(--line); }
 .tbl-wrap.lock.pin2 th:nth-child(2), .tbl-wrap.lock.pin2 td:nth-child(2) { position: sticky; left: 0; z-index: 2; background: var(--surface); box-shadow: inset -1px 0 0 var(--line); }
 .tbl-wrap.lock.pin2 thead th:nth-child(2) { z-index: 4; }
+.tbl-wrap.lock.pin3 th:nth-child(3), .tbl-wrap.lock.pin3 td:nth-child(3) { position: sticky; left: 0; z-index: 2; background: var(--surface); box-shadow: inset -1px 0 0 var(--line); }
+.tbl-wrap.lock.pin3 thead th:nth-child(3) { z-index: 4; }
+.tbl-wrap.lock td.no { color: var(--muted); font-size: 12.5px; line-height: 36px; padding-left: 10px; padding-right: 6px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th { text-align: left; font: 600 12px/1.2 var(--f-body); color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--surface); }
 td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -4232,9 +4235,10 @@ function renderStore() {
   const el = $("#p-store");
   const f = storeFilter.toLowerCase();
   const list = state.stores.map((s, i) => [s, i]).filter(([s]) => !f || (s.nama || "").toLowerCase().includes(f) || (s.alamat || "").toLowerCase().includes(f) || (s.kota || "").toLowerCase().includes(f));
-  const rows = list.map(([s, i]) => {
+  const rows = list.map(([s, i], n) => {
     const origin = s.antaran === "Origin";
     return `<tr>
+    <td class="num no">${n + 1}</td>
     <td><input type="checkbox" data-k="stores.${i}.aktif" ${s.aktif !== false ? "checked" : ""} aria-label="Aktif"></td>
     <td><input class="in" data-k="stores.${i}.nama" value="${esc(s.nama)}" style="min-width:190px"></td>
     <td><input class="in" data-k="stores.${i}.alamat" data-alamat="${i}" value="${esc(s.alamat)}" title="${esc(s.alamat || "")}" placeholder="Terisi otomatis dari link" style="min-width:240px"></td>
@@ -4266,9 +4270,9 @@ function renderStore() {
       <div class="card way"><div><b>Cara 2 · Upload Excel</b><span class="hint help">Nama sama diperbarui, nama baru ditambah.</span>${lastImport ? `<span class="imp ok">✓ ${esc(lastImport)}</span>` : ""}</div><div class="btns"><button class="btn" type="button" id="dlS">⤓ Unduh data store</button><button class="btn" type="button" id="tplS">⤓ Unduh template</button><button class="btn primary" type="button" id="upS">⤒ Upload Excel</button></div></div>
     </div>
     ${nOrigin === 0 ? `<div class="banner bad"><b>Belum ada Origin.</b> Tandai gudang dengan Jenis Antaran "Origin".</div>` : nOrigin > 1 ? `<div class="banner warn">Ada ${nOrigin} titik Origin aktif. Yang dipakai hanya yang paling atas.</div>` : ""}
-    <div class="card tbl-wrap lock pin2"><table>
-    <thead><tr><th>Aktif</th><th>Nama store</th><th>Alamat</th><th>Kota/Kabupaten</th><th>Link titik Maps</th><th class="num">Latitude</th><th class="num">Longitude</th><th>Buka</th><th>Tutup</th><th class="num">Berat (kg)</th><th>Frekuensi kirim</th><th title="Hari kirim yang dibentuk otomatis saat Buat Plan">Jadwal hasil plan</th><th>Antaran</th><th>Jenis loading</th><th title="Hari store menerima kiriman">Hari beroperasi</th><th title="Bila armada kurang, prioritas Tinggi dilayani dulu">Prioritas</th><th title="Jenis kendaraan yang boleh melayani store ini">Akses kendaraan</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="18" class="empty">Tidak ada store.</td></tr>`}</tbody></table></div>
+    <div class="card tbl-wrap lock pin3"><table>
+    <thead><tr><th class="num" title="Nomor urut baris yang tampil">No</th><th>Aktif</th><th>Nama store</th><th>Alamat</th><th>Kota/Kabupaten</th><th>Link titik Maps</th><th class="num">Latitude</th><th class="num">Longitude</th><th>Buka</th><th>Tutup</th><th class="num">Berat (kg)</th><th>Frekuensi kirim</th><th title="Hari kirim yang dibentuk otomatis saat Buat Plan">Jadwal hasil plan</th><th>Antaran</th><th>Jenis loading</th><th title="Hari store menerima kiriman">Hari beroperasi</th><th title="Bila armada kurang, prioritas Tinggi dilayani dulu">Prioritas</th><th title="Jenis kendaraan yang boleh melayani store ini">Akses kendaraan</th><th></th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="19" class="empty">Tidak ada store.</td></tr>`}</tbody></table></div>
     <p class="hint">${act.length} store tujuan aktif · total muatan per minggu <b>${fmtNum(wk)} kg (${ton(wk)})</b>. Link pendek (maps.app.goo.gl) tidak terbaca: buka dulu, lalu salin URL lengkapnya.</p>`;
   $("#tplS").onclick = storeTemplate;
   $("#dlS").onclick = storeDownload;
@@ -5081,8 +5085,8 @@ function exportExcel() {
 }
 const STORE_HEAD = ["Aktif", "Nama store", "Alamat", "Kota/Kabupaten", "Link maps", "Latitude", "Longitude", "Jam buka", "Jam tutup", "Berat (kg)", "Berat (ton)", "Frekuensi kirim", "Jenis antaran", "Jenis loading", "Hari beroperasi", "Minggu kirim ke", "Akses kendaraan", "Prioritas"];
 function storeRows() {
-  const rows = [STORE_HEAD];
-  state.stores.forEach(s => rows.push([s.aktif !== false ? "Ya" : "Tidak", s.nama, s.alamat || "", s.kota || "", s.link || "", s.lat, s.lng, s.buka, s.tutup, +s.beratKg || 0, +((+s.beratKg || 0) / 1000).toFixed(3), (s.antaran === "Origin" ? "" : frekText(s)), s.antaran, s.loading === "Menaikkan" ? "Menaikkan barang" : "Menurunkan barang", ((s.hariOperasi || []).length === 7 ? "Setiap hari" : (s.hariOperasi || []).map(d => HARI3[d]).join(", ")), periodeOf(s) > 1 ? (s.mingguKe || "Otomatis") : "", s.antaran === "Origin" ? "" : (aksesList(s.akses).join(", ") || "Semua"), s.antaran === "Origin" ? "" : (s.prioritas || "Normal")]));
+  const rows = [["No", ...STORE_HEAD]];
+  state.stores.forEach((s, n) => rows.push([n + 1, s.aktif !== false ? "Ya" : "Tidak", s.nama, s.alamat || "", s.kota || "", s.link || "", s.lat, s.lng, s.buka, s.tutup, +s.beratKg || 0, +((+s.beratKg || 0) / 1000).toFixed(3), (s.antaran === "Origin" ? "" : frekText(s)), s.antaran, s.loading === "Menaikkan" ? "Menaikkan barang" : "Menurunkan barang", ((s.hariOperasi || []).length === 7 ? "Setiap hari" : (s.hariOperasi || []).map(d => HARI3[d]).join(", ")), periodeOf(s) > 1 ? (s.mingguKe || "Otomatis") : "", s.antaran === "Origin" ? "" : (aksesList(s.akses).join(", ") || "Semua"), s.antaran === "Origin" ? "" : (s.prioritas || "Normal")]));
   return rows;
 }
 function parseNum(v, coord) {
@@ -5114,8 +5118,8 @@ function storeDownload() {
   if (!state.stores.length) return toast("Belum ada data store.");
   const wb = XLSX.utils.book_new();
   const ws = XLSX.utils.aoa_to_sheet(storeRows());
-  ws["!cols"] = STORE_HEAD.map(h => ({ wch: /Nama|Alamat|Link/.test(h) ? 30 : 16 }));
-  ws["!autofilter"] = { ref: "A1:" + XLSX.utils.encode_col(STORE_HEAD.length - 1) + "1" };
+  ws["!cols"] = [{ wch: 5 }, ...STORE_HEAD.map(h => ({ wch: /Nama|Alamat|Link/.test(h) ? 30 : 16 }))];
+  ws["!autofilter"] = { ref: "A1:" + XLSX.utils.encode_col(STORE_HEAD.length) + "1" };
   XLSX.utils.book_append_sheet(wb, ws, "Store");
   addPetunjukStore(wb);
   saveFile("Data_Store_" + stamp() + ".xlsx", new Uint8Array(XLSX.write(wb, { bookType: "xlsx", type: "array" })), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
