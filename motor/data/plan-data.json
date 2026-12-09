@@ -1327,7 +1327,7 @@
   },
   {
    "id": "sn27i38",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken ARIEF RATE",
    "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
    "kota": "Kota Makassar",
@@ -1379,7 +1379,7 @@
   },
   {
    "id": "sclagzq",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken NUSANTARA",
    "alamat": "Jalan Nusantara Baru, Butung, Wajo",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796816464933,
+ "_savedAt": 1796816491152,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796816464933,
-  "sig": "1r1suzn:34348",
+  "at": 1796816491152,
+  "sig": "1sgcazx:34346",
   "weekSel": 0,
   "meta": {
    "H": 1,
