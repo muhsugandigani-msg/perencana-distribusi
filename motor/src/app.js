@@ -55,7 +55,7 @@ function normalize(s) {
   s.stores.forEach(x => { if (String(x.alamat || "").trim().toLowerCase() === "makassar") { const smp = SAMPLE.stores.find(y => y.id === x.id && Math.abs(y.lat - x.lat) < 1e-6 && Math.abs(y.lng - x.lng) < 1e-6); if (smp) { x.alamat = smp.alamat; x.alamatAuto = true; } } });
   // kolom Kota/Kabupaten baru: store contoh yang alamatnya otomatis ikut alamat & kota dari data contoh
   s.stores.forEach(x => { if (x.kota == null) { const smp = SAMPLE.stores.find(y => y.id === x.id && Math.abs(y.lat - x.lat) < 1e-6 && Math.abs(y.lng - x.lng) < 1e-6); if (smp) { x.kota = smp.kota; if (x.alamatAuto !== false) x.alamat = smp.alamat; } } });
-  s.vehicles.forEach(x => { x.id = String(x.id || uid("v")); x.bbm = /solar/i.test(x.bbm || "") ? "Solar" : "Bensin"; for (const k of ["maksKmRit", "maksRadiusKm"]) { const v = num(x[k]); if (v != null && v > 0) x[k] = v; else delete x[k]; } if (Array.isArray(x.hariAktif)) { const h = [...new Set(x.hariAktif.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (h.length === 7) delete x.hariAktif; else x.hariAktif = h; } else delete x.hariAktif; });
+  s.vehicles.forEach(x => { x.id = String(x.id || uid("v")); x.bbm = /solar/i.test(x.bbm || "") ? "Solar" : "Bensin"; for (const k of ["maksKmRit", "maksRadiusKm", "maksRitShift"]) { const v = num(x[k]); if (v != null && v > 0) x[k] = v; else delete x[k]; } if (Array.isArray(x.hariAktif)) { const h = [...new Set(x.hariAktif.map(Number).filter(d => d >= 0 && d < 7))].sort((a, b) => a - b); if (h.length === 7) delete x.hariAktif; else x.hariAktif = h; } else delete x.hariAktif; });
   // kecepatan rata-rata di Parameter (Gandi 2026-12-02); kendaraan dengan kecepatan sama dikosongkan sekali agar ikut parameter (hasil plan tetap sama)
   let preKec = null; // salinan sebelum migrasi kecepatan, agar plan tersimpan tidak dianggap "data berubah"
   if (!s.params.kecV1) { preKec = { vehicles: clone(s.vehicles), params: clone(s.params) }; if (!(+s.params.kecepatan > 0)) s.params.kecepatan = 40; s.params.kecV1 = true; s.vehicles.forEach(x => { if (!(+x.kecepatan > 0) || +x.kecepatan === +s.params.kecepatan) delete x.kecepatan; }); }
@@ -554,16 +554,17 @@ function renderKendaraan() {
     <td><input class="in num" type="number" min="0" step="5" data-t="num" data-k="vehicles.${i}.kapasitasKg" data-ton="vt${i}" value="${v.kapasitasKg ?? ""}" style="min-width:90px"><span class="sub" id="vt${i}">${ton(v.kapasitasKg)}</span></td>
     <td><input class="in num" type="number" min="1" step="1" data-t="num" data-k="vehicles.${i}.kecepatan" value="${v.kecepatan ?? ""}" placeholder="${fmtNum(+state.params.kecepatan || 40)}" title="Kosong = ikut Parameter" style="min-width:70px"></td>
     <td><input class="in num" type="number" min="1" max="4" step="1" data-t="num" data-k="vehicles.${i}.maksShift" value="${v.maksShift ?? 1}" style="min-width:60px"></td>
+    <td><input class="in num" type="number" min="1" max="20" step="1" data-t="num" data-k="vehicles.${i}.maksRitShift" value="${v.maksRitShift ?? ""}" placeholder="10" title="Rit per shift. Kosong = sampai 10 rit selama masih dalam jam shift" style="min-width:60px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksKmRit" value="${v.maksKmRit ?? ""}" placeholder="bebas" style="min-width:80px"></td>
     <td><input class="in num" type="number" min="0" step="1" data-t="num" data-k="vehicles.${i}.maksRadiusKm" value="${v.maksRadiusKm ?? ""}" placeholder="bebas" style="min-width:80px"></td>
     <td>${hariAktifCell(v, i)}</td>
     <td><div class="mvbtns"><button class="btn icon sm" type="button" data-mv="vehicles|${i}|-1" aria-label="Pindah ke atas" title="Pindah ke atas" ${i === 0 ? "disabled" : ""}>▲</button><button class="btn icon sm" type="button" data-mv="vehicles|${i}|1" aria-label="Pindah ke bawah" title="Pindah ke bawah" ${i === state.vehicles.length - 1 ? "disabled" : ""}>▼</button><button class="btn icon" type="button" data-del="vehicles|${i}" aria-label="Hapus">✕</button></div></td></tr>`).join("");
   const totCap = state.vehicles.filter(v => v.aktif !== false).reduce((a, v) => a + (+v.kapasitasKg || 0), 0);
-  el.innerHTML = `<div class="head"><div><h2>1 · Data Motor</h2><p class="help"><b>Maks shift/hari</b> = jumlah rit per hari. <b>Maks km/rit</b> dan <b>Maks radius</b> membatasi jarak rute; kosong = bebas. <b>Hari aktif</b> = hari unit boleh dijadwalkan. Kapasitas diisi dalam kg (motor box umumnya 80–150 kg, motor roda tiga 300–500 kg).</p></div>
+  el.innerHTML = `<div class="head"><div><h2>1 · Data Motor</h2><p class="help"><b>Maks shift/hari</b> = jumlah shift kerja per hari. <b>Maks rit/shift</b> = berapa kali motor boleh kembali ke gudang lalu berangkat lagi dalam satu shift (kosong = sampai 10 rit, selama masih dalam jam shift). <b>Maks km/rit</b> dan <b>Maks radius</b> membatasi jarak rute; kosong = bebas. <b>Hari aktif</b> = hari unit boleh dijadwalkan. Kapasitas diisi dalam kg (motor box umumnya 80–150 kg, motor roda tiga 300–500 kg).</p></div>
     <button class="btn" type="button" id="addV">＋ Tambah motor</button></div>
     <div class="card tbl-wrap lock"><table>
-    <thead><tr><th>Aktif</th><th>Jenis motor</th><th>Nomor plat</th><th class="num">Kapasitas (kg)</th><th class="num">Kecepatan (km/jam)</th><th class="num">Maks shift/hari</th><th class="num" title="Total km pulang-pergi per rit. Kosong = bebas">Maks km/rit</th><th class="num" title="Maks jarak jalan store dari gudang. Kosong = bebas">Maks radius (km)</th><th title="Hari kendaraan boleh dijadwalkan">Hari aktif distribusi</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="10" class="empty">Belum ada motor. Klik "Tambah motor".</td></tr>`}</tbody></table></div>
+    <thead><tr><th>Aktif</th><th>Jenis motor</th><th>Nomor plat</th><th class="num">Kapasitas (kg)</th><th class="num">Kecepatan (km/jam)</th><th class="num">Maks shift/hari</th><th class="num" title="Sesudah kembali ke gudang, motor langsung membawa rit berikutnya di shift yang sama selama masih dalam jam shift">Maks rit/shift</th><th class="num" title="Total km pulang-pergi per rit. Kosong = bebas">Maks km/rit</th><th class="num" title="Maks jarak jalan store dari gudang. Kosong = bebas">Maks radius (km)</th><th title="Hari kendaraan boleh dijadwalkan">Hari aktif distribusi</th><th></th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="11" class="empty">Belum ada motor. Klik "Tambah motor".</td></tr>`}</tbody></table></div>
     <p class="hint">Total kapasitas motor aktif: <b>${fmtNum(totCap)} kg${tonSub(totCap) ? " (" + tonSub(totCap) + ")" : ""}</b> per rit.</p>
     <datalist id="jenisList">${JENIS.map(j => `<option value="${j}">`).join("")}</datalist>`;
   $("#addV").onclick = () => { state.vehicles.push({ id: uid("v"), aktif: true, jenis: "Motor Box", plat: "", kapasitasKg: 120, maksShift: 1, bbm: "Bensin" }); save(); renderKendaraan(); };
@@ -972,7 +973,7 @@ function renderPlan() {
     if (!td.length) html += `<div class="card empty">Tidak ada rit.</div>`;
     for (const t of td) {
       const pct = t.kgDel / (+t.veh.kapasitasKg || 1);
-      html += `<div class="card trip"><div class="trip-h"><span class="veh">${esc(t.veh.jenis)}</span>${t.veh.plat ? `<span class="plate">${esc(t.veh.plat)}</span>` : ""}<span class="pill ok">Shift ${t.shift}</span>
+      html += `<div class="card trip"><div class="trip-h"><span class="veh">${esc(t.veh.jenis)}</span>${t.veh.plat ? `<span class="plate">${esc(t.veh.plat)}</span>` : ""}<span class="pill ok">Shift ${t.shift}${t.rit ? " · Rit " + t.rit : ""}</span>
         <div class="meta"><span>Mulai shift <b>${fmtJam(t.shiftStart)}</b></span><span>Berangkat <b>${fmtJam(t.dep)}</b></span><span>${isEksVeh(t.veh) ? "Selesai" : "Kembali"} <b>${fmtJam(t.ret)}</b></span>${t.end > t.ret + 0.5 ? `<span>Selesai di gudang <b>${fmtJam(t.end)}</b></span>` : ""}<span>Durasi <b>${fmtNum(t.dur / 60, 1)} jam</b></span><span>Muatan <b>${fmtNum(t.kgDel)} kg</b> <span class="meter"><i style="width:${Math.min(100, pct * 100)}%"></i></span> ${fmtNum(pct * 100)}%</span>${t.kgPick ? `<span>Dinaikkan <b>${fmtNum(t.kgPick)} kg</b></span>` : ""}<span><b>${fmtNum(t.km, 1)}</b> km</span></div>
         <a href="${gmapsLink(t)}" target="_blank" rel="noopener">Buka di Google Maps ↗</a></div>
         <div class="tbl-wrap"><table><thead><tr><th>#</th><th>Store</th><th>Kegiatan</th><th class="num">Berat</th><th class="num">Jarak</th><th class="num">Tempuh</th><th class="num">Jam berangkat</th><th class="num">Jam tiba</th><th class="num">Mulai bongkar/muat</th><th class="num">Jam selesai</th><th class="num" title="Jam istirahat yang terpotong antara berangkat dan selesai">Istirahat</th><th>Jam buka</th></tr></thead><tbody>
@@ -1392,11 +1393,11 @@ async function drawMap() {
     const pulang = !isEksVeh(t.veh); // ekspedisi selesai di store terakhir
     const pts = [[d0.lat, d0.lng]].concat(gatePt(state) ? [gatePt(state)] : [], t.stops.map(s => [s.store.lat, s.store.lng]), pulang && gatePt(state) ? [gatePt(state)] : [], pulang ? [[d0.lat, d0.lng]] : []);
     pts.forEach(p => bounds.push(p));
-    const dash = t.shift > 1 ? "8 6" : null;
+    const dash = t.shift > 1 || t.rit > 1 ? "8 6" : null;
     const pl = L.polyline(pts, { color: col, weight: mapDay === "all" ? 3 : 4, opacity: .85, dashArray: dash }).addTo(mapLayer);
-    pl.bindTooltip(`${HARI[t.day]} · ${esc(vehLabel(t.veh))} · Shift ${t.shift}`, { sticky: true });
+    pl.bindTooltip(`${HARI[t.day]} · ${esc(vehLabel(t.veh))} · Shift ${t.shift}${t.rit ? " · Rit " + t.rit : ""}`, { sticky: true });
     lines.push({ pl, pts, t });
-    if (mapDay !== "all") legend.push(`<span><i class="sw" style="background:${col}"></i>${esc(vehLabel(t.veh))} · Shift ${t.shift} (${t.stops.length} titik, ${fmtNum(t.km, 1)} km)</span>`);
+    if (mapDay !== "all") legend.push(`<span><i class="sw" style="background:${col}"></i>${esc(vehLabel(t.veh))} · Shift ${t.shift}${t.rit ? " · Rit " + t.rit : ""} (${t.stops.length} titik, ${fmtNum(t.km, 1)} km)</span>`);
   });
   if (mapDay === "all") plan.days.forEach(d => legend.push(`<span><i class="sw" style="background:${dayColor(d)}"></i>${HARI[d]}</span>`));
   legend.push(`<span><i class="sw" style="background:none;border-top:2px dashed var(--muted);height:0;width:18px"></i>Shift 2 dst.</span>`);

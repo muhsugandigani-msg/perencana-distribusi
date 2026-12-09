@@ -223,13 +223,14 @@ function makeCtx(state, day) {
 }
 
 /* Simulasi satu rit. stops: array store (pengantaran dulu, lalu penjemputan). */
-function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
+function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail, cont) { // cont: rit lanjutan di shift yang sama {eff, ss} (versi motor)
   const segs = [];
   const eks = isEksVeh(veh); // ekspedisi: rit selesai di store terakhir, tidak kembali ke gudang (Gandi 2026-12-09)
-  const shiftNo = ctx.skip1 ? shiftNo0 + 1 : shiftNo0; // shift 1 dipakai aktivitas (pembersihan): rit pertama = shift 2
-  if (ctx.skip1 && t0 < ctx.s1end) t0 = ctx.s1end;
+  const shiftNo = cont ? cont.eff : ctx.skip1 ? shiftNo0 + 1 : shiftNo0; // shift 1 dipakai aktivitas (pembersihan): rit pertama = shift 2
+  if (!cont && ctx.skip1 && t0 < ctx.s1end) t0 = ctx.s1end;
   let t = t0, shiftStart = null;
-  const all = ctx.acts.filter(a => a.berlaku === "shift1" ? shiftNo === 1 : a.berlaku === "lanjut" ? shiftNo > 1 : true);
+  const actNo = cont ? 2 : shiftNo; // rit lanjutan: aktivitas khusus awal shift (BBM, pembersihan) tidak diulang
+  const all = ctx.acts.filter(a => a.berlaku === "shift1" ? actNo === 1 : a.berlaku === "lanjut" ? actNo > 1 : true);
   const acts = all.filter(a => a.waktu !== "setelah"), after = all.filter(a => a.waktu === "setelah");
   // menaikkan barang di gudang (otomatis, Gandi 2026-11-27): muatan store antaran Tujuan + Menurunkan barang di rit ini ÷ rasio loading/unloading, masuk jam shift
   const kgNaik = stops.reduce((x, s) => x + (s.loading !== "Menaikkan" && s.antaran !== "Origin" ? +s.beratKg || 0 : 0), 0);
@@ -276,6 +277,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
   const cap = +veh.kapasitasKg || 0;
   if (kgDel > cap + 1e-6) { ok = false; why = "Muatan melebihi kapasitas"; }
   if (kgPick > cap + 1e-6) { ok = false; why = "Barang yang dinaikkan melebihi kapasitas"; }
+  const ritStart = shiftStart; if (cont) shiftStart = cont.ss; // jam shift dihitung dari awal shift, termasuk rit sebelumnya
   if (stops.length && !eks && endCounted - shiftStart > ctx.H + 1e-6) { ok = false; why = "Melebihi jam kerja shift"; }
   // Batas rute pendek per kendaraan (mis. pickup hemat BBM): kosong = tanpa batas
   const vnm = (veh.jenis || "Kendaraan") + (veh.plat ? " " + veh.plat : "");
@@ -293,7 +295,7 @@ function simulate(ctx, depot, veh, t0, shiftNo0, stops, detail) {
     if (k.kendaraan && k.kendaraan !== veh.id) { ok = false; why = s.nama + " dikunci ke kendaraan lain (" + (k.kendaraanNama || k.kendaraan) + ")"; break; }
     if (k.shift && +k.shift !== shiftNo) { ok = false; why = s.nama + " dikunci ke shift " + k.shift; break; } }
   if (shiftNo > (+veh.maksShift || 1)) { ok = false; why = "Shift 1 hari " + HARI[ctx.day] + " habis untuk " + (ctx.acts.filter(a => a.berlaku === "shift1").map(a => a.nama).join(" dan ") || "aktivitas") + "; " + vnm + " hanya 1 shift"; }
-  return { ok, why, t0, shiftStart, shiftEff: shiftNo, dep, ret, end, endShift: endCounted, dur: endCounted - shiftStart, km, kgDel, kgPick, stops: out, segs, backKm: back.km, backMin: back.min, backDep: tb, backBrk: ctx.overlap(tb, ret) };
+  return { ok, why, t0, shiftStart, ritStart, lanjut: !!cont, shiftEff: shiftNo, dep, ret, end, endShift: endCounted, dur: endCounted - ritStart, km, kgDel, kgPick, stops: out, segs, backKm: back.km, backMin: back.min, backDep: tb, backBrk: ctx.overlap(tb, ret) };
 }
 
 /* Zona pratinjau (tanpa kendaraan, Gandi 2026-11-27): tiap store satu titik & satu zona, dikelompokkan berdasarkan jarak terdekat,
@@ -389,16 +391,32 @@ const _njC = new Map();
 function normJenis(x) { if (typeof x === "string") { const c = _njC.get(x); if (c !== undefined) return c; } const v = String(x || "").trim().toLowerCase().replace(/\s+/g, " "); if (typeof x === "string" && _njC.size < 5000) _njC.set(x, v); return v; }
 function aksesOk(s, vj) { return !Array.isArray(s.akses) || !s.akses.length || s.akses.some(a => normJenis(a) === vj); }
 /* Jika titik pertama belum buka saat tiba, tunda mulai shift (menunggu di gudang tidak memakan jam shift). */
-function simFlex(ctx, depot, veh, t0, shiftNo, stops, detail) {
-  let r = simulate(ctx, depot, veh, t0, shiftNo, stops, false), t = t0;
+function simFlex(ctx, depot, veh, t0, shiftNo, stops, detail, cont) {
+  let r = simulate(ctx, depot, veh, t0, shiftNo, stops, false, cont), t = t0;
   for (let i = 0; i < 4 && r.stops.length; i++) {
     const f = r.stops[0], w = f.start - f.arr - ctx.overlap(f.arr, f.start);
     if (w <= 1) break;
     t += w;
-    const r2 = simulate(ctx, depot, veh, t, shiftNo, stops, false);
+    const r2 = simulate(ctx, depot, veh, t, shiftNo, stops, false, cont);
     if ((r2.ok && !r.ok) || (r2.ok === r.ok && r2.dur < r.dur - 0.5)) r = r2; else break;
   }
-  return detail ? simulate(ctx, depot, veh, r.t0, shiftNo, stops, true) : r;
+  return detail ? simulate(ctx, depot, veh, r.t0, shiftNo, stops, true, cont) : r;
+}
+/* Versi motor (Gandi 2026-12-09): satu shift boleh berisi beberapa rit. Sesudah kembali ke gudang, motor langsung membawa rit
+   berikutnya di shift yang sama selama total waktunya masih dalam jam shift dan rit per shift belum melebihi batas.
+   Kalau tidak muat, rit itu dibuka sebagai shift baru (bila maks shift/hari mengizinkan). */
+const RIT_DEF = 10;
+function ritPerShift(v) { return +v.maksRitShift > 0 ? Math.round(+v.maksRitShift) : RIT_DEF; }
+function ritMax(v) { return (+v.maksShift || 1) * ritPerShift(v); }
+function ritNext(ctx, depot, v, t, C, stops, detail) { // C: shift berjalan {sh, eff, ss, n}
+  if (C && C.sh > 0 && C.n < ritPerShift(v)) {
+    const r = simFlex(ctx, depot, v, t, C.sh, stops, detail, { eff: C.eff, ss: C.ss });
+    if (r.ok) { r.rit = C.n + 1; return { r, C: { sh: C.sh, eff: C.eff, ss: C.ss, n: C.n + 1 } }; }
+  }
+  const sh = (C ? C.sh : 0) + 1;
+  if (sh > (+v.maksShift || 1)) return { r: { ok: false, why: "Melebihi maks shift" }, C };
+  const r = simFlex(ctx, depot, v, t, sh, stops, detail); r.rit = 1;
+  return { r, C: { sh, eff: r.shiftEff || sh, ss: r.shiftStart, n: 1 } };
 }
 function orderStops(list) { // pengantaran dulu, penjemputan ("Menaikkan barang") selalu terakhir
   return list.filter(s => s.loading !== "Menaikkan").concat(list.filter(s => s.loading === "Menaikkan"));
@@ -409,15 +427,15 @@ function routeDay(state, day, visits, depot, vehicles, rnd, rrc) { // rrc: rit r
   const ctx = makeCtx(state, day);
   const U = visits.slice();
   const trips = [];
-  const avail = vehicles.map(() => ctx.start), used = vehicles.map(() => 0), done = vehicles.map(() => false);
+  const avail = vehicles.map(() => ctx.start), used = vehicles.map(() => 0), done = vehicles.map(() => false), CS = vehicles.map(() => null);
   const legDepot = s => ctx.leg([depot.lat, depot.lng], [s.lat, s.lng], null, ctx.vDef).min;
   for (let iter = 0; iter < 200 && U.length; iter++) {
     // kendaraan yang paling awal tersedia
     let vi = -1;
-    vehicles.forEach((v, i) => { if (!done[i] && used[i] < (+v.maksShift || 1) && (vi < 0 || avail[i] < avail[vi] - 1e-9 || (Math.abs(avail[i] - avail[vi]) < 1e-9 && +v.kapasitasKg > +vehicles[vi].kapasitasKg))) vi = i; });
+    vehicles.forEach((v, i) => { if (!done[i] && used[i] < ritMax(v) && (vi < 0 || avail[i] < avail[vi] - 1e-9 || (Math.abs(avail[i] - avail[vi]) < 1e-9 && +v.kapasitasKg > +vehicles[vi].kapasitasKg))) vi = i; });
     if (vi < 0) break;
-    const v = vehicles[vi], sh = used[vi] + 1;
-    const sim = r => simFlex(ctx, depot, v, avail[vi], sh, orderStops(r), false);
+    const v = vehicles[vi];
+    const sim = r => ritNext(ctx, depot, v, avail[vi], CS[vi], orderStops(r), false).r;
     // seed: titik terjauh yang layak sendirian
     const cand = U.map(s => ({ s, d: legDepot(s) })).sort((a, b) => b.d - a.d);
     let route = null;
@@ -443,9 +461,9 @@ function routeDay(state, day, visits, depot, vehicles, rnd, rrc) { // rrc: rit r
       route = best.r2; U.splice(U.indexOf(best.s), 1);
     }
     route = improve(route, sim);
-    const res = simFlex(ctx, depot, v, avail[vi], sh, orderStops(route), true);
-    trips.push(Object.assign(res, { day, vIdx: vi, veh: v, shift: res.shiftEff || sh }));
-    avail[vi] = res.end; used[vi] = sh;
+    const X = ritNext(ctx, depot, v, avail[vi], CS[vi], orderStops(route), true), res = X.r;
+    trips.push(Object.assign(res, { day, vIdx: vi, veh: v, shift: res.shiftEff || X.C.sh }));
+    avail[vi] = res.end; used[vi]++; CS[vi] = X.C;
   }
   return { trips, left: U };
 }
@@ -653,11 +671,10 @@ function* buildPlanCore(state, opts) {
   const RR = state.params.ritRapat || {}, RR_ON = RR.aktif !== false, RR_KM = +RR.km > 0 ? +RR.km : 5, RR_P = 60;
   function vehEval(d, vi, list, detail) {
     const ctx = ctxOf[d], v = vehicles[vi]; evals++;
-    let t = ctx.start, sh = 0, cost = 0; const trips = [];
+    let t = ctx.start, C = null, cost = 0; const trips = [];
     for (const stops of list) {
       if (!stops.length) continue;
-      sh++; if (sh > (+v.maksShift || 1)) return null;
-      const r = simFlex(ctx, depot, v, t, sh, orderStops(stops), detail);
+      const X = ritNext(ctx, depot, v, t, C, orderStops(stops), detail), r = X.r; C = X.C; const sh = C ? C.sh : 1;
       if (!r.ok) return null;
       cost += (W.rit + r.dur + W.km * r.km) * fuelF[vi];
       if (RR_ON) for (let q = 1; q < r.stops.length; q++) { const x = r.stops[q].km - RR_KM; if (x > 0) cost += RR_P * x; }
@@ -686,12 +703,11 @@ function* buildPlanCore(state, opts) {
     const key = d + "|" + vi + "|" + list.map(r => r.map(x => x.id).join(",")).join("/");
     if (stCache.has(key)) return stCache.get(key);
     const ctx = ctxOf[d], v = vehicles[vi]; evals++;
-    let t = ctx.start, sh = 0; const o = { cost: 0, rit: 0, toko: 0, jam: 0, kg: 0, km: 0, s2: 0, jam1: 0, jam2: 0, km1: 0, km2: 0, toko1: 0, toko2: 0, kg1: 0, kg2: 0 };
+    let t = ctx.start, C = null; const o = { cost: 0, rit: 0, toko: 0, jam: 0, kg: 0, km: 0, s2: 0, jam1: 0, jam2: 0, km1: 0, km2: 0, toko1: 0, toko2: 0, kg1: 0, kg2: 0 };
     let res = o;
     for (const stops of list) {
       if (!stops.length) continue;
-      sh++; if (sh > (+v.maksShift || 1)) { res = null; break; }
-      const r = simFlex(ctx, depot, v, t, sh, orderStops(stops), false);
+      const X = ritNext(ctx, depot, v, t, C, orderStops(stops), false), r = X.r; C = X.C; const sh = C ? C.sh : 1;
       if (!r.ok) { res = null; break; }
       o.cost += (W.rit + r.dur + W.km * r.km) * fuelF[vi]; o.rit++; o.toko += stops.length; o.jam += r.dur; o.kg += r.kgDel + r.kgPick; o.km += r.km; if (sh >= 2) o.s2++;
       { const se = Math.min(2, r.shiftEff || sh); o["jam" + se] += r.dur; o["km" + se] += r.km; o["toko" + se] += stops.length; o["kg" + se] += r.kgDel + r.kgPick; }
@@ -748,7 +764,7 @@ function* buildPlanCore(state, opts) {
   /* 3) Pencarian lokal per hari: sisipkan yang belum terlayani, pindah & tukar store antar rit/kendaraan, rapikan urutan */
   function dayLS(d, S) {
     const R = S.R.map(L => L.map(r => r.slice())), vc = S.vc.slice(), left = S.left.slice();
-    const slots = vi => { const L = R[vi].filter(r => r.length); return L.length < (+vehicles[vi].maksShift || 1) ? [...R[vi].map((r, i) => i).filter(i => R[vi][i].length), -1] : R[vi].map((r, i) => i).filter(i => R[vi][i].length); };
+    const slots = vi => { const L = R[vi].filter(r => r.length); return L.length < ritMax(vehicles[vi]) ? [...R[vi].map((r, i) => i).filter(i => R[vi][i].length), -1] : R[vi].map((r, i) => i).filter(i => R[vi][i].length); };
     const tryVeh = (vi, L) => { const r = vehEval(d, vi, L, false); return r ? r.cost : null; };
     const withRoute = (vi, ri, stops) => { const L = R[vi].map(r => r.slice()); if (ri === -1) L.push(stops); else L[ri] = stops; return L; };
     let improved = true, rounds = 0;
@@ -880,7 +896,7 @@ function* buildPlanCore(state, opts) {
             const RB = same ? LaC : S.R[vb];
             const stB0 = same ? stA : vehStats(d, vb, RB); if (!stB0) continue;
             const slotsB = RB.map((r, k) => k).filter(k => RB[k].length && !(same && RB[k] === La[ra]));
-            if (RB.filter(r => r.length).length < (+vehicles[vb].maksShift || 1)) { slotsB.push(-1); if (same) slotsB.push(-2); }
+            if (RB.filter(r => r.length).length < ritMax(vehicles[vb])) { slotsB.push(-1); if (same) slotsB.push(-2); }
             for (const rb of slotsB) {
               const base = rb < 0 ? [] : RB[rb];
               if (rb >= 0 && valid.length > 80 && !near(s, base)) continue;
@@ -939,7 +955,7 @@ function* buildPlanCore(state, opts) {
         const S = sol[d];
         for (let vi = 0; vi < vehicles.length; vi++) {
           const n = S.R[vi].filter(r => r.length).length, slots = S.R[vi].map((r, i) => i);
-          if (n < (+vehicles[vi].maksShift || 1)) slots.push(-1);
+          if (n < ritMax(vehicles[vi])) slots.push(-1);
           for (const ri of slots) {
             const base = ri === -1 ? [] : S.R[vi][ri];
             for (let p = 0; p <= base.length; p++) {
@@ -989,7 +1005,7 @@ function* buildPlanCore(state, opts) {
     let fixed = 0;
     const visited = (id, d) => sol[d].R.some(L => L.some(r => r.some(x => x.id === id)));
     const cOf = (d, vi) => { const c = sol[d].vc[vi]; if (c != null && isFinite(c)) return c; const r = vehEval(d, vi, sol[d].R[vi], false); return r ? r.cost : Infinity; };
-    const insOpts = (s, d, vi, L) => { const out = []; L.forEach((r, ri) => { for (let p = 0; p <= r.length; p++) out.push(L.map((x, k) => k === ri ? x.slice(0, p).concat([s], x.slice(p)) : x)); }); if (L.filter(r => r.length).length < (+vehicles[vi].maksShift || 1)) out.push(L.concat([[s]])); return out; };
+    const insOpts = (s, d, vi, L) => { const out = []; L.forEach((r, ri) => { for (let p = 0; p <= r.length; p++) out.push(L.map((x, k) => k === ri ? x.slice(0, p).concat([s], x.slice(p)) : x)); }); if (L.filter(r => r.length).length < ritMax(vehicles[vi])) out.push(L.concat([[s]])); return out; };
     const bestIns = (s, d, skip) => { // posisi termurah di hari d (skip: [vi] yang tidak boleh)
       let best = null;
       vehicles.forEach((v, vi) => {
