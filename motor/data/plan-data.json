@@ -1066,7 +1066,7 @@
   },
   {
    "id": "s43",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken Antang 2",
    "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
    "kota": "Kota Makassar",
@@ -1092,7 +1092,7 @@
   },
   {
    "id": "si6a5ih",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken Barombong",
    "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
    "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -1119,7 +1119,7 @@
   },
   {
    "id": "sgqfyld",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken LANTO DG PASEWANG",
    "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
    "kota": "Kota Makassar",
@@ -1171,7 +1171,7 @@
   },
   {
    "id": "slmht0j",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken SERUNI",
    "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
    "kota": "Kota Makassar",
@@ -1197,7 +1197,7 @@
   },
   {
    "id": "sskk4in",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken TUN ABDUL RAZAK",
    "alamat": "Samata, Somba Opu",
    "kota": "Kabupaten Gowa",
@@ -1223,7 +1223,7 @@
   },
   {
    "id": "s8eg6a0",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
    "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
    "kota": "Kabupaten Gowa",
@@ -1249,7 +1249,7 @@
   },
   {
    "id": "s1iqajf",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken BATANGASE MAROS",
    "alamat": "Bontoa, Mandai",
    "kota": "Kabupaten Maros",
@@ -1275,7 +1275,7 @@
   },
   {
    "id": "sxtp9r0",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken KAKATUA",
    "alamat": "Mariso",
    "kota": "Kota Makassar",
@@ -1301,7 +1301,7 @@
   },
   {
    "id": "skimyh3",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken RAJAWALI",
    "alamat": "Jalan Rajawali, Panambungan, Mariso",
    "kota": "Kota Makassar",
@@ -1327,7 +1327,7 @@
   },
   {
    "id": "sn27i38",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken ARIEF RATE",
    "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
    "kota": "Kota Makassar",
@@ -1353,7 +1353,7 @@
   },
   {
    "id": "s9cg8pf",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken PONGTIKU",
    "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
    "kota": "Kota Makassar",
@@ -1379,7 +1379,7 @@
   },
   {
    "id": "sclagzq",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken NUSANTARA",
    "alamat": "Jalan Nusantara Baru, Butung, Wajo",
    "kota": "Kota Makassar",
@@ -1743,7 +1743,7 @@
   },
   {
    "id": "s8n43g6",
-   "aktif": true,
+   "aktif": false,
    "nama": "Lazuna Chicken ZUNAFE",
    "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
    "kota": "Kota Makassar",
@@ -2091,7 +2091,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796801987176,
+ "_savedAt": 1796803290932,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6862,8 +6862,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796801987176,
-  "sig": "uawr7c:34114",
+  "at": 1796803290932,
+  "sig": "14sdfjb:34127",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -7181,7 +7181,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -7257,7 +7257,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -7295,7 +7295,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -7523,7 +7523,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -7561,7 +7561,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -7599,7 +7599,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -7637,7 +7637,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -7675,7 +7675,7 @@
         "store": {
          "$s": "si6a5ih",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Barombong",
           "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
           "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -8171,7 +8171,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -8361,7 +8361,7 @@
         "store": {
          "$s": "s8n43g6",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ZUNAFE",
           "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
           "kota": "Kota Makassar",
@@ -8627,7 +8627,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -9042,7 +9042,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -9308,7 +9308,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -9574,7 +9574,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -9650,7 +9650,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -10149,7 +10149,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -10301,7 +10301,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -10567,7 +10567,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -10605,7 +10605,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -10643,7 +10643,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -10681,7 +10681,7 @@
         "store": {
          "$s": "si6a5ih",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Barombong",
           "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
           "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -11195,7 +11195,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -11271,7 +11271,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -11423,7 +11423,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -11689,7 +11689,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -12036,7 +12036,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -12074,7 +12074,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -12112,7 +12112,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -12150,7 +12150,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -12416,7 +12416,7 @@
         "store": {
          "$s": "s8n43g6",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ZUNAFE",
           "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
           "kota": "Kota Makassar",
@@ -12644,7 +12644,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -13233,7 +13233,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -13271,7 +13271,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -13385,7 +13385,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -13651,7 +13651,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -13727,7 +13727,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -14074,7 +14074,7 @@
         "store": {
          "$s": "si6a5ih",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Barombong",
           "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
           "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -14227,7 +14227,7 @@
         "store": {
          "$s": "sgqfyld",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken LANTO DG PASEWANG",
           "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
           "kota": "Kota Makassar",
@@ -14265,7 +14265,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -14303,7 +14303,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -14493,7 +14493,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -14721,7 +14721,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -15310,7 +15310,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -15386,7 +15386,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -15538,7 +15538,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -15690,7 +15690,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -15728,7 +15728,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -15766,7 +15766,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -16227,7 +16227,7 @@
         "store": {
          "$s": "s8n43g6",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ZUNAFE",
           "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
           "kota": "Kota Makassar",
@@ -16417,7 +16417,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -16759,7 +16759,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -17158,7 +17158,7 @@
         "store": {
          "$s": "si6a5ih",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Barombong",
           "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
           "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -17311,7 +17311,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -17349,7 +17349,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -17387,7 +17387,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -17425,7 +17425,7 @@
         "store": {
          "$s": "sgqfyld",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken LANTO DG PASEWANG",
           "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
           "kota": "Kota Makassar",
@@ -17539,7 +17539,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -18086,7 +18086,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -18352,7 +18352,7 @@
         "store": {
          "$s": "s8n43g6",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ZUNAFE",
           "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
           "kota": "Kota Makassar",
@@ -18618,7 +18618,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -18656,7 +18656,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -18732,7 +18732,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -18770,7 +18770,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -19145,7 +19145,7 @@
         "store": {
          "$s": "s8eg6a0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
           "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
           "kota": "Kabupaten Gowa",
@@ -19221,7 +19221,7 @@
         "store": {
          "$s": "sskk4in",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken TUN ABDUL RAZAK",
           "alamat": "Samata, Somba Opu",
           "kota": "Kabupaten Gowa",
@@ -19449,7 +19449,7 @@
         "store": {
          "$s": "s43",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Antang 2",
           "alamat": "Jalan Muhammad Paleo Raya, Antang, Manggala",
           "kota": "Kota Makassar",
@@ -20080,7 +20080,7 @@
         "store": {
          "$s": "s1iqajf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken BATANGASE MAROS",
           "alamat": "Bontoa, Mandai",
           "kota": "Kabupaten Maros",
@@ -20232,7 +20232,7 @@
         "store": {
          "$s": "s9cg8pf",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken PONGTIKU",
           "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
           "kota": "Kota Makassar",
@@ -20346,7 +20346,7 @@
         "store": {
          "$s": "slmht0j",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken SERUNI",
           "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
@@ -20460,7 +20460,7 @@
         "store": {
          "$s": "sgqfyld",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken LANTO DG PASEWANG",
           "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
           "kota": "Kota Makassar",
@@ -20498,7 +20498,7 @@
         "store": {
          "$s": "sn27i38",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken ARIEF RATE",
           "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
           "kota": "Kota Makassar",
@@ -20574,7 +20574,7 @@
         "store": {
          "$s": "skimyh3",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken RAJAWALI",
           "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
@@ -20612,7 +20612,7 @@
         "store": {
          "$s": "sxtp9r0",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken KAKATUA",
           "alamat": "Mariso",
           "kota": "Kota Makassar",
@@ -20726,7 +20726,7 @@
         "store": {
          "$s": "si6a5ih",
          "d": {
-          "aktif": true,
+          "aktif": false,
           "nama": "Lazuna Chicken Barombong",
           "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
           "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -21408,7 +21408,7 @@
       "store": {
        "$s": "sgqfyld",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken LANTO DG PASEWANG",
         "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
         "kota": "Kota Makassar",
@@ -21440,7 +21440,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -21792,7 +21792,7 @@
       "store": {
        "$s": "sgqfyld",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken LANTO DG PASEWANG",
         "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
         "kota": "Kota Makassar",
@@ -21824,7 +21824,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -21856,7 +21856,7 @@
       "store": {
        "$s": "s8n43g6",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken ZUNAFE",
         "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
         "kota": "Kota Makassar",
@@ -22272,7 +22272,7 @@
       "store": {
        "$s": "si6a5ih",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken Barombong",
         "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
         "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -22305,7 +22305,7 @@
       "store": {
        "$s": "sgqfyld",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken LANTO DG PASEWANG",
         "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
         "kota": "Kota Makassar",
@@ -22337,7 +22337,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -22817,7 +22817,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -22849,7 +22849,7 @@
       "store": {
        "$s": "s8n43g6",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken ZUNAFE",
         "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
         "kota": "Kota Makassar",
@@ -23265,7 +23265,7 @@
       "store": {
        "$s": "si6a5ih",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken Barombong",
         "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
         "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
@@ -23298,7 +23298,7 @@
       "store": {
        "$s": "sgqfyld",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken LANTO DG PASEWANG",
         "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
         "kota": "Kota Makassar",
@@ -23330,7 +23330,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -23426,7 +23426,7 @@
       "store": {
        "$s": "s9cg8pf",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken PONGTIKU",
         "alamat": "Jalan Pongtiku, Malimongan Baru, Bontoala",
         "kota": "Kota Makassar",
@@ -23874,7 +23874,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -24418,7 +24418,7 @@
       "store": {
        "$s": "sclagzq",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken NUSANTARA",
         "alamat": "Jalan Nusantara Baru, Butung, Wajo",
         "kota": "Kota Makassar",
@@ -24450,7 +24450,7 @@
       "store": {
        "$s": "s8n43g6",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "nama": "Lazuna Chicken ZUNAFE",
         "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
         "kota": "Kota Makassar",
