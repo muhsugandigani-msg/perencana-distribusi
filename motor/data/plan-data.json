@@ -2092,7 +2092,7 @@
   },
   {
    "id": "vwywubo",
-   "aktif": true,
+   "aktif": false,
    "jenis": "Motor",
    "plat": "DD 1005 LZ",
    "kapasitasKg": 70,
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796804114030,
+ "_savedAt": 1796804121337,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796804114030,
-  "sig": "1a43461:34350",
+  "at": 1796804121337,
+  "sig": "1wk9hac:34351",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -6966,7 +6966,7 @@
      {
       "$v": "vwywubo",
       "d": {
-       "aktif": true,
+       "aktif": false,
        "jenis": "Motor",
        "plat": "DD 1005 LZ",
        "kapasitasKg": 70,
@@ -9017,7 +9017,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -11393,7 +11393,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -13763,7 +13763,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -16133,7 +16133,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -18503,7 +18503,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -20873,7 +20873,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
@@ -23213,7 +23213,7 @@
       "veh": {
        "$v": "vwywubo",
        "d": {
-        "aktif": true,
+        "aktif": false,
         "jenis": "Motor",
         "plat": "DD 1005 LZ",
         "kapasitasKg": 70,
