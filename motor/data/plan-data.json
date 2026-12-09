@@ -1144,32 +1144,6 @@
    "alamatAuto": true
   },
   {
-   "id": "s5t8790",
-   "aktif": false,
-   "nama": "Lazuna Chicken MANGGA 3",
-   "alamat": "Jalan Kotipa Raya, Katimbang, Biringkanaya",
-   "kota": "Kota Makassar",
-   "link": "https://www.google.com/maps/place/Ayam+Goreng+Cabang+Btp/@-5.1307331,119.5230405,17z/data=!3m1!4b1!4m6!3m5!1s0x2dbefb4e2e468595:0x4117958ebcfe72f9!8m2!3d-5.1307331!4d119.5230405!16s%2Fg%2F11mcs2wg9q?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
-   "lat": -5.1307331,
-   "lng": 119.5230405,
-   "buka": "07:00",
-   "tutup": "22:00",
-   "beratKg": 3.5,
-   "frek": 7,
-   "antaran": "Tujuan",
-   "loading": "Menurunkan",
-   "hariOperasi": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5,
-    6
-   ],
-   "alamatAuto": true
-  },
-  {
    "id": "slmht0j",
    "aktif": true,
    "nama": "Lazuna Chicken SERUNI",
@@ -1664,6 +1638,32 @@
    "alamatAuto": true
   },
   {
+   "id": "s5t8790",
+   "aktif": false,
+   "nama": "Lazuna Chicken MANGGA 3",
+   "alamat": "Jalan Kotipa Raya, Katimbang, Biringkanaya",
+   "kota": "Kota Makassar",
+   "link": "https://www.google.com/maps/place/Ayam+Goreng+Cabang+Btp/@-5.1307331,119.5230405,17z/data=!3m1!4b1!4m6!3m5!1s0x2dbefb4e2e468595:0x4117958ebcfe72f9!8m2!3d-5.1307331!4d119.5230405!16s%2Fg%2F11mcs2wg9q?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+   "lat": -5.1307331,
+   "lng": 119.5230405,
+   "buka": "07:00",
+   "tutup": "22:00",
+   "beratKg": 3.5,
+   "frek": 7,
+   "antaran": "Tujuan",
+   "loading": "Menurunkan",
+   "hariOperasi": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "alamatAuto": true
+  },
+  {
    "id": "s1ha20w",
    "aktif": false,
    "nama": "Lazuna Chicken TANJUNG BUNGA",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796818137527,
+ "_savedAt": 1796818327959,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796818137527,
-  "sig": "wd7dwp:34334",
+  "at": 1796818327959,
+  "sig": "19178h5:34334",
   "weekSel": 0,
   "meta": {
    "H": 1,
