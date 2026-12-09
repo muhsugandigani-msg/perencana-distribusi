@@ -1389,7 +1389,7 @@
   },
   {
    "id": "sn27i38",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken ARIEF RATE",
    "alamat": "Jalan Arief Rate, Mangkura, Ujung Pandang",
    "kota": "Kota Makassar",
@@ -1441,7 +1441,7 @@
   },
   {
    "id": "sclagzq",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken NUSANTARA",
    "alamat": "Jalan Nusantara Baru, Butung, Wajo",
    "kota": "Kota Makassar",
@@ -2115,7 +2115,7 @@
   "kecV1": true,
   "optimasiOffV1": true
  },
- "_savedAt": 1796798495049,
+ "_savedAt": 1796798627335,
  "jarakJalan": {
   "cfg": "T|tol reformasi",
   "k": [
@@ -6941,8 +6941,8 @@
   "t": 1796749928982
  },
  "savedPlan": {
-  "at": 1796798495049,
-  "sig": "1yzr2zw:34691",
+  "at": 1796798627335,
+  "sig": "1jvsvee:34689",
   "weekSel": 0,
   "meta": {
    "H": 1,
@@ -7040,570 +7040,13 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 707.6183333333333,
-      "ret": 955.724261904762,
-      "end": 955.724261904762,
-      "endShift": 955.724261904762,
-      "dur": 475.724261904762,
-      "km": 43.019999999999996,
-      "kgDel": 2857.1,
-      "kgPick": 0,
-      "stops": [
-       {
-        "store": {
-         "$s": "s35",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Alauddin",
-          "alamat": "Jalan Bumi Raya No. 249, Gunung Sari, Rappocini",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1851435,119.4412059",
-          "lat": -5.1851435,
-          "lng": 119.4412059,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 907.4,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 19.72,
-        "drive": 48.806999999999995,
-        "depart": 707.6183333333333,
-        "arr": 816.4253333333334,
-        "start": 816.4253333333334,
-        "fin": 842.3510476190477,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s14",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Mappaoddang",
-          "alamat": "Jalan Andi Mappaodang, Bongaya, Tamalate",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1697756,119.4174852",
-          "lat": -5.1697756,
-          "lng": 119.4174852,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 833.7,
-          "frek": 2,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5
-          ]
-         }
-        },
-        "km": 4.05,
-        "drive": 10.023749999999998,
-        "depart": 842.3510476190477,
-        "arr": 852.3747976190476,
-        "start": 852.3747976190476,
-        "fin": 876.1947976190477,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s33",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Andi Djemma",
-          "alamat": "Banta-Bantaeng, Rappocini",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1651551,119.4258725",
-          "lat": -5.1651551,
-          "lng": 119.4258725,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1116,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 1.6,
-        "drive": 3.9599999999999995,
-        "depart": 876.1947976190477,
-        "arr": 880.1547976190477,
-        "start": 880.1547976190477,
-        "fin": 912.040511904762,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "aktivitas",
-        "start": 480,
-        "end": 600,
-        "label": "Pembersihan kendaraan & gudang"
-       },
-       {
-        "type": "muat",
-        "start": 600,
-        "end": 647.6183333333333,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 2857.1
-       },
-       {
-        "type": "aktivitas",
-        "start": 647.6183333333333,
-        "end": 707.6183333333333,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 707.6183333333333,
-        "end": 816.4253333333334,
-        "label": "Perjalanan ke Lazuna Chicken Alauddin",
-        "km": 19.72
-       },
-       {
-        "type": "bongkar",
-        "start": 816.4253333333334,
-        "end": 842.3510476190477,
-        "label": "Menurunkan barang di Lazuna Chicken Alauddin",
-        "kg": 907.4
-       },
-       {
-        "type": "jalan",
-        "start": 842.3510476190477,
-        "end": 852.3747976190476,
-        "label": "Perjalanan ke Lazuna Chicken Mappaoddang",
-        "km": 4.05
-       },
-       {
-        "type": "bongkar",
-        "start": 852.3747976190476,
-        "end": 876.1947976190477,
-        "label": "Menurunkan barang di Lazuna Chicken Mappaoddang",
-        "kg": 833.7
-       },
-       {
-        "type": "jalan",
-        "start": 876.1947976190477,
-        "end": 880.1547976190477,
-        "label": "Perjalanan ke Lazuna Chicken Andi Djemma",
-        "km": 1.6
-       },
-       {
-        "type": "bongkar",
-        "start": 880.1547976190477,
-        "end": 912.040511904762,
-        "label": "Menurunkan barang di Lazuna Chicken Andi Djemma",
-        "kg": 1116
-       },
-       {
-        "type": "jalan",
-        "start": 912.040511904762,
-        "end": 955.724261904762,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 17.65
-       }
-      ],
-      "backKm": 17.65,
-      "backMin": 43.683749999999996,
-      "backDep": 912.040511904762,
-      "backBrk": 0,
-      "day": 0,
-      "vIdx": 0,
-      "veh": {
-       "$v": "v1",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0001 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 718.675,
-      "ret": 944.6502142857142,
-      "end": 944.6502142857142,
-      "endShift": 944.6502142857142,
-      "dur": 464.65021428571424,
-      "km": 26.419999999999998,
-      "kgDel": 3520.5,
-      "kgPick": 0,
-      "stops": [
-       {
-        "store": {
-         "$s": "s20",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Baruga",
-          "alamat": "Jalan Inspeksi P.A.M., Antang, Manggala",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1563815,119.4817461",
-          "lat": -5.1563815,
-          "lng": 119.4817461,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1316.9,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 11.139999999999999,
-        "drive": 27.571499999999997,
-        "depart": 718.675,
-        "arr": 806.2465,
-        "start": 806.2465,
-        "fin": 843.8722142857142,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s11",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Antang",
-          "alamat": "Jalan Sastra Raya, Biring Romang, Manggala",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1694069,119.4798616",
-          "lat": -5.1694069,
-          "lng": 119.4798616,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 2203.6,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 2.15,
-        "drive": 5.32125,
-        "depart": 843.8722142857142,
-        "arr": 849.1934642857142,
-        "start": 849.1934642857142,
-        "fin": 912.1534642857142,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "aktivitas",
-        "start": 480,
-        "end": 600,
-        "label": "Pembersihan kendaraan & gudang"
-       },
-       {
-        "type": "muat",
-        "start": 600,
-        "end": 658.675,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 3520.5
-       },
-       {
-        "type": "aktivitas",
-        "start": 658.675,
-        "end": 718.675,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 718.675,
-        "end": 806.2465,
-        "label": "Perjalanan ke Lazuna Chicken Baruga",
-        "km": 11.139999999999999
-       },
-       {
-        "type": "bongkar",
-        "start": 806.2465,
-        "end": 843.8722142857142,
-        "label": "Menurunkan barang di Lazuna Chicken Baruga",
-        "kg": 1316.9
-       },
-       {
-        "type": "jalan",
-        "start": 843.8722142857142,
-        "end": 849.1934642857142,
-        "label": "Perjalanan ke Lazuna Chicken Antang",
-        "km": 2.15
-       },
-       {
-        "type": "bongkar",
-        "start": 849.1934642857142,
-        "end": 912.1534642857142,
-        "label": "Menurunkan barang di Lazuna Chicken Antang",
-        "kg": 2203.6
-       },
-       {
-        "type": "jalan",
-        "start": 912.1534642857142,
-        "end": 944.6502142857142,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 13.129999999999999
-       }
-      ],
-      "backKm": 13.129999999999999,
-      "backMin": 32.49675,
-      "backDep": 912.1534642857142,
-      "backBrk": 0,
-      "day": 0,
-      "vIdx": 1,
-      "veh": {
-       "$v": "vfaooj7",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0003 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 691.0066666666667,
-      "ret": 931.9625952380952,
-      "end": 931.9625952380952,
-      "endShift": 931.9625952380952,
-      "dur": 451.9625952380952,
-      "km": 24.22,
-      "kgDel": 1860.4,
-      "kgPick": 1500,
-      "stops": [
-       {
-        "store": {
-         "$s": "s5",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Perintis VII",
-          "alamat": "Jalan Perintis Kemerdekaan 7, Tamalanrea Indah, Tamalanrea",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.136437,119.4825193",
-          "lat": -5.136437,
-          "lng": 119.4825193,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1860.4,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 10.809999999999999,
-        "drive": 26.754749999999998,
-        "depart": 691.0066666666667,
-        "arr": 717.7614166666666,
-        "start": 717.7614166666666,
-        "fin": 830.9157023809523,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s1",
-         "d": {
-          "aktif": true,
-          "nama": "PRODUKSI",
-          "alamat": "Jalan Parumpa, Daya, Biringkanaya",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1169668,119.5093495",
-          "lat": -5.1169668,
-          "lng": 119.5093495,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1500,
-          "frek": 5,
-          "antaran": "Tujuan",
-          "loading": "Menaikkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           5
-          ]
-         }
-        },
-        "km": 5.18,
-        "drive": 12.820500000000001,
-        "depart": 830.9157023809523,
-        "arr": 843.7362023809524,
-        "start": 843.7362023809524,
-        "fin": 886.5933452380953,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "aktivitas",
-        "start": 480,
-        "end": 600,
-        "label": "Pembersihan kendaraan & gudang"
-       },
-       {
-        "type": "muat",
-        "start": 600,
-        "end": 631.0066666666667,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 1860.4
-       },
-       {
-        "type": "aktivitas",
-        "start": 631.0066666666667,
-        "end": 691.0066666666667,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 691.0066666666667,
-        "end": 717.7614166666666,
-        "label": "Perjalanan ke Lazuna Chicken Perintis VII",
-        "km": 10.809999999999999
-       },
-       {
-        "type": "bongkar",
-        "start": 717.7614166666666,
-        "end": 830.9157023809523,
-        "label": "Menurunkan barang di Lazuna Chicken Perintis VII",
-        "kg": 1860.4
-       },
-       {
-        "type": "jalan",
-        "start": 830.9157023809523,
-        "end": 843.7362023809524,
-        "label": "Perjalanan ke PRODUKSI",
-        "km": 5.18
-       },
-       {
-        "type": "muat",
-        "start": 843.7362023809524,
-        "end": 886.5933452380953,
-        "label": "Menaikkan barang di PRODUKSI",
-        "kg": 1500
-       },
-       {
-        "type": "jalan",
-        "start": 886.5933452380953,
-        "end": 906.9625952380952,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 8.23
-       },
-       {
-        "type": "bongkar",
-        "start": 906.9625952380952,
-        "end": 931.9625952380952,
-        "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 1500
-       }
-      ],
-      "backKm": 8.23,
-      "backMin": 20.36925,
-      "backDep": 886.5933452380953,
-      "backBrk": 0,
-      "day": 0,
-      "vIdx": 2,
-      "veh": {
-       "$v": "v2",
-       "d": {
-        "aktif": true,
-        "jenis": "Traga Box",
-        "plat": "DD 0004 LZ",
-        "kapasitasKg": 2500,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 611.3383333333334,
-      "ret": 913.2493690476191,
-      "end": 913.2493690476191,
-      "endShift": 913.2493690476191,
-      "dur": 433.2493690476191,
-      "km": 48.33,
-      "kgDel": 4280.3,
+      "dep": 708.0316666666666,
+      "ret": 946.8719166666666,
+      "end": 946.8719166666666,
+      "endShift": 946.8719166666666,
+      "dur": 466.8719166666666,
+      "km": 38.989999999999995,
+      "kgDel": 2881.9,
       "kgPick": 0,
       "stops": [
        {
@@ -7637,11 +7080,11 @@
         },
         "km": 16.89,
         "drive": 41.802749999999996,
-        "depart": 611.3383333333334,
-        "arr": 653.1410833333333,
-        "start": 653.1410833333333,
-        "fin": 684.9696547619047,
-        "brk": 0,
+        "depart": 708.0316666666666,
+        "arr": 809.8344166666666,
+        "start": 809.8344166666666,
+        "fin": 841.662988095238,
+        "brk": 60,
         "wait": 0
        },
        {
@@ -7675,27 +7118,284 @@
         },
         "km": 3.61,
         "drive": 8.93475,
-        "depart": 684.9696547619047,
-        "arr": 693.9044047619047,
-        "start": 693.9044047619047,
-        "fin": 804.4158333333334,
+        "depart": 841.662988095238,
+        "arr": 850.597738095238,
+        "start": 850.597738095238,
+        "fin": 901.1091666666666,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "aktivitas",
+        "start": 480,
+        "end": 600,
+        "label": "Pembersihan kendaraan & gudang"
+       },
+       {
+        "type": "muat",
+        "start": 600,
+        "end": 648.0316666666666,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 2881.9
+       },
+       {
+        "type": "aktivitas",
+        "start": 648.0316666666666,
+        "end": 708.0316666666666,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 708.0316666666666,
+        "end": 809.8344166666666,
+        "label": "Perjalanan ke Lazuna Chicken TUN ABDUL RAZAK",
+        "km": 16.89
+       },
+       {
+        "type": "bongkar",
+        "start": 809.8344166666666,
+        "end": 841.662988095238,
+        "label": "Menurunkan barang di Lazuna Chicken TUN ABDUL RAZAK",
+        "kg": 1114
+       },
+       {
+        "type": "jalan",
+        "start": 841.662988095238,
+        "end": 850.597738095238,
+        "label": "Perjalanan ke Lazuna Chicken Samata",
+        "km": 3.61
+       },
+       {
+        "type": "bongkar",
+        "start": 850.597738095238,
+        "end": 901.1091666666666,
+        "label": "Menurunkan barang di Lazuna Chicken Samata",
+        "kg": 1767.9
+       },
+       {
+        "type": "jalan",
+        "start": 901.1091666666666,
+        "end": 946.8719166666666,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 18.49
+       }
+      ],
+      "backKm": 18.49,
+      "backMin": 45.76275,
+      "backDep": 901.1091666666666,
+      "backBrk": 0,
+      "day": 0,
+      "vIdx": 0,
+      "veh": {
+       "$v": "v1",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0001 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 714.0916666666667,
+      "ret": 942.7532380952382,
+      "end": 942.7532380952382,
+      "endShift": 942.7532380952382,
+      "dur": 462.7532380952382,
+      "km": 30.68,
+      "kgDel": 3245.5,
+      "kgPick": 0,
+      "stops": [
+       {
+        "store": {
+         "$s": "s11",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Antang",
+          "alamat": "Jalan Sastra Raya, Biring Romang, Manggala",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1694069,119.4798616",
+          "lat": -5.1694069,
+          "lng": 119.4798616,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 2203.6,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 12.59,
+        "drive": 31.160249999999998,
+        "depart": 714.0916666666667,
+        "arr": 805.2519166666667,
+        "start": 805.2519166666667,
+        "fin": 868.2119166666668,
         "brk": 60,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s8eg6a0",
+         "$s": "s26",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
-          "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
-          "kota": "Kabupaten Gowa",
-          "link": "https://www.google.com/maps/search/-5.229922,+119.502783?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=b8c675cf-6299-421a-9699-0ac1c7fadd81",
-          "lat": -5.229922,
-          "lng": 119.502783,
+          "nama": "Lazuna Chicken Urip 286",
+          "alamat": "Lorong KB, Karampuang, Panakkukang",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1407254,119.4513953",
+          "lat": -5.1407254,
+          "lng": 119.4513953,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1398.4,
+          "beratKg": 1041.9,
+          "frek": 2,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        "km": 5.8,
+        "drive": 14.354999999999999,
+        "depart": 868.2119166666668,
+        "arr": 882.5669166666668,
+        "start": 882.5669166666668,
+        "fin": 912.3354880952382,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "aktivitas",
+        "start": 480,
+        "end": 600,
+        "label": "Pembersihan kendaraan & gudang"
+       },
+       {
+        "type": "muat",
+        "start": 600,
+        "end": 654.0916666666667,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 3245.5
+       },
+       {
+        "type": "aktivitas",
+        "start": 654.0916666666667,
+        "end": 714.0916666666667,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 714.0916666666667,
+        "end": 805.2519166666667,
+        "label": "Perjalanan ke Lazuna Chicken Antang",
+        "km": 12.59
+       },
+       {
+        "type": "bongkar",
+        "start": 805.2519166666667,
+        "end": 868.2119166666668,
+        "label": "Menurunkan barang di Lazuna Chicken Antang",
+        "kg": 2203.6
+       },
+       {
+        "type": "jalan",
+        "start": 868.2119166666668,
+        "end": 882.5669166666668,
+        "label": "Perjalanan ke Lazuna Chicken Urip 286",
+        "km": 5.8
+       },
+       {
+        "type": "bongkar",
+        "start": 882.5669166666668,
+        "end": 912.3354880952382,
+        "label": "Menurunkan barang di Lazuna Chicken Urip 286",
+        "kg": 1041.9
+       },
+       {
+        "type": "jalan",
+        "start": 912.3354880952382,
+        "end": 942.7532380952382,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 12.29
+       }
+      ],
+      "backKm": 12.29,
+      "backMin": 30.41775,
+      "backDep": 912.3354880952382,
+      "backBrk": 0,
+      "day": 0,
+      "vIdx": 1,
+      "veh": {
+       "$v": "vfaooj7",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0003 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 693.7283333333334,
+      "ret": 919.9459761904762,
+      "end": 919.9459761904762,
+      "endShift": 919.9459761904762,
+      "dur": 439.94597619047624,
+      "km": 16.380000000000003,
+      "kgDel": 2023.7,
+      "kgPick": 1500,
+      "stops": [
+       {
+        "store": {
+         "$s": "s8n43g6",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken ZUNAFE",
+          "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps/search/-5.116852,+119.511469?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=533caffa-9b7d-4b05-a000-e3b51cac3112",
+          "lat": -5.116852,
+          "lng": 119.511469,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 2023.7,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -7711,12 +7411,296 @@
           "alamatAuto": true
          }
         },
-        "km": 4.9,
-        "drive": 12.1275,
-        "depart": 804.4158333333334,
-        "arr": 816.5433333333334,
-        "start": 816.5433333333334,
-        "fin": 856.4976190476191,
+        "km": 7.62,
+        "drive": 18.8595,
+        "depart": 693.7283333333334,
+        "arr": 712.5878333333334,
+        "start": 712.5878333333334,
+        "fin": 830.4078333333334,
+        "brk": 60,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s1",
+         "d": {
+          "aktif": true,
+          "nama": "PRODUKSI",
+          "alamat": "Jalan Parumpa, Daya, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1169668,119.5093495",
+          "lat": -5.1169668,
+          "lng": 119.5093495,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1500,
+          "frek": 5,
+          "antaran": "Tujuan",
+          "loading": "Menaikkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           5
+          ]
+         }
+        },
+        "km": 0.53,
+        "drive": 1.31175,
+        "depart": 830.4078333333334,
+        "arr": 831.7195833333334,
+        "start": 831.7195833333334,
+        "fin": 874.5767261904763,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "aktivitas",
+        "start": 480,
+        "end": 600,
+        "label": "Pembersihan kendaraan & gudang"
+       },
+       {
+        "type": "muat",
+        "start": 600,
+        "end": 633.7283333333334,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 2023.7
+       },
+       {
+        "type": "aktivitas",
+        "start": 633.7283333333334,
+        "end": 693.7283333333334,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 693.7283333333334,
+        "end": 712.5878333333334,
+        "label": "Perjalanan ke Lazuna Chicken ZUNAFE",
+        "km": 7.62
+       },
+       {
+        "type": "bongkar",
+        "start": 712.5878333333334,
+        "end": 830.4078333333334,
+        "label": "Menurunkan barang di Lazuna Chicken ZUNAFE",
+        "kg": 2023.7
+       },
+       {
+        "type": "jalan",
+        "start": 830.4078333333334,
+        "end": 831.7195833333334,
+        "label": "Perjalanan ke PRODUKSI",
+        "km": 0.53
+       },
+       {
+        "type": "muat",
+        "start": 831.7195833333334,
+        "end": 874.5767261904763,
+        "label": "Menaikkan barang di PRODUKSI",
+        "kg": 1500
+       },
+       {
+        "type": "jalan",
+        "start": 874.5767261904763,
+        "end": 894.9459761904762,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 8.23
+       },
+       {
+        "type": "bongkar",
+        "start": 894.9459761904762,
+        "end": 919.9459761904762,
+        "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 1500
+       }
+      ],
+      "backKm": 8.23,
+      "backMin": 20.36925,
+      "backDep": 874.5767261904763,
+      "backBrk": 0,
+      "day": 0,
+      "vIdx": 2,
+      "veh": {
+       "$v": "v2",
+       "d": {
+        "aktif": true,
+        "jenis": "Traga Box",
+        "plat": "DD 0004 LZ",
+        "kapasitasKg": 2500,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 622.5766666666667,
+      "ret": 923.9039166666669,
+      "end": 923.9039166666669,
+      "endShift": 923.9039166666669,
+      "dur": 443.9039166666669,
+      "km": 40.309999999999995,
+      "kgDel": 4954.6,
+      "kgPick": 0,
+      "stops": [
+       {
+        "store": {
+         "$s": "s16",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Rappocini",
+          "alamat": "Jalan Rappocini Raya, Buakana, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1576263,119.4324174",
+          "lat": -5.1576263,
+          "lng": 119.4324174,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1384,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 17.36,
+        "drive": 42.966,
+        "depart": 622.5766666666667,
+        "arr": 665.5426666666667,
+        "start": 665.5426666666667,
+        "fin": 705.0855238095239,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s14",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Mappaoddang",
+          "alamat": "Jalan Andi Mappaodang, Bongaya, Tamalate",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1697756,119.4174852",
+          "lat": -5.1697756,
+          "lng": 119.4174852,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 833.7,
+          "frek": 2,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        "km": 3.58,
+        "drive": 8.8605,
+        "depart": 705.0855238095239,
+        "arr": 713.9460238095239,
+        "start": 713.9460238095239,
+        "fin": 797.766023809524,
+        "brk": 60,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s7",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Tamalate",
+          "alamat": "Jalan Tamalate Raya, Kassi-Kassi, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1679776,119.4477005",
+          "lat": -5.1679776,
+          "lng": 119.4477005,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1332.8,
+          "frek": 2,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        "km": 4.72,
+        "drive": 11.681999999999999,
+        "depart": 797.766023809524,
+        "arr": 809.448023809524,
+        "start": 809.448023809524,
+        "fin": 847.528023809524,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s2",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Panakkukang",
+          "alamat": "Jalan Toddopuli Raya, Pandang, Panakkukang",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1631663,119.4525599",
+          "lat": -5.1631663,
+          "lng": 119.4525599,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1404.1,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 1.11,
+        "drive": 2.74725,
+        "depart": 847.528023809524,
+        "arr": 850.275273809524,
+        "start": 850.275273809524,
+        "fin": 890.3924166666669,
         "brk": 0,
         "wait": 0
        }
@@ -7725,69 +7709,83 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 551.3383333333334,
+        "end": 562.5766666666667,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 4280.3
+        "kg": 4954.6
        },
        {
         "type": "aktivitas",
-        "start": 551.3383333333334,
-        "end": 611.3383333333334,
+        "start": 562.5766666666667,
+        "end": 622.5766666666667,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 611.3383333333334,
-        "end": 653.1410833333333,
-        "label": "Perjalanan ke Lazuna Chicken TUN ABDUL RAZAK",
-        "km": 16.89
+        "start": 622.5766666666667,
+        "end": 665.5426666666667,
+        "label": "Perjalanan ke Lazuna Chicken Rappocini",
+        "km": 17.36
        },
        {
         "type": "bongkar",
-        "start": 653.1410833333333,
-        "end": 684.9696547619047,
-        "label": "Menurunkan barang di Lazuna Chicken TUN ABDUL RAZAK",
-        "kg": 1114
+        "start": 665.5426666666667,
+        "end": 705.0855238095239,
+        "label": "Menurunkan barang di Lazuna Chicken Rappocini",
+        "kg": 1384
        },
        {
         "type": "jalan",
-        "start": 684.9696547619047,
-        "end": 693.9044047619047,
-        "label": "Perjalanan ke Lazuna Chicken Samata",
-        "km": 3.61
+        "start": 705.0855238095239,
+        "end": 713.9460238095239,
+        "label": "Perjalanan ke Lazuna Chicken Mappaoddang",
+        "km": 3.58
        },
        {
         "type": "bongkar",
-        "start": 693.9044047619047,
-        "end": 804.4158333333334,
-        "label": "Menurunkan barang di Lazuna Chicken Samata",
-        "kg": 1767.9
+        "start": 713.9460238095239,
+        "end": 797.766023809524,
+        "label": "Menurunkan barang di Lazuna Chicken Mappaoddang",
+        "kg": 833.7
        },
        {
         "type": "jalan",
-        "start": 804.4158333333334,
-        "end": 816.5433333333334,
-        "label": "Perjalanan ke Lazuna Chicken POROS MALINO (UNHAS GOWA)",
-        "km": 4.9
+        "start": 797.766023809524,
+        "end": 809.448023809524,
+        "label": "Perjalanan ke Lazuna Chicken Tamalate",
+        "km": 4.72
        },
        {
         "type": "bongkar",
-        "start": 816.5433333333334,
-        "end": 856.4976190476191,
-        "label": "Menurunkan barang di Lazuna Chicken POROS MALINO (UNHAS GOWA)",
-        "kg": 1398.4
+        "start": 809.448023809524,
+        "end": 847.528023809524,
+        "label": "Menurunkan barang di Lazuna Chicken Tamalate",
+        "kg": 1332.8
        },
        {
         "type": "jalan",
-        "start": 856.4976190476191,
-        "end": 913.2493690476191,
+        "start": 847.528023809524,
+        "end": 850.275273809524,
+        "label": "Perjalanan ke Lazuna Chicken Panakkukang",
+        "km": 1.11
+       },
+       {
+        "type": "bongkar",
+        "start": 850.275273809524,
+        "end": 890.3924166666669,
+        "label": "Menurunkan barang di Lazuna Chicken Panakkukang",
+        "kg": 1404.1
+       },
+       {
+        "type": "jalan",
+        "start": 890.3924166666669,
+        "end": 923.9039166666669,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 22.93
+        "km": 13.54
        }
       ],
-      "backKm": 22.93,
-      "backMin": 56.75175,
-      "backDep": 856.4976190476191,
+      "backKm": 13.54,
+      "backMin": 33.5115,
+      "backDep": 890.3924166666669,
       "backBrk": 0,
       "day": 1,
       "vIdx": 0,
@@ -7810,14 +7808,14 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 629.9133333333333,
-      "ret": 940.9962261904761,
-      "end": 940.9962261904761,
-      "endShift": 940.9962261904761,
-      "dur": 460.99622619047614,
-      "km": 39.17,
-      "kgDel": 5394.8,
-      "kgPick": 0,
+      "dep": 625.5866666666667,
+      "ret": 955.1088095238096,
+      "end": 955.1088095238096,
+      "endShift": 955.1088095238096,
+      "dur": 475.10880952380955,
+      "km": 22.2,
+      "kgDel": 5135.200000000001,
+      "kgPick": 1500,
       "stops": [
        {
         "store": {
@@ -7850,28 +7848,28 @@
         },
         "km": 8.469999999999999,
         "drive": 20.96325,
-        "depart": 629.9133333333333,
-        "arr": 650.8765833333333,
-        "start": 650.8765833333333,
-        "fin": 701.3994404761904,
+        "depart": 625.5866666666667,
+        "arr": 646.5499166666667,
+        "start": 646.5499166666667,
+        "fin": 697.0727738095238,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s26",
+         "$s": "s9",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Urip 286",
-          "alamat": "Lorong KB, Karampuang, Panakkukang",
+          "nama": "Lazuna Chicken Paccerakkang",
+          "alamat": "Jalan Paccerakkang, Berua, Biringkanaya",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1407254,119.4513953",
-          "lat": -5.1407254,
-          "lng": 119.4513953,
+          "link": "https://www.google.com/maps?q=-5.1138766,119.5168249",
+          "lat": -5.1138766,
+          "lng": 119.5168249,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1041.9,
-          "frek": 2,
+          "beratKg": 2179.5,
+          "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
           "alamatAuto": false,
@@ -7881,33 +7879,34 @@
            2,
            3,
            4,
-           5
+           5,
+           6
           ]
          }
         },
-        "km": 7.84,
-        "drive": 19.404,
-        "depart": 701.3994404761904,
-        "arr": 780.8034404761904,
-        "start": 780.8034404761904,
-        "fin": 810.5720119047619,
+        "km": 4,
+        "drive": 9.899999999999999,
+        "depart": 697.0727738095238,
+        "arr": 706.9727738095238,
+        "start": 706.9727738095238,
+        "fin": 829.2442023809524,
         "brk": 60,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s17",
+         "$s": "s37",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Tinumbu",
-          "alamat": "Jalan Tinumbu, Parang Layang, Bontoala",
+          "nama": "Lazuna Chicken Perintis Daya",
+          "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1229435,119.4198277",
-          "lat": -5.1229435,
-          "lng": 119.4198277,
+          "link": "https://www.google.com/maps?q=-5.1162665,119.5123061",
+          "lat": -5.1162665,
+          "lng": 119.5123061,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1280.4,
+          "beratKg": 1187.4,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -7923,243 +7922,13 @@
           ]
          }
         },
-        "km": 4.87,
-        "drive": 12.053249999999998,
-        "depart": 810.5720119047619,
-        "arr": 822.6252619047619,
-        "start": 822.6252619047619,
-        "fin": 859.2081190476191,
+        "km": 0.81,
+        "drive": 2.00475,
+        "depart": 829.2442023809524,
+        "arr": 831.2489523809523,
+        "start": 831.2489523809523,
+        "fin": 865.1746666666667,
         "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s13",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Sunu",
-          "alamat": "Jalan Sunu, Kalukuang, Tallo",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1263022,119.4287397",
-          "lat": -5.1263022,
-          "lng": 119.4287397,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1304.2,
-          "frek": 2,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5
-          ]
-         }
-        },
-        "km": 2.52,
-        "drive": 6.237,
-        "depart": 859.2081190476191,
-        "arr": 865.4451190476191,
-        "start": 865.4451190476191,
-        "fin": 902.7079761904762,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "muat",
-        "start": 480,
-        "end": 569.9133333333333,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5394.8
-       },
-       {
-        "type": "aktivitas",
-        "start": 569.9133333333333,
-        "end": 629.9133333333333,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 629.9133333333333,
-        "end": 650.8765833333333,
-        "label": "Perjalanan ke Lazuna Chicken BTP Blok E",
-        "km": 8.469999999999999
-       },
-       {
-        "type": "bongkar",
-        "start": 650.8765833333333,
-        "end": 701.3994404761904,
-        "label": "Menurunkan barang di Lazuna Chicken BTP Blok E",
-        "kg": 1768.3
-       },
-       {
-        "type": "jalan",
-        "start": 701.3994404761904,
-        "end": 780.8034404761904,
-        "label": "Perjalanan ke Lazuna Chicken Urip 286",
-        "km": 7.84
-       },
-       {
-        "type": "bongkar",
-        "start": 780.8034404761904,
-        "end": 810.5720119047619,
-        "label": "Menurunkan barang di Lazuna Chicken Urip 286",
-        "kg": 1041.9
-       },
-       {
-        "type": "jalan",
-        "start": 810.5720119047619,
-        "end": 822.6252619047619,
-        "label": "Perjalanan ke Lazuna Chicken Tinumbu",
-        "km": 4.87
-       },
-       {
-        "type": "bongkar",
-        "start": 822.6252619047619,
-        "end": 859.2081190476191,
-        "label": "Menurunkan barang di Lazuna Chicken Tinumbu",
-        "kg": 1280.4
-       },
-       {
-        "type": "jalan",
-        "start": 859.2081190476191,
-        "end": 865.4451190476191,
-        "label": "Perjalanan ke Lazuna Chicken Sunu",
-        "km": 2.52
-       },
-       {
-        "type": "bongkar",
-        "start": 865.4451190476191,
-        "end": 902.7079761904762,
-        "label": "Menurunkan barang di Lazuna Chicken Sunu",
-        "kg": 1304.2
-       },
-       {
-        "type": "jalan",
-        "start": 902.7079761904762,
-        "end": 940.9962261904761,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 15.469999999999999
-       }
-      ],
-      "backKm": 15.469999999999999,
-      "backMin": 38.28825,
-      "backDep": 902.7079761904762,
-      "backBrk": 0,
-      "day": 1,
-      "vIdx": 1,
-      "veh": {
-       "$v": "vfaooj7",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0003 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 580.6233333333333,
-      "ret": 889.5202261904761,
-      "end": 889.5202261904761,
-      "endShift": 889.5202261904761,
-      "dur": 409.52022619047614,
-      "km": 45.010000000000005,
-      "kgDel": 2437.4,
-      "kgPick": 1500,
-      "stops": [
-       {
-        "store": {
-         "$s": "s25",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Bontoa",
-          "alamat": "Bontoa, Mandai",
-          "kota": "Kabupaten Maros",
-          "link": "https://www.google.com/maps?q=-5.048903,119.5516553",
-          "lat": -5.048903,
-          "lng": 119.5516553,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1378.9,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 17.27,
-        "drive": 42.743249999999996,
-        "depart": 580.6233333333333,
-        "arr": 623.3665833333333,
-        "start": 623.3665833333333,
-        "fin": 662.7637261904762,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s6",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Perdos",
-          "alamat": "Tamalanrea Jaya, Tamalanrea",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1411864,119.4955727",
-          "lat": -5.1411864,
-          "lng": 119.4955727,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1058.5,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ],
-          "akses": [
-           "Traga Box",
-           "Pickup Box"
-          ]
-         }
-        },
-        "km": 14.76,
-        "drive": 36.531,
-        "depart": 662.7637261904762,
-        "arr": 699.2947261904761,
-        "start": 699.2947261904761,
-        "fin": 789.5375833333333,
-        "brk": 60,
         "wait": 0
        },
        {
@@ -8189,12 +7958,12 @@
           ]
          }
         },
-        "km": 4.75,
-        "drive": 11.75625,
-        "depart": 789.5375833333333,
-        "arr": 801.2938333333333,
-        "start": 801.2938333333333,
-        "fin": 844.1509761904762,
+        "km": 0.69,
+        "drive": 1.7077499999999999,
+        "depart": 865.1746666666667,
+        "arr": 866.8824166666667,
+        "start": 866.8824166666667,
+        "fin": 909.7395595238096,
         "brk": 0,
         "wait": 0
        }
@@ -8203,77 +7972,252 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 520.6233333333333,
+        "end": 565.5866666666667,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 2437.4
+        "kg": 5135.200000000001
        },
        {
         "type": "aktivitas",
-        "start": 520.6233333333333,
-        "end": 580.6233333333333,
+        "start": 565.5866666666667,
+        "end": 625.5866666666667,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 580.6233333333333,
-        "end": 623.3665833333333,
-        "label": "Perjalanan ke Lazuna Chicken Bontoa",
-        "km": 17.27
+        "start": 625.5866666666667,
+        "end": 646.5499166666667,
+        "label": "Perjalanan ke Lazuna Chicken BTP Blok E",
+        "km": 8.469999999999999
        },
        {
         "type": "bongkar",
-        "start": 623.3665833333333,
-        "end": 662.7637261904762,
-        "label": "Menurunkan barang di Lazuna Chicken Bontoa",
-        "kg": 1378.9
+        "start": 646.5499166666667,
+        "end": 697.0727738095238,
+        "label": "Menurunkan barang di Lazuna Chicken BTP Blok E",
+        "kg": 1768.3
        },
        {
         "type": "jalan",
-        "start": 662.7637261904762,
-        "end": 699.2947261904761,
-        "label": "Perjalanan ke Lazuna Chicken Perdos",
-        "km": 14.76
+        "start": 697.0727738095238,
+        "end": 706.9727738095238,
+        "label": "Perjalanan ke Lazuna Chicken Paccerakkang",
+        "km": 4
        },
        {
         "type": "bongkar",
-        "start": 699.2947261904761,
-        "end": 789.5375833333333,
-        "label": "Menurunkan barang di Lazuna Chicken Perdos",
-        "kg": 1058.5
+        "start": 706.9727738095238,
+        "end": 829.2442023809524,
+        "label": "Menurunkan barang di Lazuna Chicken Paccerakkang",
+        "kg": 2179.5
        },
        {
         "type": "jalan",
-        "start": 789.5375833333333,
-        "end": 801.2938333333333,
+        "start": 829.2442023809524,
+        "end": 831.2489523809523,
+        "label": "Perjalanan ke Lazuna Chicken Perintis Daya",
+        "km": 0.81
+       },
+       {
+        "type": "bongkar",
+        "start": 831.2489523809523,
+        "end": 865.1746666666667,
+        "label": "Menurunkan barang di Lazuna Chicken Perintis Daya",
+        "kg": 1187.4
+       },
+       {
+        "type": "jalan",
+        "start": 865.1746666666667,
+        "end": 866.8824166666667,
         "label": "Perjalanan ke PRODUKSI",
-        "km": 4.75
+        "km": 0.69
        },
        {
         "type": "muat",
-        "start": 801.2938333333333,
-        "end": 844.1509761904762,
+        "start": 866.8824166666667,
+        "end": 909.7395595238096,
         "label": "Menaikkan barang di PRODUKSI",
         "kg": 1500
        },
        {
         "type": "jalan",
-        "start": 844.1509761904762,
-        "end": 864.5202261904761,
+        "start": 909.7395595238096,
+        "end": 930.1088095238096,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
         "km": 8.23
        },
        {
         "type": "bongkar",
-        "start": 864.5202261904761,
-        "end": 889.5202261904761,
+        "start": 930.1088095238096,
+        "end": 955.1088095238096,
         "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
         "kg": 1500
        }
       ],
       "backKm": 8.23,
       "backMin": 20.36925,
-      "backDep": 844.1509761904762,
+      "backDep": 909.7395595238096,
       "backBrk": 0,
+      "day": 1,
+      "vIdx": 1,
+      "veh": {
+       "$v": "vfaooj7",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0003 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 580.3416666666667,
+      "ret": 827.3335595238096,
+      "end": 827.3335595238096,
+      "endShift": 827.3335595238096,
+      "dur": 347.33355952380964,
+      "km": 47.61,
+      "kgDel": 2420.5,
+      "kgPick": 0,
+      "stops": [
+       {
+        "store": {
+         "$s": "s29",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Nipa-Nipa",
+          "alamat": "Manggala",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1627128,119.5022184",
+          "lat": -5.1627128,
+          "lng": 119.5022184,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1022.1,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 13.62,
+        "drive": 33.7095,
+        "depart": 580.3416666666667,
+        "arr": 614.0511666666667,
+        "start": 614.0511666666667,
+        "fin": 643.2540238095239,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s8eg6a0",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken POROS MALINO (UNHAS GOWA)",
+          "alamat": "Jalan Poros Sungguminasa - Malino, Borongloe, Bontomarannu",
+          "kota": "Kabupaten Gowa",
+          "link": "https://www.google.com/maps/search/-5.229922,+119.502783?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=b8c675cf-6299-421a-9699-0ac1c7fadd81",
+          "lat": -5.229922,
+          "lng": 119.502783,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1398.4,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "alamatAuto": true
+         }
+        },
+        "km": 11.06,
+        "drive": 27.3735,
+        "depart": 643.2540238095239,
+        "arr": 670.627523809524,
+        "start": 670.627523809524,
+        "fin": 710.5818095238096,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "muat",
+        "start": 480,
+        "end": 520.3416666666667,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 2420.5
+       },
+       {
+        "type": "aktivitas",
+        "start": 520.3416666666667,
+        "end": 580.3416666666667,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 580.3416666666667,
+        "end": 614.0511666666667,
+        "label": "Perjalanan ke Lazuna Chicken Nipa-Nipa",
+        "km": 13.62
+       },
+       {
+        "type": "bongkar",
+        "start": 614.0511666666667,
+        "end": 643.2540238095239,
+        "label": "Menurunkan barang di Lazuna Chicken Nipa-Nipa",
+        "kg": 1022.1
+       },
+       {
+        "type": "jalan",
+        "start": 643.2540238095239,
+        "end": 670.627523809524,
+        "label": "Perjalanan ke Lazuna Chicken POROS MALINO (UNHAS GOWA)",
+        "km": 11.06
+       },
+       {
+        "type": "bongkar",
+        "start": 670.627523809524,
+        "end": 710.5818095238096,
+        "label": "Menurunkan barang di Lazuna Chicken POROS MALINO (UNHAS GOWA)",
+        "kg": 1398.4
+       },
+       {
+        "type": "jalan",
+        "start": 710.5818095238096,
+        "end": 827.3335595238096,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 22.93
+       }
+      ],
+      "backKm": 22.93,
+      "backMin": 56.75175,
+      "backDep": 710.5818095238096,
+      "backBrk": 60,
       "day": 1,
       "vIdx": 2,
       "veh": {
@@ -8397,247 +8341,29 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 603.7666666666667,
-      "ret": 907.6888452380954,
-      "end": 907.6888452380954,
-      "endShift": 907.6888452380954,
-      "dur": 427.6888452380954,
-      "km": 26.970000000000002,
-      "kgDel": 3826,
-      "kgPick": 1500,
-      "stops": [
-       {
-        "store": {
-         "$s": "s12",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Goa Ria",
-          "alamat": "Jalan Goa Ria, Bakung, Biringkanaya",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.0898566,119.5285946",
-          "lat": -5.0898566,
-          "lng": 119.5285946,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1646.5,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 12.91,
-        "drive": 31.95225,
-        "depart": 603.7666666666667,
-        "arr": 635.7189166666667,
-        "start": 635.7189166666667,
-        "fin": 682.7617738095239,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s9",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Paccerakkang",
-          "alamat": "Jalan Paccerakkang, Berua, Biringkanaya",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1138766,119.5168249",
-          "lat": -5.1138766,
-          "lng": 119.5168249,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 2179.5,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 4.41,
-        "drive": 10.91475,
-        "depart": 682.7617738095239,
-        "arr": 693.6765238095239,
-        "start": 693.6765238095239,
-        "fin": 815.9479523809525,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s1",
-         "d": {
-          "aktif": true,
-          "nama": "PRODUKSI",
-          "alamat": "Jalan Parumpa, Daya, Biringkanaya",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1169668,119.5093495",
-          "lat": -5.1169668,
-          "lng": 119.5093495,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1500,
-          "frek": 5,
-          "antaran": "Tujuan",
-          "loading": "Menaikkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           5
-          ]
-         }
-        },
-        "km": 1.42,
-        "drive": 3.5144999999999995,
-        "depart": 815.9479523809525,
-        "arr": 819.4624523809525,
-        "start": 819.4624523809525,
-        "fin": 862.3195952380954,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "muat",
-        "start": 480,
-        "end": 543.7666666666667,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 3826
-       },
-       {
-        "type": "aktivitas",
-        "start": 543.7666666666667,
-        "end": 603.7666666666667,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 603.7666666666667,
-        "end": 635.7189166666667,
-        "label": "Perjalanan ke Lazuna Chicken Goa Ria",
-        "km": 12.91
-       },
-       {
-        "type": "bongkar",
-        "start": 635.7189166666667,
-        "end": 682.7617738095239,
-        "label": "Menurunkan barang di Lazuna Chicken Goa Ria",
-        "kg": 1646.5
-       },
-       {
-        "type": "jalan",
-        "start": 682.7617738095239,
-        "end": 693.6765238095239,
-        "label": "Perjalanan ke Lazuna Chicken Paccerakkang",
-        "km": 4.41
-       },
-       {
-        "type": "bongkar",
-        "start": 693.6765238095239,
-        "end": 815.9479523809525,
-        "label": "Menurunkan barang di Lazuna Chicken Paccerakkang",
-        "kg": 2179.5
-       },
-       {
-        "type": "jalan",
-        "start": 815.9479523809525,
-        "end": 819.4624523809525,
-        "label": "Perjalanan ke PRODUKSI",
-        "km": 1.42
-       },
-       {
-        "type": "muat",
-        "start": 819.4624523809525,
-        "end": 862.3195952380954,
-        "label": "Menaikkan barang di PRODUKSI",
-        "kg": 1500
-       },
-       {
-        "type": "jalan",
-        "start": 862.3195952380954,
-        "end": 882.6888452380954,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 8.23
-       },
-       {
-        "type": "bongkar",
-        "start": 882.6888452380954,
-        "end": 907.6888452380954,
-        "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 1500
-       }
-      ],
-      "backKm": 8.23,
-      "backMin": 20.36925,
-      "backDep": 862.3195952380954,
-      "backBrk": 0,
-      "day": 2,
-      "vIdx": 0,
-      "veh": {
-       "$v": "v1",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0001 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 635.200275,
-      "ret": 949.9757464285715,
-      "end": 949.9757464285715,
-      "endShift": 949.9757464285715,
-      "dur": 469.9757464285715,
-      "km": 37,
-      "kgDel": 5712.0165,
+      "dep": 635.845,
+      "ret": 951.1812142857143,
+      "end": 951.1812142857143,
+      "endShift": 951.1812142857143,
+      "dur": 471.1812142857143,
+      "km": 36.78,
+      "kgDel": 5750.700000000001,
       "kgPick": 0,
       "stops": [
        {
         "store": {
-         "$s": "s41",
+         "$s": "s17",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Tamalate 2",
-          "alamat": "Jalan Tamalate Raya, Mappala, Rappocini",
+          "nama": "Lazuna Chicken Tinumbu",
+          "alamat": "Jalan Tinumbu, Parang Layang, Bontoala",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1721955,119.4454488",
-          "lat": -5.1721955,
-          "lng": 119.4454488,
+          "link": "https://www.google.com/maps?q=-5.1229435,119.4198277",
+          "lat": -5.1229435,
+          "lng": 119.4198277,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1162.2,
+          "beratKg": 1280.4,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -8653,29 +8379,29 @@
           ]
          }
         },
-        "km": 15.819999999999999,
-        "drive": 39.1545,
-        "depart": 635.200275,
-        "arr": 674.354775,
-        "start": 674.354775,
-        "fin": 707.5604892857143,
+        "km": 17.279999999999998,
+        "drive": 42.767999999999994,
+        "depart": 635.845,
+        "arr": 678.613,
+        "start": 678.613,
+        "fin": 715.1958571428572,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s7",
+         "$s": "s13",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Tamalate",
-          "alamat": "Jalan Tamalate Raya, Kassi-Kassi, Rappocini",
+          "nama": "Lazuna Chicken Sunu",
+          "alamat": "Jalan Sunu, Kalukuang, Tallo",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1679776,119.4477005",
-          "lat": -5.1679776,
-          "lng": 119.4477005,
+          "link": "https://www.google.com/maps?q=-5.1263022,119.4287397",
+          "lat": -5.1263022,
+          "lng": 119.4287397,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1332.8,
+          "beratKg": 1304.2,
           "frek": 2,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -8690,51 +8416,13 @@
           ]
          }
         },
-        "km": 0.55,
-        "drive": 1.36125,
-        "depart": 707.5604892857143,
-        "arr": 708.9217392857144,
-        "start": 708.9217392857144,
-        "fin": 807.0017392857144,
+        "km": 2.52,
+        "drive": 6.237,
+        "depart": 715.1958571428572,
+        "arr": 781.4328571428572,
+        "start": 781.4328571428572,
+        "fin": 818.6957142857143,
         "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "slmht0j",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken SERUNI",
-          "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps/search/-5.160000,+119.449706?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=39dee2fb-09f8-46ca-9ed4-b32d0b4041b5",
-          "lat": -5.16,
-          "lng": 119.449706,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1114,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ],
-          "alamatAuto": true
-         }
-        },
-        "km": 1.75,
-        "drive": 4.33125,
-        "depart": 807.0017392857144,
-        "arr": 811.3329892857143,
-        "start": 811.3329892857143,
-        "fin": 843.1615607142858,
-        "brk": 0,
         "wait": 0
        },
        {
@@ -8765,29 +8453,29 @@
           ]
          }
         },
-        "km": 5.3,
-        "drive": 13.1175,
-        "depart": 843.1615607142858,
-        "arr": 856.2790607142857,
-        "start": 856.2790607142857,
-        "fin": 893.584775,
+        "km": 7.05,
+        "drive": 17.448749999999997,
+        "depart": 818.6957142857143,
+        "arr": 836.1444642857143,
+        "start": 836.1444642857143,
+        "fin": 873.4501785714286,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s31",
+         "$s": "s5",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Bung",
-          "alamat": "Jalan Bung, Tamalanrea Jaya, Tamalanrea",
+          "nama": "Lazuna Chicken Perintis VII",
+          "alamat": "Jalan Perintis Kemerdekaan 7, Tamalanrea Indah, Tamalanrea",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1423639,119.4873547",
-          "lat": -5.1423639,
-          "lng": 119.4873547,
+          "link": "https://www.google.com/maps?q=-5.136437,119.4825193",
+          "lat": -5.136437,
+          "lng": 119.4825193,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 795.5,
+          "beratKg": 1860.4,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -8803,15 +8491,128 @@
           ]
          }
         },
-        "km": 1.7,
-        "drive": 4.2075,
-        "depart": 893.584775,
-        "arr": 897.792275,
-        "start": 897.792275,
-        "fin": 920.5208464285714,
+        "km": 1.41,
+        "drive": 3.4897499999999995,
+        "depart": 873.4501785714286,
+        "arr": 876.9399285714286,
+        "start": 876.9399285714286,
+        "fin": 930.0942142857143,
         "brk": 0,
         "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "muat",
+        "start": 480,
+        "end": 575.845,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 5750.700000000001
        },
+       {
+        "type": "aktivitas",
+        "start": 575.845,
+        "end": 635.845,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 635.845,
+        "end": 678.613,
+        "label": "Perjalanan ke Lazuna Chicken Tinumbu",
+        "km": 17.279999999999998
+       },
+       {
+        "type": "bongkar",
+        "start": 678.613,
+        "end": 715.1958571428572,
+        "label": "Menurunkan barang di Lazuna Chicken Tinumbu",
+        "kg": 1280.4
+       },
+       {
+        "type": "jalan",
+        "start": 715.1958571428572,
+        "end": 781.4328571428572,
+        "label": "Perjalanan ke Lazuna Chicken Sunu",
+        "km": 2.52
+       },
+       {
+        "type": "bongkar",
+        "start": 781.4328571428572,
+        "end": 818.6957142857143,
+        "label": "Menurunkan barang di Lazuna Chicken Sunu",
+        "kg": 1304.2
+       },
+       {
+        "type": "jalan",
+        "start": 818.6957142857143,
+        "end": 836.1444642857143,
+        "label": "Perjalanan ke Lazuna Chicken Hamzy (PK 3)",
+        "km": 7.05
+       },
+       {
+        "type": "bongkar",
+        "start": 836.1444642857143,
+        "end": 873.4501785714286,
+        "label": "Menurunkan barang di Lazuna Chicken Hamzy (PK 3)",
+        "kg": 1305.7
+       },
+       {
+        "type": "jalan",
+        "start": 873.4501785714286,
+        "end": 876.9399285714286,
+        "label": "Perjalanan ke Lazuna Chicken Perintis VII",
+        "km": 1.41
+       },
+       {
+        "type": "bongkar",
+        "start": 876.9399285714286,
+        "end": 930.0942142857143,
+        "label": "Menurunkan barang di Lazuna Chicken Perintis VII",
+        "kg": 1860.4
+       },
+       {
+        "type": "jalan",
+        "start": 930.0942142857143,
+        "end": 951.1812142857143,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 8.52
+       }
+      ],
+      "backKm": 8.52,
+      "backMin": 21.087,
+      "backDep": 930.0942142857143,
+      "backBrk": 0,
+      "day": 2,
+      "vIdx": 0,
+      "veh": {
+       "$v": "v1",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0001 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 626.3436083333333,
+      "ret": 954.8442226190477,
+      "end": 954.8442226190477,
+      "endShift": 954.8442226190477,
+      "dur": 474.84422261904774,
+      "km": 48.68,
+      "kgDel": 5180.6165,
+      "kgPick": 0,
+      "stops": [
        {
         "store": {
          "$s": "s8",
@@ -8838,156 +8639,129 @@
           ]
          }
         },
-        "km": 4.54,
-        "drive": 11.2365,
-        "depart": 920.5208464285714,
-        "arr": 931.7573464285714,
-        "start": 931.7573464285714,
-        "fin": 931.8092464285714,
+        "km": 6.8500000000000005,
+        "drive": 16.953750000000003,
+        "depart": 626.3436083333333,
+        "arr": 643.2973583333334,
+        "start": 643.2973583333334,
+        "fin": 643.3492583333334,
         "brk": 0,
         "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "muat",
-        "start": 480,
-        "end": 575.200275,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5712.0165
        },
        {
-        "type": "aktivitas",
-        "start": 575.200275,
-        "end": 635.200275,
-        "label": "Antri BBM"
+        "store": {
+         "$s": "s12",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Goa Ria",
+          "alamat": "Jalan Goa Ria, Bakung, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.0898566,119.5285946",
+          "lat": -5.0898566,
+          "lng": 119.5285946,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1646.5,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 9.2,
+        "drive": 22.769999999999996,
+        "depart": 643.3492583333334,
+        "arr": 666.1192583333334,
+        "start": 666.1192583333334,
+        "fin": 713.1621154761906,
+        "brk": 0,
+        "wait": 0
        },
        {
-        "type": "jalan",
-        "start": 635.200275,
-        "end": 674.354775,
-        "label": "Perjalanan ke Lazuna Chicken Tamalate 2",
-        "km": 15.819999999999999
+        "store": {
+         "$s": "s25",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Bontoa",
+          "alamat": "Bontoa, Mandai",
+          "kota": "Kabupaten Maros",
+          "link": "https://www.google.com/maps?q=-5.048903,119.5516553",
+          "lat": -5.048903,
+          "lng": 119.5516553,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1378.9,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 6.47,
+        "drive": 16.01325,
+        "depart": 713.1621154761906,
+        "arr": 789.1753654761906,
+        "start": 789.1753654761906,
+        "fin": 828.5725083333334,
+        "brk": 60,
+        "wait": 0
        },
        {
-        "type": "bongkar",
-        "start": 674.354775,
-        "end": 707.5604892857143,
-        "label": "Menurunkan barang di Lazuna Chicken Tamalate 2",
-        "kg": 1162.2
+        "store": {
+         "$s": "s1iqajf",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken BATANGASE MAROS",
+          "alamat": "Bontoa, Mandai",
+          "kota": "Kabupaten Maros",
+          "link": "https://www.google.com/maps/search/-5.048504,+119.554003?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=969ce62f-fb1b-41c0-b35c-68060f18b279",
+          "lat": -5.048504,
+          "lng": 119.554003,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 848.4,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "alamatAuto": true
+         }
+        },
+        "km": 0.32,
+        "drive": 0.7919999999999999,
+        "depart": 828.5725083333334,
+        "arr": 829.3645083333334,
+        "start": 829.3645083333334,
+        "fin": 853.6045083333335,
+        "brk": 0,
+        "wait": 0
        },
-       {
-        "type": "jalan",
-        "start": 707.5604892857143,
-        "end": 708.9217392857144,
-        "label": "Perjalanan ke Lazuna Chicken Tamalate",
-        "km": 0.55
-       },
-       {
-        "type": "bongkar",
-        "start": 708.9217392857144,
-        "end": 807.0017392857144,
-        "label": "Menurunkan barang di Lazuna Chicken Tamalate",
-        "kg": 1332.8
-       },
-       {
-        "type": "jalan",
-        "start": 807.0017392857144,
-        "end": 811.3329892857143,
-        "label": "Perjalanan ke Lazuna Chicken SERUNI",
-        "km": 1.75
-       },
-       {
-        "type": "bongkar",
-        "start": 811.3329892857143,
-        "end": 843.1615607142858,
-        "label": "Menurunkan barang di Lazuna Chicken SERUNI",
-        "kg": 1114
-       },
-       {
-        "type": "jalan",
-        "start": 843.1615607142858,
-        "end": 856.2790607142857,
-        "label": "Perjalanan ke Lazuna Chicken Hamzy (PK 3)",
-        "km": 5.3
-       },
-       {
-        "type": "bongkar",
-        "start": 856.2790607142857,
-        "end": 893.584775,
-        "label": "Menurunkan barang di Lazuna Chicken Hamzy (PK 3)",
-        "kg": 1305.7
-       },
-       {
-        "type": "jalan",
-        "start": 893.584775,
-        "end": 897.792275,
-        "label": "Perjalanan ke Lazuna Chicken Bung",
-        "km": 1.7
-       },
-       {
-        "type": "bongkar",
-        "start": 897.792275,
-        "end": 920.5208464285714,
-        "label": "Menurunkan barang di Lazuna Chicken Bung",
-        "kg": 795.5
-       },
-       {
-        "type": "jalan",
-        "start": 920.5208464285714,
-        "end": 931.7573464285714,
-        "label": "Perjalanan ke Lazuna Chicken BTP",
-        "km": 4.54
-       },
-       {
-        "type": "bongkar",
-        "start": 931.7573464285714,
-        "end": 931.8092464285714,
-        "label": "Menurunkan barang di Lazuna Chicken BTP",
-        "kg": 1.8165
-       },
-       {
-        "type": "jalan",
-        "start": 931.8092464285714,
-        "end": 949.9757464285715,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 7.34
-       }
-      ],
-      "backKm": 7.34,
-      "backMin": 18.1665,
-      "backDep": 931.8092464285714,
-      "backBrk": 0,
-      "day": 2,
-      "vIdx": 1,
-      "veh": {
-       "$v": "vfaooj7",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0003 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 561.75,
-      "ret": 706.3022142857143,
-      "end": 706.3022142857143,
-      "endShift": 706.3022142857143,
-      "dur": 226.30221428571429,
-      "km": 43.34,
-      "kgDel": 1305,
-      "kgPick": 0,
-      "stops": [
        {
         "store": {
          "$s": "s24",
@@ -9017,12 +8791,12 @@
           ]
          }
         },
-        "km": 22.72,
-        "drive": 56.232,
-        "depart": 561.75,
-        "arr": 617.982,
-        "start": 617.982,
-        "fin": 655.2677142857143,
+        "km": 5.22,
+        "drive": 12.9195,
+        "depart": 853.6045083333335,
+        "arr": 866.5240083333334,
+        "start": 866.5240083333334,
+        "fin": 903.8097226190478,
         "brk": 0,
         "wait": 0
        }
@@ -9031,41 +8805,316 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 501.75,
+        "end": 566.3436083333333,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 1305
+        "kg": 5180.6165
        },
        {
         "type": "aktivitas",
-        "start": 501.75,
-        "end": 561.75,
+        "start": 566.3436083333333,
+        "end": 626.3436083333333,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 561.75,
-        "end": 617.982,
-        "label": "Perjalanan ke Lazuna Chicken Pettuadae (Zuper)",
-        "km": 22.72
+        "start": 626.3436083333333,
+        "end": 643.2973583333334,
+        "label": "Perjalanan ke Lazuna Chicken BTP",
+        "km": 6.8500000000000005
        },
        {
         "type": "bongkar",
-        "start": 617.982,
-        "end": 655.2677142857143,
+        "start": 643.2973583333334,
+        "end": 643.3492583333334,
+        "label": "Menurunkan barang di Lazuna Chicken BTP",
+        "kg": 1.8165
+       },
+       {
+        "type": "jalan",
+        "start": 643.3492583333334,
+        "end": 666.1192583333334,
+        "label": "Perjalanan ke Lazuna Chicken Goa Ria",
+        "km": 9.2
+       },
+       {
+        "type": "bongkar",
+        "start": 666.1192583333334,
+        "end": 713.1621154761906,
+        "label": "Menurunkan barang di Lazuna Chicken Goa Ria",
+        "kg": 1646.5
+       },
+       {
+        "type": "jalan",
+        "start": 713.1621154761906,
+        "end": 789.1753654761906,
+        "label": "Perjalanan ke Lazuna Chicken Bontoa",
+        "km": 6.47
+       },
+       {
+        "type": "bongkar",
+        "start": 789.1753654761906,
+        "end": 828.5725083333334,
+        "label": "Menurunkan barang di Lazuna Chicken Bontoa",
+        "kg": 1378.9
+       },
+       {
+        "type": "jalan",
+        "start": 828.5725083333334,
+        "end": 829.3645083333334,
+        "label": "Perjalanan ke Lazuna Chicken BATANGASE MAROS",
+        "km": 0.32
+       },
+       {
+        "type": "bongkar",
+        "start": 829.3645083333334,
+        "end": 853.6045083333335,
+        "label": "Menurunkan barang di Lazuna Chicken BATANGASE MAROS",
+        "kg": 848.4
+       },
+       {
+        "type": "jalan",
+        "start": 853.6045083333335,
+        "end": 866.5240083333334,
+        "label": "Perjalanan ke Lazuna Chicken Pettuadae (Zuper)",
+        "km": 5.22
+       },
+       {
+        "type": "bongkar",
+        "start": 866.5240083333334,
+        "end": 903.8097226190478,
         "label": "Menurunkan barang di Lazuna Chicken Pettuadae (Zuper)",
         "kg": 1305
        },
        {
         "type": "jalan",
-        "start": 655.2677142857143,
-        "end": 706.3022142857143,
+        "start": 903.8097226190478,
+        "end": 954.8442226190477,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
         "km": 20.62
        }
       ],
       "backKm": 20.62,
       "backMin": 51.0345,
-      "backDep": 655.2677142857143,
+      "backDep": 903.8097226190478,
+      "backBrk": 0,
+      "day": 2,
+      "vIdx": 1,
+      "veh": {
+       "$v": "vfaooj7",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0003 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 578.5083333333333,
+      "ret": 935.6802619047618,
+      "end": 935.6802619047618,
+      "endShift": 935.6802619047618,
+      "dur": 455.6802619047618,
+      "km": 65.98,
+      "kgDel": 2310.5,
+      "kgPick": 1500,
+      "stops": [
+       {
+        "store": {
+         "$s": "si6a5ih",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Barombong",
+          "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
+          "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
+          "lat": -5.2091661,
+          "lng": 119.3887822,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1114,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "kota": "Kota Makassar",
+          "alamatAuto": true,
+          "zonaManual": 4
+         }
+        },
+        "km": 27.259999999999998,
+        "drive": 67.46849999999999,
+        "depart": 578.5083333333333,
+        "arr": 645.9768333333333,
+        "start": 645.9768333333333,
+        "fin": 677.8054047619047,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s40",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Pajjaiang",
+          "alamat": "Jalan Laikang, Laikang, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1026843,119.5289779",
+          "lat": -5.1026843,
+          "lng": 119.5289779,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1196.5,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 27.32,
+        "drive": 67.617,
+        "depart": 677.8054047619047,
+        "arr": 805.4224047619047,
+        "start": 805.4224047619047,
+        "fin": 839.608119047619,
+        "brk": 60,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s1",
+         "d": {
+          "aktif": true,
+          "nama": "PRODUKSI",
+          "alamat": "Jalan Parumpa, Daya, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1169668,119.5093495",
+          "lat": -5.1169668,
+          "lng": 119.5093495,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1500,
+          "frek": 5,
+          "antaran": "Tujuan",
+          "loading": "Menaikkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           5
+          ]
+         }
+        },
+        "km": 3.17,
+        "drive": 7.84575,
+        "depart": 839.608119047619,
+        "arr": 847.4538690476189,
+        "start": 847.4538690476189,
+        "fin": 890.3110119047618,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "muat",
+        "start": 480,
+        "end": 518.5083333333333,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 2310.5
+       },
+       {
+        "type": "aktivitas",
+        "start": 518.5083333333333,
+        "end": 578.5083333333333,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 578.5083333333333,
+        "end": 645.9768333333333,
+        "label": "Perjalanan ke Lazuna Chicken Barombong",
+        "km": 27.259999999999998
+       },
+       {
+        "type": "bongkar",
+        "start": 645.9768333333333,
+        "end": 677.8054047619047,
+        "label": "Menurunkan barang di Lazuna Chicken Barombong",
+        "kg": 1114
+       },
+       {
+        "type": "jalan",
+        "start": 677.8054047619047,
+        "end": 805.4224047619047,
+        "label": "Perjalanan ke Lazuna Chicken Pajjaiang",
+        "km": 27.32
+       },
+       {
+        "type": "bongkar",
+        "start": 805.4224047619047,
+        "end": 839.608119047619,
+        "label": "Menurunkan barang di Lazuna Chicken Pajjaiang",
+        "kg": 1196.5
+       },
+       {
+        "type": "jalan",
+        "start": 839.608119047619,
+        "end": 847.4538690476189,
+        "label": "Perjalanan ke PRODUKSI",
+        "km": 3.17
+       },
+       {
+        "type": "muat",
+        "start": 847.4538690476189,
+        "end": 890.3110119047618,
+        "label": "Menaikkan barang di PRODUKSI",
+        "kg": 1500
+       },
+       {
+        "type": "jalan",
+        "start": 890.3110119047618,
+        "end": 910.6802619047618,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 8.23
+       },
+       {
+        "type": "bongkar",
+        "start": 910.6802619047618,
+        "end": 935.6802619047618,
+        "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 1500
+       }
+      ],
+      "backKm": 8.23,
+      "backMin": 20.36925,
+      "backDep": 890.3110119047618,
       "backBrk": 0,
       "day": 2,
       "vIdx": 2,
@@ -9088,31 +9137,31 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 618.2833333333333,
-      "ret": 1100.8200833333333,
-      "end": 1100.8200833333333,
-      "endShift": 1100.8200833333333,
-      "dur": 620.8200833333333,
-      "km": 166.63,
-      "kgDel": 4697,
+      "dep": 632.9966666666667,
+      "ret": 956.4685238095237,
+      "end": 956.4685238095237,
+      "endShift": 956.4685238095237,
+      "dur": 476.46852380952373,
+      "km": 42.04,
+      "kgDel": 5579.8,
       "kgPick": 0,
       "stops": [
        {
         "store": {
-         "$s": "s34",
+         "$s": "s15",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Zuper Bulukumba",
-          "alamat": "Gantarang",
-          "kota": "Kabupaten Bulukumba",
-          "link": "https://www.google.com/maps?q=-5.5359682,120.1959424",
-          "lat": -5.5359682,
-          "lng": 120.1959424,
+          "nama": "Lazuna Chicken Abdesir",
+          "alamat": "Jalan Abdullah Daeng Sirua, Tamamaung, Panakkukang",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1486494,119.439298",
+          "lat": -5.1486494,
+          "lng": 119.439298,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 4697,
+          "beratKg": 2260.2,
           "frek": 1,
-          "antaran": "Ekspedisi",
+          "antaran": "Tujuan",
           "loading": "Menurunkan",
           "alamatAuto": false,
           "hariOperasi": [
@@ -9126,93 +9175,29 @@
           ]
          }
         },
-        "km": 166.63,
-        "drive": 288.33675,
-        "depart": 618.2833333333333,
-        "arr": 966.6200833333332,
-        "start": 966.6200833333332,
-        "fin": 1100.8200833333333,
+        "km": 14.379999999999999,
+        "drive": 35.5905,
+        "depart": 632.9966666666667,
+        "arr": 668.5871666666667,
+        "start": 668.5871666666667,
+        "fin": 793.1643095238095,
         "brk": 60,
         "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "muat",
-        "start": 480,
-        "end": 558.2833333333333,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 4697
        },
-       {
-        "type": "aktivitas",
-        "start": 558.2833333333333,
-        "end": 618.2833333333333,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 618.2833333333333,
-        "end": 966.6200833333332,
-        "label": "Perjalanan ke Lazuna Chicken Zuper Bulukumba",
-        "km": 166.63
-       },
-       {
-        "type": "bongkar",
-        "start": 966.6200833333332,
-        "end": 1100.8200833333333,
-        "label": "Menurunkan barang di Lazuna Chicken Zuper Bulukumba",
-        "kg": 4697
-       }
-      ],
-      "backKm": 0,
-      "backMin": 0,
-      "backDep": 1100.8200833333333,
-      "backBrk": 0,
-      "day": 2,
-      "vIdx": 3,
-      "veh": {
-       "$v": "ve5qlna",
-       "d": {
-        "aktif": true,
-        "jenis": "EKSPEDISI",
-        "plat": "EKPEDISI",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 618.325,
-      "ret": 918.6996785714288,
-      "end": 918.6996785714288,
-      "endShift": 918.6996785714288,
-      "dur": 438.69967857142876,
-      "km": 42.87,
-      "kgDel": 4699.5,
-      "kgPick": 0,
-      "stops": [
        {
         "store": {
-         "$s": "sgqfyld",
+         "$s": "skimyh3",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken LANTO DG PASEWANG",
-          "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
+          "nama": "Lazuna Chicken RAJAWALI",
+          "alamat": "Jalan Rajawali, Panambungan, Mariso",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps/place/5%C2%B009'06.8%22S+119%C2%B025'12.4%22E/@-5.1519,119.420117,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.1519!4d119.420117?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
-          "lat": -5.1519,
-          "lng": 119.420117,
+          "link": "https://www.google.com/maps/search/-5.152324,+119.410730?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=d27c32fc-7b52-441b-82f7-1da54bc99496",
+          "lat": -5.152324,
+          "lng": 119.41073,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1775.1,
+          "beratKg": 848.4,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -9228,66 +9213,67 @@
           "alamatAuto": true
          }
         },
-        "km": 18.099999999999998,
-        "drive": 44.79749999999999,
-        "depart": 618.325,
-        "arr": 663.1225000000001,
-        "start": 663.1225000000001,
-        "fin": 713.839642857143,
+        "km": 4.93,
+        "drive": 12.201749999999999,
+        "depart": 793.1643095238095,
+        "arr": 805.3660595238094,
+        "start": 805.3660595238094,
+        "fin": 829.6060595238094,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s14",
+         "$s": "sxtp9r0",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Mappaoddang",
-          "alamat": "Jalan Andi Mappaodang, Bongaya, Tamalate",
+          "nama": "Lazuna Chicken KAKATUA",
+          "alamat": "Mariso",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1697756,119.4174852",
-          "lat": -5.1697756,
-          "lng": 119.4174852,
+          "link": "https://www.google.com/maps/place/5%C2%B009'39.8%22S+119%C2%B024'45.7%22E/@-5.161044,119.4127,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.161044!4d119.4127?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+          "lat": -5.161044,
+          "lng": 119.4127,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 833.7,
-          "frek": 2,
+          "beratKg": 848.4,
+          "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
-          "alamatAuto": false,
           "hariOperasi": [
            0,
            1,
            2,
            3,
            4,
-           5
-          ]
+           5,
+           6
+          ],
+          "alamatAuto": true
          }
         },
-        "km": 3.24,
-        "drive": 8.019,
-        "depart": 713.839642857143,
-        "arr": 781.858642857143,
-        "start": 781.858642857143,
-        "fin": 805.678642857143,
-        "brk": 60,
+        "km": 1.16,
+        "drive": 2.8709999999999996,
+        "depart": 829.6060595238094,
+        "arr": 832.4770595238094,
+        "start": 832.4770595238094,
+        "fin": 856.7170595238094,
+        "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s3",
+         "$s": "s21",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Talasalapang",
-          "alamat": "Gunung Sari, Rappocini",
+          "nama": "Lazuna Chicken Cendrawasih",
+          "alamat": "Baji Mappakasunggu, Mamajang",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1823601,119.4453868",
-          "lat": -5.1823601,
-          "lng": 119.4453868,
+          "link": "https://www.google.com/maps?q=-5.169139,119.4113906",
+          "lat": -5.169139,
+          "lng": 119.4113906,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 2090.7,
+          "beratKg": 1622.8,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -9303,12 +9289,12 @@
           ]
          }
         },
-        "km": 4.25,
-        "drive": 10.518749999999999,
-        "depart": 805.678642857143,
-        "arr": 816.197392857143,
-        "start": 816.197392857143,
-        "fin": 875.9316785714287,
+        "km": 0.98,
+        "drive": 2.4255,
+        "depart": 856.7170595238094,
+        "arr": 859.1425595238095,
+        "start": 859.1425595238095,
+        "fin": 905.5082738095238,
         "brk": 0,
         "wait": 0
        }
@@ -9317,69 +9303,83 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 558.325,
+        "end": 572.9966666666667,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 4699.5
+        "kg": 5579.8
        },
        {
         "type": "aktivitas",
-        "start": 558.325,
-        "end": 618.325,
+        "start": 572.9966666666667,
+        "end": 632.9966666666667,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 618.325,
-        "end": 663.1225000000001,
-        "label": "Perjalanan ke Lazuna Chicken LANTO DG PASEWANG",
-        "km": 18.099999999999998
+        "start": 632.9966666666667,
+        "end": 668.5871666666667,
+        "label": "Perjalanan ke Lazuna Chicken Abdesir",
+        "km": 14.379999999999999
        },
        {
         "type": "bongkar",
-        "start": 663.1225000000001,
-        "end": 713.839642857143,
-        "label": "Menurunkan barang di Lazuna Chicken LANTO DG PASEWANG",
-        "kg": 1775.1
+        "start": 668.5871666666667,
+        "end": 793.1643095238095,
+        "label": "Menurunkan barang di Lazuna Chicken Abdesir",
+        "kg": 2260.2
        },
        {
         "type": "jalan",
-        "start": 713.839642857143,
-        "end": 781.858642857143,
-        "label": "Perjalanan ke Lazuna Chicken Mappaoddang",
-        "km": 3.24
+        "start": 793.1643095238095,
+        "end": 805.3660595238094,
+        "label": "Perjalanan ke Lazuna Chicken RAJAWALI",
+        "km": 4.93
        },
        {
         "type": "bongkar",
-        "start": 781.858642857143,
-        "end": 805.678642857143,
-        "label": "Menurunkan barang di Lazuna Chicken Mappaoddang",
-        "kg": 833.7
+        "start": 805.3660595238094,
+        "end": 829.6060595238094,
+        "label": "Menurunkan barang di Lazuna Chicken RAJAWALI",
+        "kg": 848.4
        },
        {
         "type": "jalan",
-        "start": 805.678642857143,
-        "end": 816.197392857143,
-        "label": "Perjalanan ke Lazuna Chicken Talasalapang",
-        "km": 4.25
+        "start": 829.6060595238094,
+        "end": 832.4770595238094,
+        "label": "Perjalanan ke Lazuna Chicken KAKATUA",
+        "km": 1.16
        },
        {
         "type": "bongkar",
-        "start": 816.197392857143,
-        "end": 875.9316785714287,
-        "label": "Menurunkan barang di Lazuna Chicken Talasalapang",
-        "kg": 2090.7
+        "start": 832.4770595238094,
+        "end": 856.7170595238094,
+        "label": "Menurunkan barang di Lazuna Chicken KAKATUA",
+        "kg": 848.4
        },
        {
         "type": "jalan",
-        "start": 875.9316785714287,
-        "end": 918.6996785714288,
+        "start": 856.7170595238094,
+        "end": 859.1425595238095,
+        "label": "Perjalanan ke Lazuna Chicken Cendrawasih",
+        "km": 0.98
+       },
+       {
+        "type": "bongkar",
+        "start": 859.1425595238095,
+        "end": 905.5082738095238,
+        "label": "Menurunkan barang di Lazuna Chicken Cendrawasih",
+        "kg": 1622.8
+       },
+       {
+        "type": "jalan",
+        "start": 905.5082738095238,
+        "end": 956.4685238095237,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 17.28
+        "km": 20.59
        }
       ],
-      "backKm": 17.28,
-      "backMin": 42.768,
-      "backDep": 875.9316785714287,
+      "backKm": 20.59,
+      "backMin": 50.96025,
+      "backDep": 905.5082738095238,
       "backBrk": 0,
       "day": 3,
       "vIdx": 0,
@@ -9402,13 +9402,13 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 624.7816666666666,
-      "ret": 921.0284166666668,
-      "end": 921.0284166666668,
-      "endShift": 921.0284166666668,
-      "dur": 441.02841666666677,
-      "km": 36.73,
-      "kgDel": 5086.9,
+      "dep": 634.1016666666667,
+      "ret": 950.0380595238096,
+      "end": 950.0380595238096,
+      "endShift": 950.0380595238096,
+      "dur": 470.0380595238096,
+      "km": 38.23,
+      "kgDel": 5646.1,
       "kgPick": 0,
       "stops": [
        {
@@ -9442,11 +9442,49 @@
         },
         "km": 15.739999999999998,
         "drive": 38.9565,
-        "depart": 624.7816666666666,
-        "arr": 663.7381666666666,
-        "start": 663.7381666666666,
-        "fin": 692.8581666666666,
+        "depart": 634.1016666666667,
+        "arr": 673.0581666666667,
+        "start": 673.0581666666667,
+        "fin": 702.1781666666667,
         "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "sgqfyld",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken LANTO DG PASEWANG",
+          "alamat": "Jalan Lanto Daeng Pasewang No. No. 25b, Maricaya, Makassar",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps/place/5%C2%B009'06.8%22S+119%C2%B025'12.4%22E/@-5.1519,119.420117,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.1519!4d119.420117?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+          "lat": -5.1519,
+          "lng": 119.420117,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1775.1,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ],
+          "alamatAuto": true
+         }
+        },
+        "km": 2.2,
+        "drive": 5.445,
+        "depart": 702.1781666666667,
+        "arr": 707.6231666666667,
+        "start": 707.6231666666667,
+        "fin": 818.3403095238097,
+        "brk": 60,
         "wait": 0
        },
        {
@@ -9478,13 +9516,13 @@
           ]
          }
         },
-        "km": 2.96,
-        "drive": 7.325999999999999,
-        "depart": 692.8581666666666,
-        "arr": 700.1841666666667,
-        "start": 700.1841666666667,
-        "fin": 796.7213095238095,
-        "brk": 60,
+        "km": 2.26,
+        "drive": 5.593499999999999,
+        "depart": 818.3403095238097,
+        "arr": 823.9338095238096,
+        "start": 823.9338095238096,
+        "fin": 860.4709523809524,
+        "brk": 0,
         "wait": 0
        },
        {
@@ -9518,48 +9556,10 @@
         },
         "km": 3.67,
         "drive": 9.08325,
-        "depart": 796.7213095238095,
-        "arr": 805.8045595238095,
-        "start": 805.8045595238095,
-        "fin": 850.7474166666667,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s22",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Urip",
-          "alamat": "Jalan Urip Sumoharjo, Karuwisi Utara, Panakkukang",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1354857,119.4362772",
-          "lat": -5.1354857,
-          "lng": 119.4362772,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1215.9,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 0.95,
-        "drive": 2.35125,
-        "depart": 850.7474166666667,
-        "arr": 853.0986666666668,
-        "start": 853.0986666666668,
-        "fin": 887.8386666666668,
+        "depart": 860.4709523809524,
+        "arr": 869.5542023809525,
+        "start": 869.5542023809525,
+        "fin": 914.4970595238096,
         "brk": 0,
         "wait": 0
        }
@@ -9568,83 +9568,83 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 564.7816666666666,
+        "end": 574.1016666666667,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5086.9
+        "kg": 5646.1
        },
        {
         "type": "aktivitas",
-        "start": 564.7816666666666,
-        "end": 624.7816666666666,
+        "start": 574.1016666666667,
+        "end": 634.1016666666667,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 624.7816666666666,
-        "end": 663.7381666666666,
+        "start": 634.1016666666667,
+        "end": 673.0581666666667,
         "label": "Perjalanan ke Lazuna Chicken Kerung-Kerung",
         "km": 15.739999999999998
        },
        {
         "type": "bongkar",
-        "start": 663.7381666666666,
-        "end": 692.8581666666666,
+        "start": 673.0581666666667,
+        "end": 702.1781666666667,
         "label": "Menurunkan barang di Lazuna Chicken Kerung-Kerung",
         "kg": 1019.2
        },
        {
         "type": "jalan",
-        "start": 692.8581666666666,
-        "end": 700.1841666666667,
-        "label": "Perjalanan ke Lazuna Chicken Sultan Hasanuddin",
-        "km": 2.96
+        "start": 702.1781666666667,
+        "end": 707.6231666666667,
+        "label": "Perjalanan ke Lazuna Chicken LANTO DG PASEWANG",
+        "km": 2.2
        },
        {
         "type": "bongkar",
-        "start": 700.1841666666667,
-        "end": 796.7213095238095,
+        "start": 707.6231666666667,
+        "end": 818.3403095238097,
+        "label": "Menurunkan barang di Lazuna Chicken LANTO DG PASEWANG",
+        "kg": 1775.1
+       },
+       {
+        "type": "jalan",
+        "start": 818.3403095238097,
+        "end": 823.9338095238096,
+        "label": "Perjalanan ke Lazuna Chicken Sultan Hasanuddin",
+        "km": 2.26
+       },
+       {
+        "type": "bongkar",
+        "start": 823.9338095238096,
+        "end": 860.4709523809524,
         "label": "Menurunkan barang di Lazuna Chicken Sultan Hasanuddin",
         "kg": 1278.8
        },
        {
         "type": "jalan",
-        "start": 796.7213095238095,
-        "end": 805.8045595238095,
+        "start": 860.4709523809524,
+        "end": 869.5542023809525,
         "label": "Perjalanan ke Lazuna Chicken PONGTIKU",
         "km": 3.67
        },
        {
         "type": "bongkar",
-        "start": 805.8045595238095,
-        "end": 850.7474166666667,
+        "start": 869.5542023809525,
+        "end": 914.4970595238096,
         "label": "Menurunkan barang di Lazuna Chicken PONGTIKU",
         "kg": 1573
        },
        {
         "type": "jalan",
-        "start": 850.7474166666667,
-        "end": 853.0986666666668,
-        "label": "Perjalanan ke Lazuna Chicken Urip",
-        "km": 0.95
-       },
-       {
-        "type": "bongkar",
-        "start": 853.0986666666668,
-        "end": 887.8386666666668,
-        "label": "Menurunkan barang di Lazuna Chicken Urip",
-        "kg": 1215.9
-       },
-       {
-        "type": "jalan",
-        "start": 887.8386666666668,
-        "end": 921.0284166666668,
+        "start": 914.4970595238096,
+        "end": 950.0380595238096,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 13.41
+        "km": 14.36
        }
       ],
-      "backKm": 13.41,
-      "backMin": 33.18975,
-      "backDep": 887.8386666666668,
+      "backKm": 14.36,
+      "backMin": 35.541,
+      "backDep": 914.4970595238096,
       "backBrk": 0,
       "day": 3,
       "vIdx": 1,
@@ -9667,30 +9667,30 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 580.18,
-      "ret": 841.9848928571428,
-      "end": 841.9848928571428,
-      "endShift": 841.9848928571428,
-      "dur": 361.98489285714277,
-      "km": 26.290000000000003,
-      "kgDel": 2410.8,
+      "dep": 570.6233333333333,
+      "ret": 831.736869047619,
+      "end": 831.736869047619,
+      "endShift": 831.736869047619,
+      "dur": 351.73686904761905,
+      "km": 32.629999999999995,
+      "kgDel": 1837.4,
       "kgPick": 1500,
       "stops": [
        {
         "store": {
-         "$s": "s27",
+         "$s": "s26",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Villa Mutiara",
-          "alamat": "Jalan Mutiara Boulevard, Bulurokeng, Biringkanaya",
+          "nama": "Lazuna Chicken Urip 286",
+          "alamat": "Lorong KB, Karampuang, Panakkukang",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.0739644,119.4926582",
-          "lat": -5.0739644,
-          "lng": 119.4926582,
+          "link": "https://www.google.com/maps?q=-5.1407254,119.4513953",
+          "lat": -5.1407254,
+          "lng": 119.4513953,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1214.3,
-          "frek": 1,
+          "beratKg": 1041.9,
+          "frek": 2,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
           "alamatAuto": false,
@@ -9700,34 +9700,33 @@
            2,
            3,
            4,
-           5,
-           6
+           5
           ]
          }
         },
-        "km": 7.74,
-        "drive": 19.156499999999998,
-        "depart": 580.18,
-        "arr": 599.3365,
-        "start": 599.3365,
-        "fin": 634.0307857142857,
+        "km": 12.42,
+        "drive": 30.7395,
+        "depart": 570.6233333333333,
+        "arr": 601.3628333333334,
+        "start": 601.3628333333334,
+        "fin": 631.1314047619048,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s40",
+         "$s": "s31",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Pajjaiang",
-          "alamat": "Jalan Laikang, Laikang, Biringkanaya",
+          "nama": "Lazuna Chicken Bung",
+          "alamat": "Jalan Bung, Tamalanrea Jaya, Tamalanrea",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1026843,119.5289779",
-          "lat": -5.1026843,
-          "lng": 119.5289779,
+          "link": "https://www.google.com/maps?q=-5.1423639,119.4873547",
+          "lat": -5.1423639,
+          "lng": 119.4873547,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1196.5,
+          "beratKg": 795.5,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -9743,12 +9742,12 @@
           ]
          }
         },
-        "km": 7.15,
-        "drive": 17.696250000000003,
-        "depart": 634.0307857142857,
-        "arr": 651.7270357142856,
-        "start": 651.7270357142856,
-        "fin": 685.91275,
+        "km": 5.47,
+        "drive": 13.538249999999996,
+        "depart": 631.1314047619048,
+        "arr": 644.6696547619048,
+        "start": 644.6696547619048,
+        "fin": 667.3982261904762,
         "brk": 0,
         "wait": 0
        },
@@ -9779,12 +9778,12 @@
           ]
          }
         },
-        "km": 3.17,
-        "drive": 7.84575,
-        "depart": 685.91275,
-        "arr": 693.7584999999999,
-        "start": 693.7584999999999,
-        "fin": 796.6156428571428,
+        "km": 6.51,
+        "drive": 16.11225,
+        "depart": 667.3982261904762,
+        "arr": 683.5104761904762,
+        "start": 683.5104761904762,
+        "fin": 786.3676190476191,
         "brk": 60,
         "wait": 0
        }
@@ -9793,76 +9792,76 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 520.18,
+        "end": 510.62333333333333,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 2410.8
+        "kg": 1837.4
        },
        {
         "type": "aktivitas",
-        "start": 520.18,
-        "end": 580.18,
+        "start": 510.62333333333333,
+        "end": 570.6233333333333,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 580.18,
-        "end": 599.3365,
-        "label": "Perjalanan ke Lazuna Chicken Villa Mutiara",
-        "km": 7.74
+        "start": 570.6233333333333,
+        "end": 601.3628333333334,
+        "label": "Perjalanan ke Lazuna Chicken Urip 286",
+        "km": 12.42
        },
        {
         "type": "bongkar",
-        "start": 599.3365,
-        "end": 634.0307857142857,
-        "label": "Menurunkan barang di Lazuna Chicken Villa Mutiara",
-        "kg": 1214.3
+        "start": 601.3628333333334,
+        "end": 631.1314047619048,
+        "label": "Menurunkan barang di Lazuna Chicken Urip 286",
+        "kg": 1041.9
        },
        {
         "type": "jalan",
-        "start": 634.0307857142857,
-        "end": 651.7270357142856,
-        "label": "Perjalanan ke Lazuna Chicken Pajjaiang",
-        "km": 7.15
+        "start": 631.1314047619048,
+        "end": 644.6696547619048,
+        "label": "Perjalanan ke Lazuna Chicken Bung",
+        "km": 5.47
        },
        {
         "type": "bongkar",
-        "start": 651.7270357142856,
-        "end": 685.91275,
-        "label": "Menurunkan barang di Lazuna Chicken Pajjaiang",
-        "kg": 1196.5
+        "start": 644.6696547619048,
+        "end": 667.3982261904762,
+        "label": "Menurunkan barang di Lazuna Chicken Bung",
+        "kg": 795.5
        },
        {
         "type": "jalan",
-        "start": 685.91275,
-        "end": 693.7584999999999,
+        "start": 667.3982261904762,
+        "end": 683.5104761904762,
         "label": "Perjalanan ke PRODUKSI",
-        "km": 3.17
+        "km": 6.51
        },
        {
         "type": "muat",
-        "start": 693.7584999999999,
-        "end": 796.6156428571428,
+        "start": 683.5104761904762,
+        "end": 786.3676190476191,
         "label": "Menaikkan barang di PRODUKSI",
         "kg": 1500
        },
        {
         "type": "jalan",
-        "start": 796.6156428571428,
-        "end": 816.9848928571428,
+        "start": 786.3676190476191,
+        "end": 806.736869047619,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
         "km": 8.23
        },
        {
         "type": "bongkar",
-        "start": 816.9848928571428,
-        "end": 841.9848928571428,
+        "start": 806.736869047619,
+        "end": 831.736869047619,
         "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
         "kg": 1500
        }
       ],
       "backKm": 8.23,
       "backMin": 20.36925,
-      "backDep": 796.6156428571428,
+      "backDep": 786.3676190476191,
       "backBrk": 0,
       "day": 3,
       "vIdx": 2,
@@ -9885,276 +9884,13 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 636.5616666666667,
-      "ret": 957.4577023809525,
-      "end": 957.4577023809525,
-      "endShift": 957.4577023809525,
-      "dur": 477.45770238095247,
-      "km": 38.53,
-      "kgDel": 5793.7,
-      "kgPick": 0,
-      "stops": [
-       {
-        "store": {
-         "$s": "s37",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Perintis Daya",
-          "alamat": "Jalan Perintis Kemerdekaan, Berua, Biringkanaya",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1162665,119.5123061",
-          "lat": -5.1162665,
-          "lng": 119.5123061,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1187.4,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 7.79,
-        "drive": 19.28025,
-        "depart": 636.5616666666667,
-        "arr": 655.8419166666667,
-        "start": 655.8419166666667,
-        "fin": 689.7676309523811,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s26",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Urip 286",
-          "alamat": "Lorong KB, Karampuang, Panakkukang",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1407254,119.4513953",
-          "lat": -5.1407254,
-          "lng": 119.4513953,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1041.9,
-          "frek": 2,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5
-          ]
-         }
-        },
-        "km": 8.39,
-        "drive": 20.76525,
-        "depart": 689.7676309523811,
-        "arr": 710.5328809523811,
-        "start": 710.5328809523811,
-        "fin": 800.3014523809526,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s15",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Abdesir",
-          "alamat": "Jalan Abdullah Daeng Sirua, Tamamaung, Panakkukang",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1486494,119.439298",
-          "lat": -5.1486494,
-          "lng": 119.439298,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 2260.2,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 2.72,
-        "drive": 6.731999999999999,
-        "depart": 800.3014523809526,
-        "arr": 807.0334523809526,
-        "start": 807.0334523809526,
-        "fin": 871.6105952380954,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s13",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Sunu",
-          "alamat": "Jalan Sunu, Kalukuang, Tallo",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1263022,119.4287397",
-          "lat": -5.1263022,
-          "lng": 119.4287397,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1304.2,
-          "frek": 2,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5
-          ]
-         }
-        },
-        "km": 4.16,
-        "drive": 10.296,
-        "depart": 871.6105952380954,
-        "arr": 881.9065952380954,
-        "start": 881.9065952380954,
-        "fin": 919.1694523809525,
-        "brk": 0,
-        "wait": 0
-       }
-      ],
-      "segs": [
-       {
-        "type": "muat",
-        "start": 480,
-        "end": 576.5616666666667,
-        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5793.7
-       },
-       {
-        "type": "aktivitas",
-        "start": 576.5616666666667,
-        "end": 636.5616666666667,
-        "label": "Antri BBM"
-       },
-       {
-        "type": "jalan",
-        "start": 636.5616666666667,
-        "end": 655.8419166666667,
-        "label": "Perjalanan ke Lazuna Chicken Perintis Daya",
-        "km": 7.79
-       },
-       {
-        "type": "bongkar",
-        "start": 655.8419166666667,
-        "end": 689.7676309523811,
-        "label": "Menurunkan barang di Lazuna Chicken Perintis Daya",
-        "kg": 1187.4
-       },
-       {
-        "type": "jalan",
-        "start": 689.7676309523811,
-        "end": 710.5328809523811,
-        "label": "Perjalanan ke Lazuna Chicken Urip 286",
-        "km": 8.39
-       },
-       {
-        "type": "bongkar",
-        "start": 710.5328809523811,
-        "end": 800.3014523809526,
-        "label": "Menurunkan barang di Lazuna Chicken Urip 286",
-        "kg": 1041.9
-       },
-       {
-        "type": "jalan",
-        "start": 800.3014523809526,
-        "end": 807.0334523809526,
-        "label": "Perjalanan ke Lazuna Chicken Abdesir",
-        "km": 2.72
-       },
-       {
-        "type": "bongkar",
-        "start": 807.0334523809526,
-        "end": 871.6105952380954,
-        "label": "Menurunkan barang di Lazuna Chicken Abdesir",
-        "kg": 2260.2
-       },
-       {
-        "type": "jalan",
-        "start": 871.6105952380954,
-        "end": 881.9065952380954,
-        "label": "Perjalanan ke Lazuna Chicken Sunu",
-        "km": 4.16
-       },
-       {
-        "type": "bongkar",
-        "start": 881.9065952380954,
-        "end": 919.1694523809525,
-        "label": "Menurunkan barang di Lazuna Chicken Sunu",
-        "kg": 1304.2
-       },
-       {
-        "type": "jalan",
-        "start": 919.1694523809525,
-        "end": 957.4577023809525,
-        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 15.469999999999999
-       }
-      ],
-      "backKm": 15.469999999999999,
-      "backMin": 38.28825,
-      "backDep": 919.1694523809525,
-      "backBrk": 0,
-      "day": 4,
-      "vIdx": 0,
-      "veh": {
-       "$v": "v1",
-       "d": {
-        "aktif": true,
-        "jenis": "CDD Box",
-        "plat": "DD 0001 LZ",
-        "kapasitasKg": 6000,
-        "maksShift": 1,
-        "bbm": "Solar"
-       }
-      },
-      "shift": 1
-     },
-     {
-      "ok": true,
-      "why": "",
-      "t0": 480,
-      "shiftStart": 480,
-      "shiftEff": 1,
-      "dep": 628.9016666666666,
-      "ret": 947.9770238095236,
-      "end": 947.9770238095236,
-      "endShift": 947.9770238095236,
-      "dur": 467.97702380952364,
-      "km": 43.1,
-      "kgDel": 5334.1,
+      "dep": 633.4966666666667,
+      "ret": 955.3754166666666,
+      "end": 955.3754166666666,
+      "endShift": 955.3754166666666,
+      "dur": 475.37541666666664,
+      "km": 41.05,
+      "kgDel": 5609.8,
       "kgPick": 0,
       "stops": [
        {
@@ -10188,10 +9924,10 @@
         },
         "km": 17.8,
         "drive": 44.055,
-        "depart": 628.9016666666666,
-        "arr": 672.9566666666666,
-        "start": 672.9566666666666,
-        "fin": 700.2080952380952,
+        "depart": 633.4966666666667,
+        "arr": 677.5516666666666,
+        "start": 677.5516666666666,
+        "fin": 704.8030952380952,
         "brk": 0,
         "wait": 0
        },
@@ -10226,28 +9962,28 @@
         },
         "km": 1.59,
         "drive": 3.9352500000000004,
-        "depart": 700.2080952380952,
-        "arr": 704.1433452380952,
-        "start": 704.1433452380952,
-        "fin": 803.3862023809523,
+        "depart": 704.8030952380952,
+        "arr": 708.7383452380952,
+        "start": 708.7383452380952,
+        "fin": 807.9812023809524,
         "brk": 60,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s21",
+         "$s": "s14",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Cendrawasih",
-          "alamat": "Baji Mappakasunggu, Mamajang",
+          "nama": "Lazuna Chicken Mappaoddang",
+          "alamat": "Jalan Andi Mappaodang, Bongaya, Tamalate",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.169139,119.4113906",
-          "lat": -5.169139,
-          "lng": 119.4113906,
+          "link": "https://www.google.com/maps?q=-5.1697756,119.4174852",
+          "lat": -5.1697756,
+          "lng": 119.4174852,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1622.8,
-          "frek": 1,
+          "beratKg": 833.7,
+          "frek": 2,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
           "alamatAuto": false,
@@ -10257,34 +9993,33 @@
            2,
            3,
            4,
-           5,
-           6
+           5
           ]
          }
         },
-        "km": 3.2,
-        "drive": 7.919999999999999,
-        "depart": 803.3862023809523,
-        "arr": 811.3062023809523,
-        "start": 811.3062023809523,
-        "fin": 857.6719166666666,
+        "km": 2.46,
+        "drive": 6.0885,
+        "depart": 807.9812023809524,
+        "arr": 814.0697023809523,
+        "start": 814.0697023809523,
+        "fin": 837.8897023809524,
         "brk": 0,
         "wait": 0
        },
        {
         "store": {
-         "$s": "s16",
+         "$s": "s33",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Rappocini",
-          "alamat": "Jalan Rappocini Raya, Buakana, Rappocini",
+          "nama": "Lazuna Chicken Andi Djemma",
+          "alamat": "Banta-Bantaeng, Rappocini",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1576263,119.4324174",
-          "lat": -5.1576263,
-          "lng": 119.4324174,
+          "link": "https://www.google.com/maps?q=-5.1651551,119.4258725",
+          "lat": -5.1651551,
+          "lng": 119.4258725,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1384,
+          "beratKg": 1116,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
@@ -10300,12 +10035,49 @@
           ]
          }
         },
-        "km": 4.33,
-        "drive": 10.71675,
-        "depart": 857.6719166666666,
-        "arr": 868.3886666666666,
-        "start": 868.3886666666666,
-        "fin": 907.9315238095237,
+        "km": 1.6,
+        "drive": 3.9599999999999995,
+        "depart": 837.8897023809524,
+        "arr": 841.8497023809524,
+        "start": 841.8497023809524,
+        "fin": 873.7354166666667,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s7",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Tamalate",
+          "alamat": "Jalan Tamalate Raya, Kassi-Kassi, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1679776,119.4477005",
+          "lat": -5.1679776,
+          "lng": 119.4477005,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1332.8,
+          "frek": 2,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        "km": 3.15,
+        "drive": 7.796249999999999,
+        "depart": 873.7354166666667,
+        "arr": 881.5316666666666,
+        "start": 881.5316666666666,
+        "fin": 919.6116666666667,
         "brk": 0,
         "wait": 0
        }
@@ -10314,83 +10086,362 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 568.9016666666666,
+        "end": 573.4966666666667,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5334.1
+        "kg": 5609.8
        },
        {
         "type": "aktivitas",
-        "start": 568.9016666666666,
-        "end": 628.9016666666666,
+        "start": 573.4966666666667,
+        "end": 633.4966666666667,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 628.9016666666666,
-        "end": 672.9566666666666,
+        "start": 633.4966666666667,
+        "end": 677.5516666666666,
         "label": "Perjalanan ke Lazuna Chicken Mannuruki",
         "km": 17.8
        },
        {
         "type": "bongkar",
-        "start": 672.9566666666666,
-        "end": 700.2080952380952,
+        "start": 677.5516666666666,
+        "end": 704.8030952380952,
         "label": "Menurunkan barang di Lazuna Chicken Mannuruki",
         "kg": 953.8
        },
        {
         "type": "jalan",
-        "start": 700.2080952380952,
-        "end": 704.1433452380952,
+        "start": 704.8030952380952,
+        "end": 708.7383452380952,
         "label": "Perjalanan ke Lazuna Chicken Dg. Tata",
         "km": 1.59
        },
        {
         "type": "bongkar",
-        "start": 704.1433452380952,
-        "end": 803.3862023809523,
+        "start": 708.7383452380952,
+        "end": 807.9812023809524,
         "label": "Menurunkan barang di Lazuna Chicken Dg. Tata",
         "kg": 1373.5
        },
        {
         "type": "jalan",
-        "start": 803.3862023809523,
-        "end": 811.3062023809523,
-        "label": "Perjalanan ke Lazuna Chicken Cendrawasih",
-        "km": 3.2
+        "start": 807.9812023809524,
+        "end": 814.0697023809523,
+        "label": "Perjalanan ke Lazuna Chicken Mappaoddang",
+        "km": 2.46
        },
        {
         "type": "bongkar",
-        "start": 811.3062023809523,
-        "end": 857.6719166666666,
-        "label": "Menurunkan barang di Lazuna Chicken Cendrawasih",
-        "kg": 1622.8
+        "start": 814.0697023809523,
+        "end": 837.8897023809524,
+        "label": "Menurunkan barang di Lazuna Chicken Mappaoddang",
+        "kg": 833.7
        },
        {
         "type": "jalan",
-        "start": 857.6719166666666,
-        "end": 868.3886666666666,
-        "label": "Perjalanan ke Lazuna Chicken Rappocini",
-        "km": 4.33
+        "start": 837.8897023809524,
+        "end": 841.8497023809524,
+        "label": "Perjalanan ke Lazuna Chicken Andi Djemma",
+        "km": 1.6
        },
        {
         "type": "bongkar",
-        "start": 868.3886666666666,
-        "end": 907.9315238095237,
-        "label": "Menurunkan barang di Lazuna Chicken Rappocini",
-        "kg": 1384
+        "start": 841.8497023809524,
+        "end": 873.7354166666667,
+        "label": "Menurunkan barang di Lazuna Chicken Andi Djemma",
+        "kg": 1116
        },
        {
         "type": "jalan",
-        "start": 907.9315238095237,
-        "end": 947.9770238095236,
+        "start": 873.7354166666667,
+        "end": 881.5316666666666,
+        "label": "Perjalanan ke Lazuna Chicken Tamalate",
+        "km": 3.15
+       },
+       {
+        "type": "bongkar",
+        "start": 881.5316666666666,
+        "end": 919.6116666666667,
+        "label": "Menurunkan barang di Lazuna Chicken Tamalate",
+        "kg": 1332.8
+       },
+       {
+        "type": "jalan",
+        "start": 919.6116666666667,
+        "end": 955.3754166666666,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 16.18
+        "km": 14.45
        }
       ],
-      "backKm": 16.18,
-      "backMin": 40.0455,
-      "backDep": 907.9315238095237,
+      "backKm": 14.45,
+      "backMin": 35.763749999999995,
+      "backDep": 919.6116666666667,
+      "backBrk": 0,
+      "day": 4,
+      "vIdx": 0,
+      "veh": {
+       "$v": "v1",
+       "d": {
+        "aktif": true,
+        "jenis": "CDD Box",
+        "plat": "DD 0001 LZ",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 631.2866666666666,
+      "ret": 942.4963452380954,
+      "end": 942.4963452380954,
+      "endShift": 942.4963452380954,
+      "dur": 462.4963452380954,
+      "km": 38.269999999999996,
+      "kgDel": 5477.200000000001,
+      "kgPick": 0,
+      "stops": [
+       {
+        "store": {
+         "$s": "s20",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Baruga",
+          "alamat": "Jalan Inspeksi P.A.M., Antang, Manggala",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1563815,119.4817461",
+          "lat": -5.1563815,
+          "lng": 119.4817461,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1316.9,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 11.139999999999999,
+        "drive": 27.571499999999997,
+        "depart": 631.2866666666666,
+        "arr": 658.8581666666666,
+        "start": 658.8581666666666,
+        "fin": 696.4838809523809,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s41",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Tamalate 2",
+          "alamat": "Jalan Tamalate Raya, Mappala, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1721955,119.4454488",
+          "lat": -5.1721955,
+          "lng": 119.4454488,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1162.2,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 5.8,
+        "drive": 14.354999999999999,
+        "depart": 696.4838809523809,
+        "arr": 710.8388809523809,
+        "start": 710.8388809523809,
+        "fin": 804.0445952380952,
+        "brk": 60,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s35",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Alauddin",
+          "alamat": "Jalan Bumi Raya No. 249, Gunung Sari, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1851435,119.4412059",
+          "lat": -5.1851435,
+          "lng": 119.4412059,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 907.4,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 2.51,
+        "drive": 6.21225,
+        "depart": 804.0445952380952,
+        "arr": 810.2568452380953,
+        "start": 810.2568452380953,
+        "fin": 836.1825595238096,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s3",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Talasalapang",
+          "alamat": "Gunung Sari, Rappocini",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1823601,119.4453868",
+          "lat": -5.1823601,
+          "lng": 119.4453868,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 2090.7,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 1.54,
+        "drive": 3.8114999999999997,
+        "depart": 836.1825595238096,
+        "arr": 839.9940595238096,
+        "start": 839.9940595238096,
+        "fin": 899.7283452380954,
+        "brk": 0,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "muat",
+        "start": 480,
+        "end": 571.2866666666666,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 5477.200000000001
+       },
+       {
+        "type": "aktivitas",
+        "start": 571.2866666666666,
+        "end": 631.2866666666666,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 631.2866666666666,
+        "end": 658.8581666666666,
+        "label": "Perjalanan ke Lazuna Chicken Baruga",
+        "km": 11.139999999999999
+       },
+       {
+        "type": "bongkar",
+        "start": 658.8581666666666,
+        "end": 696.4838809523809,
+        "label": "Menurunkan barang di Lazuna Chicken Baruga",
+        "kg": 1316.9
+       },
+       {
+        "type": "jalan",
+        "start": 696.4838809523809,
+        "end": 710.8388809523809,
+        "label": "Perjalanan ke Lazuna Chicken Tamalate 2",
+        "km": 5.8
+       },
+       {
+        "type": "bongkar",
+        "start": 710.8388809523809,
+        "end": 804.0445952380952,
+        "label": "Menurunkan barang di Lazuna Chicken Tamalate 2",
+        "kg": 1162.2
+       },
+       {
+        "type": "jalan",
+        "start": 804.0445952380952,
+        "end": 810.2568452380953,
+        "label": "Perjalanan ke Lazuna Chicken Alauddin",
+        "km": 2.51
+       },
+       {
+        "type": "bongkar",
+        "start": 810.2568452380953,
+        "end": 836.1825595238096,
+        "label": "Menurunkan barang di Lazuna Chicken Alauddin",
+        "kg": 907.4
+       },
+       {
+        "type": "jalan",
+        "start": 836.1825595238096,
+        "end": 839.9940595238096,
+        "label": "Perjalanan ke Lazuna Chicken Talasalapang",
+        "km": 1.54
+       },
+       {
+        "type": "bongkar",
+        "start": 839.9940595238096,
+        "end": 899.7283452380954,
+        "label": "Menurunkan barang di Lazuna Chicken Talasalapang",
+        "kg": 2090.7
+       },
+       {
+        "type": "jalan",
+        "start": 899.7283452380954,
+        "end": 942.4963452380954,
+        "label": "Kembali ke Gudang PT Inti Lazuna Grup",
+        "km": 17.28
+       }
+      ],
+      "backKm": 17.28,
+      "backMin": 42.768,
+      "backDep": 899.7283452380954,
       "backBrk": 0,
       "day": 4,
       "vIdx": 1,
@@ -10413,31 +10464,71 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 558.5666666666666,
-      "ret": 786.916238095238,
-      "end": 786.916238095238,
-      "endShift": 786.916238095238,
-      "dur": 306.916238095238,
-      "km": 55.16,
-      "kgDel": 1114,
+      "dep": 577.88,
+      "ret": 710.4836428571429,
+      "end": 710.4836428571429,
+      "endShift": 710.4836428571429,
+      "dur": 230.48364285714285,
+      "km": 27.339999999999996,
+      "kgDel": 2272.8,
       "kgPick": 0,
       "stops": [
        {
         "store": {
-         "$s": "si6a5ih",
+         "$s": "s27",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Barombong",
-          "alamat": "Jalan Perjanjian Bungaya, Barombong, Tamalate",
-          "link": "https://www.google.com/maps/search/-5.208910,+119.389147?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=c57d6216-2d12-4cc5-afeb-6976b5a7025c",
-          "lat": -5.2091661,
-          "lng": 119.3887822,
+          "nama": "Lazuna Chicken Villa Mutiara",
+          "alamat": "Jalan Mutiara Boulevard, Bulurokeng, Biringkanaya",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.0739644,119.4926582",
+          "lat": -5.0739644,
+          "lng": 119.4926582,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1114,
+          "beratKg": 1214.3,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 7.74,
+        "drive": 19.156499999999998,
+        "depart": 577.88,
+        "arr": 597.0365,
+        "start": 597.0365,
+        "fin": 631.7307857142857,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s6",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Perdos",
+          "alamat": "Tamalanrea Jaya, Tamalanrea",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1411864,119.4955727",
+          "lat": -5.1411864,
+          "lng": 119.4955727,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1058.5,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
           "hariOperasi": [
            0,
            1,
@@ -10447,17 +10538,18 @@
            5,
            6
           ],
-          "kota": "Kota Makassar",
-          "alamatAuto": true,
-          "zonaManual": 4
+          "akses": [
+           "Traga Box",
+           "Pickup Box"
+          ]
          }
         },
-        "km": 27.259999999999998,
-        "drive": 67.46849999999999,
-        "depart": 558.5666666666666,
-        "arr": 626.0351666666666,
-        "start": 626.0351666666666,
-        "fin": 657.863738095238,
+        "km": 11.52,
+        "drive": 28.511999999999993,
+        "depart": 631.7307857142857,
+        "arr": 660.2427857142857,
+        "start": 660.2427857142857,
+        "fin": 690.4856428571428,
         "brk": 0,
         "wait": 0
        }
@@ -10466,42 +10558,56 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 498.56666666666666,
+        "end": 517.88,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 1114
+        "kg": 2272.8
        },
        {
         "type": "aktivitas",
-        "start": 498.56666666666666,
-        "end": 558.5666666666666,
+        "start": 517.88,
+        "end": 577.88,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 558.5666666666666,
-        "end": 626.0351666666666,
-        "label": "Perjalanan ke Lazuna Chicken Barombong",
-        "km": 27.259999999999998
+        "start": 577.88,
+        "end": 597.0365,
+        "label": "Perjalanan ke Lazuna Chicken Villa Mutiara",
+        "km": 7.74
        },
        {
         "type": "bongkar",
-        "start": 626.0351666666666,
-        "end": 657.863738095238,
-        "label": "Menurunkan barang di Lazuna Chicken Barombong",
-        "kg": 1114
+        "start": 597.0365,
+        "end": 631.7307857142857,
+        "label": "Menurunkan barang di Lazuna Chicken Villa Mutiara",
+        "kg": 1214.3
        },
        {
         "type": "jalan",
-        "start": 657.863738095238,
-        "end": 786.916238095238,
+        "start": 631.7307857142857,
+        "end": 660.2427857142857,
+        "label": "Perjalanan ke Lazuna Chicken Perdos",
+        "km": 11.52
+       },
+       {
+        "type": "bongkar",
+        "start": 660.2427857142857,
+        "end": 690.4856428571428,
+        "label": "Menurunkan barang di Lazuna Chicken Perdos",
+        "kg": 1058.5
+       },
+       {
+        "type": "jalan",
+        "start": 690.4856428571428,
+        "end": 710.4836428571429,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 27.9
+        "km": 8.08
        }
       ],
-      "backKm": 27.9,
-      "backMin": 69.0525,
-      "backDep": 657.863738095238,
-      "backBrk": 60,
+      "backKm": 8.08,
+      "backMin": 19.997999999999998,
+      "backDep": 690.4856428571428,
+      "backBrk": 0,
       "day": 4,
       "vIdx": 2,
       "veh": {
@@ -10523,13 +10629,13 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 639.7316666666667,
-      "ret": 946.4599880952381,
-      "end": 946.4599880952381,
-      "endShift": 946.4599880952381,
-      "dur": 466.45998809523815,
-      "km": 30.61,
-      "kgDel": 5983.9,
+      "dep": 636.1183333333333,
+      "ret": 952.888369047619,
+      "end": 952.888369047619,
+      "endShift": 952.888369047619,
+      "dur": 472.888369047619,
+      "km": 37.17,
+      "kgDel": 5767.099999999999,
       "kgPick": 0,
       "stops": [
        {
@@ -10563,85 +10669,10 @@
         },
         "km": 11.7,
         "drive": 28.957499999999996,
-        "depart": 639.7316666666667,
-        "arr": 668.6891666666667,
-        "start": 668.6891666666667,
-        "fin": 713.6320238095238,
-        "brk": 0,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s7",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Tamalate",
-          "alamat": "Jalan Tamalate Raya, Kassi-Kassi, Rappocini",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1679776,119.4477005",
-          "lat": -5.1679776,
-          "lng": 119.4477005,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1332.8,
-          "frek": 2,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5
-          ]
-         }
-        },
-        "km": 4.2,
-        "drive": 10.395000000000001,
-        "depart": 713.6320238095238,
-        "arr": 784.0270238095238,
-        "start": 784.0270238095238,
-        "fin": 822.1070238095239,
-        "brk": 60,
-        "wait": 0
-       },
-       {
-        "store": {
-         "$s": "s2",
-         "d": {
-          "aktif": true,
-          "nama": "Lazuna Chicken Panakkukang",
-          "alamat": "Jalan Toddopuli Raya, Pandang, Panakkukang",
-          "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1631663,119.4525599",
-          "lat": -5.1631663,
-          "lng": 119.4525599,
-          "buka": "07:00",
-          "tutup": "22:00",
-          "beratKg": 1404.1,
-          "frek": 1,
-          "antaran": "Tujuan",
-          "loading": "Menurunkan",
-          "alamatAuto": false,
-          "hariOperasi": [
-           0,
-           1,
-           2,
-           3,
-           4,
-           5,
-           6
-          ]
-         }
-        },
-        "km": 1.11,
-        "drive": 2.74725,
-        "depart": 822.1070238095239,
-        "arr": 824.8542738095239,
-        "start": 824.8542738095239,
-        "fin": 864.9714166666668,
+        "depart": 636.1183333333333,
+        "arr": 665.0758333333333,
+        "start": 665.0758333333333,
+        "fin": 710.0186904761905,
         "brk": 0,
         "wait": 0
        },
@@ -10674,12 +10705,87 @@
           ]
          }
         },
-        "km": 2.42,
-        "drive": 5.9895,
-        "depart": 864.9714166666668,
-        "arr": 870.9609166666668,
-        "start": 870.9609166666668,
-        "fin": 918.7894880952382,
+        "km": 3.4,
+        "drive": 8.415,
+        "depart": 710.0186904761905,
+        "arr": 718.4336904761905,
+        "start": 718.4336904761905,
+        "fin": 826.2622619047619,
+        "brk": 60,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s22",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Urip",
+          "alamat": "Jalan Urip Sumoharjo, Karuwisi Utara, Panakkukang",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1354857,119.4362772",
+          "lat": -5.1354857,
+          "lng": 119.4362772,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1215.9,
+          "frek": 1,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 3.96,
+        "drive": 9.801,
+        "depart": 826.2622619047619,
+        "arr": 836.0632619047619,
+        "start": 836.0632619047619,
+        "fin": 870.8032619047619,
+        "brk": 0,
+        "wait": 0
+       },
+       {
+        "store": {
+         "$s": "s13",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Sunu",
+          "alamat": "Jalan Sunu, Kalukuang, Tallo",
+          "kota": "Kota Makassar",
+          "link": "https://www.google.com/maps?q=-5.1263022,119.4287397",
+          "lat": -5.1263022,
+          "lng": 119.4287397,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 1304.2,
+          "frek": 2,
+          "antaran": "Tujuan",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5
+          ]
+         }
+        },
+        "km": 2.64,
+        "drive": 6.534,
+        "depart": 870.8032619047619,
+        "arr": 877.3372619047619,
+        "start": 877.3372619047619,
+        "fin": 914.600119047619,
         "brk": 0,
         "wait": 0
        }
@@ -10688,83 +10794,83 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 579.7316666666667,
+        "end": 576.1183333333333,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 5983.9
+        "kg": 5767.099999999999
        },
        {
         "type": "aktivitas",
-        "start": 579.7316666666667,
-        "end": 639.7316666666667,
+        "start": 576.1183333333333,
+        "end": 636.1183333333333,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 639.7316666666667,
-        "end": 668.6891666666667,
+        "start": 636.1183333333333,
+        "end": 665.0758333333333,
         "label": "Perjalanan ke Lazuna Chicken Antang 2",
         "km": 11.7
        },
        {
         "type": "bongkar",
-        "start": 668.6891666666667,
-        "end": 713.6320238095238,
+        "start": 665.0758333333333,
+        "end": 710.0186904761905,
         "label": "Menurunkan barang di Lazuna Chicken Antang 2",
         "kg": 1573
        },
        {
         "type": "jalan",
-        "start": 713.6320238095238,
-        "end": 784.0270238095238,
-        "label": "Perjalanan ke Lazuna Chicken Tamalate",
-        "km": 4.2
-       },
-       {
-        "type": "bongkar",
-        "start": 784.0270238095238,
-        "end": 822.1070238095239,
-        "label": "Menurunkan barang di Lazuna Chicken Tamalate",
-        "kg": 1332.8
-       },
-       {
-        "type": "jalan",
-        "start": 822.1070238095239,
-        "end": 824.8542738095239,
-        "label": "Perjalanan ke Lazuna Chicken Panakkukang",
-        "km": 1.11
-       },
-       {
-        "type": "bongkar",
-        "start": 824.8542738095239,
-        "end": 864.9714166666668,
-        "label": "Menurunkan barang di Lazuna Chicken Panakkukang",
-        "kg": 1404.1
-       },
-       {
-        "type": "jalan",
-        "start": 864.9714166666668,
-        "end": 870.9609166666668,
+        "start": 710.0186904761905,
+        "end": 718.4336904761905,
         "label": "Perjalanan ke Lazuna Chicken Batua Raya",
-        "km": 2.42
+        "km": 3.4
        },
        {
         "type": "bongkar",
-        "start": 870.9609166666668,
-        "end": 918.7894880952382,
+        "start": 718.4336904761905,
+        "end": 826.2622619047619,
         "label": "Menurunkan barang di Lazuna Chicken Batua Raya",
         "kg": 1674
        },
        {
         "type": "jalan",
-        "start": 918.7894880952382,
-        "end": 946.4599880952381,
+        "start": 826.2622619047619,
+        "end": 836.0632619047619,
+        "label": "Perjalanan ke Lazuna Chicken Urip",
+        "km": 3.96
+       },
+       {
+        "type": "bongkar",
+        "start": 836.0632619047619,
+        "end": 870.8032619047619,
+        "label": "Menurunkan barang di Lazuna Chicken Urip",
+        "kg": 1215.9
+       },
+       {
+        "type": "jalan",
+        "start": 870.8032619047619,
+        "end": 877.3372619047619,
+        "label": "Perjalanan ke Lazuna Chicken Sunu",
+        "km": 2.64
+       },
+       {
+        "type": "bongkar",
+        "start": 877.3372619047619,
+        "end": 914.600119047619,
+        "label": "Menurunkan barang di Lazuna Chicken Sunu",
+        "kg": 1304.2
+       },
+       {
+        "type": "jalan",
+        "start": 914.600119047619,
+        "end": 952.888369047619,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
-        "km": 11.18
+        "km": 15.469999999999999
        }
       ],
-      "backKm": 11.18,
-      "backMin": 27.6705,
-      "backDep": 918.7894880952382,
+      "backKm": 15.469999999999999,
+      "backMin": 38.28825,
+      "backDep": 914.600119047619,
       "backBrk": 0,
       "day": 5,
       "vIdx": 0,
@@ -11000,33 +11106,32 @@
       "t0": 480,
       "shiftStart": 480,
       "shiftEff": 1,
-      "dep": 578.8269416666667,
-      "ret": 859.3745559523811,
-      "end": 859.3745559523811,
-      "endShift": 859.3745559523811,
-      "dur": 379.3745559523811,
-      "km": 34.8,
-      "kgDel": 2329.6165,
+      "dep": 580.3586083333333,
+      "ret": 864.3734369047619,
+      "end": 864.3734369047619,
+      "endShift": 864.3734369047619,
+      "dur": 384.3734369047619,
+      "km": 35.14,
+      "kgDel": 2421.5164999999997,
       "kgPick": 1500,
       "stops": [
        {
         "store": {
-         "$s": "s29",
+         "$s": "slmht0j",
          "d": {
           "aktif": true,
-          "nama": "Lazuna Chicken Nipa-Nipa",
-          "alamat": "Manggala",
+          "nama": "Lazuna Chicken SERUNI",
+          "alamat": "Jalan Mirah Seruni, Pandang, Panakkukang",
           "kota": "Kota Makassar",
-          "link": "https://www.google.com/maps?q=-5.1627128,119.5022184",
-          "lat": -5.1627128,
-          "lng": 119.5022184,
+          "link": "https://www.google.com/maps/search/-5.160000,+119.449706?entry=tts&g_ep=EgoyMDI2MTIwMi4wIPu8ASoASAFQAw%3D%3D&skid=39dee2fb-09f8-46ca-9ed4-b32d0b4041b5",
+          "lat": -5.16,
+          "lng": 119.449706,
           "buka": "07:00",
           "tutup": "22:00",
-          "beratKg": 1022.1,
+          "beratKg": 1114,
           "frek": 1,
           "antaran": "Tujuan",
           "loading": "Menurunkan",
-          "alamatAuto": false,
           "hariOperasi": [
            0,
            1,
@@ -11035,15 +11140,16 @@
            4,
            5,
            6
-          ]
+          ],
+          "alamatAuto": true
          }
         },
-        "km": 13.62,
-        "drive": 33.7095,
-        "depart": 578.8269416666667,
-        "arr": 612.5364416666667,
-        "start": 612.5364416666667,
-        "fin": 641.7392988095239,
+        "km": 14.389999999999999,
+        "drive": 35.615249999999996,
+        "depart": 580.3586083333333,
+        "arr": 615.9738583333333,
+        "start": 615.9738583333333,
+        "fin": 647.8024297619047,
         "brk": 0,
         "wait": 0
        },
@@ -11075,12 +11181,12 @@
           ]
          }
         },
-        "km": 5.73,
-        "drive": 14.181750000000001,
-        "depart": 641.7392988095239,
-        "arr": 655.9210488095239,
-        "start": 655.9210488095239,
-        "fin": 693.2267630952382,
+        "km": 5.3,
+        "drive": 13.1175,
+        "depart": 647.8024297619047,
+        "arr": 660.9199297619047,
+        "start": 660.9199297619047,
+        "fin": 698.225644047619,
         "brk": 0,
         "wait": 0
        },
@@ -11112,10 +11218,10 @@
         },
         "km": 3.22,
         "drive": 7.9695,
-        "depart": 693.2267630952382,
-        "arr": 701.1962630952382,
-        "start": 701.1962630952382,
-        "fin": 701.2481630952383,
+        "depart": 698.225644047619,
+        "arr": 706.195144047619,
+        "start": 706.195144047619,
+        "fin": 706.247044047619,
         "brk": 0,
         "wait": 0
        },
@@ -11148,10 +11254,10 @@
         },
         "km": 4,
         "drive": 9.899999999999999,
-        "depart": 701.2481630952383,
-        "arr": 711.1481630952383,
-        "start": 711.1481630952383,
-        "fin": 814.0053059523811,
+        "depart": 706.247044047619,
+        "arr": 716.147044047619,
+        "start": 716.147044047619,
+        "fin": 819.0041869047619,
         "brk": 60,
         "wait": 0
        }
@@ -11160,90 +11266,90 @@
        {
         "type": "muat",
         "start": 480,
-        "end": 518.8269416666667,
+        "end": 520.3586083333333,
         "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
-        "kg": 2329.6165
+        "kg": 2421.5164999999997
        },
        {
         "type": "aktivitas",
-        "start": 518.8269416666667,
-        "end": 578.8269416666667,
+        "start": 520.3586083333333,
+        "end": 580.3586083333333,
         "label": "Antri BBM"
        },
        {
         "type": "jalan",
-        "start": 578.8269416666667,
-        "end": 612.5364416666667,
-        "label": "Perjalanan ke Lazuna Chicken Nipa-Nipa",
-        "km": 13.62
+        "start": 580.3586083333333,
+        "end": 615.9738583333333,
+        "label": "Perjalanan ke Lazuna Chicken SERUNI",
+        "km": 14.389999999999999
        },
        {
         "type": "bongkar",
-        "start": 612.5364416666667,
-        "end": 641.7392988095239,
-        "label": "Menurunkan barang di Lazuna Chicken Nipa-Nipa",
-        "kg": 1022.1
+        "start": 615.9738583333333,
+        "end": 647.8024297619047,
+        "label": "Menurunkan barang di Lazuna Chicken SERUNI",
+        "kg": 1114
        },
        {
         "type": "jalan",
-        "start": 641.7392988095239,
-        "end": 655.9210488095239,
+        "start": 647.8024297619047,
+        "end": 660.9199297619047,
         "label": "Perjalanan ke Lazuna Chicken Hamzy (PK 3)",
-        "km": 5.73
+        "km": 5.3
        },
        {
         "type": "bongkar",
-        "start": 655.9210488095239,
-        "end": 693.2267630952382,
+        "start": 660.9199297619047,
+        "end": 698.225644047619,
         "label": "Menurunkan barang di Lazuna Chicken Hamzy (PK 3)",
         "kg": 1305.7
        },
        {
         "type": "jalan",
-        "start": 693.2267630952382,
-        "end": 701.1962630952382,
+        "start": 698.225644047619,
+        "end": 706.195144047619,
         "label": "Perjalanan ke Lazuna Chicken BTP",
         "km": 3.22
        },
        {
         "type": "bongkar",
-        "start": 701.1962630952382,
-        "end": 701.2481630952383,
+        "start": 706.195144047619,
+        "end": 706.247044047619,
         "label": "Menurunkan barang di Lazuna Chicken BTP",
         "kg": 1.8165
        },
        {
         "type": "jalan",
-        "start": 701.2481630952383,
-        "end": 711.1481630952383,
+        "start": 706.247044047619,
+        "end": 716.147044047619,
         "label": "Perjalanan ke PRODUKSI",
         "km": 4
        },
        {
         "type": "muat",
-        "start": 711.1481630952383,
-        "end": 814.0053059523811,
+        "start": 716.147044047619,
+        "end": 819.0041869047619,
         "label": "Menaikkan barang di PRODUKSI",
         "kg": 1500
        },
        {
         "type": "jalan",
-        "start": 814.0053059523811,
-        "end": 834.3745559523811,
+        "start": 819.0041869047619,
+        "end": 839.3734369047619,
         "label": "Kembali ke Gudang PT Inti Lazuna Grup",
         "km": 8.23
        },
        {
         "type": "bongkar",
-        "start": 834.3745559523811,
-        "end": 859.3745559523811,
+        "start": 839.3734369047619,
+        "end": 864.3734369047619,
         "label": "Menurunkan barang di Gudang PT Inti Lazuna Grup",
         "kg": 1500
        }
       ],
       "backKm": 8.23,
       "backMin": 20.36925,
-      "backDep": 814.0053059523811,
+      "backDep": 819.0041869047619,
       "backBrk": 0,
       "day": 5,
       "vIdx": 2,
@@ -11259,6 +11365,108 @@
        }
       },
       "shift": 1
+     },
+     {
+      "ok": true,
+      "why": "",
+      "t0": 480,
+      "shiftStart": 480,
+      "shiftEff": 1,
+      "dep": 618.2833333333333,
+      "ret": 1100.8200833333333,
+      "end": 1100.8200833333333,
+      "endShift": 1100.8200833333333,
+      "dur": 620.8200833333333,
+      "km": 166.63,
+      "kgDel": 4697,
+      "kgPick": 0,
+      "stops": [
+       {
+        "store": {
+         "$s": "s34",
+         "d": {
+          "aktif": true,
+          "nama": "Lazuna Chicken Zuper Bulukumba",
+          "alamat": "Gantarang",
+          "kota": "Kabupaten Bulukumba",
+          "link": "https://www.google.com/maps?q=-5.5359682,120.1959424",
+          "lat": -5.5359682,
+          "lng": 120.1959424,
+          "buka": "07:00",
+          "tutup": "22:00",
+          "beratKg": 4697,
+          "frek": 1,
+          "antaran": "Ekspedisi",
+          "loading": "Menurunkan",
+          "alamatAuto": false,
+          "hariOperasi": [
+           0,
+           1,
+           2,
+           3,
+           4,
+           5,
+           6
+          ]
+         }
+        },
+        "km": 166.63,
+        "drive": 288.33675,
+        "depart": 618.2833333333333,
+        "arr": 966.6200833333332,
+        "start": 966.6200833333332,
+        "fin": 1100.8200833333333,
+        "brk": 60,
+        "wait": 0
+       }
+      ],
+      "segs": [
+       {
+        "type": "muat",
+        "start": 480,
+        "end": 558.2833333333333,
+        "label": "Menaikkan barang di Gudang PT Inti Lazuna Grup",
+        "kg": 4697
+       },
+       {
+        "type": "aktivitas",
+        "start": 558.2833333333333,
+        "end": 618.2833333333333,
+        "label": "Antri BBM"
+       },
+       {
+        "type": "jalan",
+        "start": 618.2833333333333,
+        "end": 966.6200833333332,
+        "label": "Perjalanan ke Lazuna Chicken Zuper Bulukumba",
+        "km": 166.63
+       },
+       {
+        "type": "bongkar",
+        "start": 966.6200833333332,
+        "end": 1100.8200833333333,
+        "label": "Menurunkan barang di Lazuna Chicken Zuper Bulukumba",
+        "kg": 4697
+       }
+      ],
+      "backKm": 0,
+      "backMin": 0,
+      "backDep": 1100.8200833333333,
+      "backBrk": 0,
+      "day": 5,
+      "vIdx": 3,
+      "veh": {
+       "$v": "ve5qlna",
+       "d": {
+        "aktif": true,
+        "jenis": "EKSPEDISI",
+        "plat": "EKPEDISI",
+        "kapasitasKg": 6000,
+        "maksShift": 1,
+        "bbm": "Solar"
+       }
+      },
+      "shift": 1
      }
     ],
     "unserved": [],
@@ -11266,29 +11474,29 @@
     "opt": {
      "awal": {
       "rit": 20,
-      "km": 1041.6,
-      "jam": 144.3126975,
-      "isi": 0.7500209416666667,
-      "unserved": 2
+      "km": 1032.32,
+      "jam": 144.03050067460313,
+      "isi": 0.704882275,
+      "unserved": 6
      },
      "akhir": {
       "rit": 20,
-      "km": 987.2299999999999,
-      "jam": 145.6965342063492,
-      "isi": 0.7750811341666669,
+      "km": 985.1399999999999,
+      "jam": 149.05512726190474,
+      "isi": 0.8344959674999999,
       "unserved": 0
      },
-     "starts": 116,
-     "ms": 20184,
+     "starts": 104,
+     "ms": 21370,
      "bobot": {
       "unserved": 10000,
       "rit": 60,
       "km": 2
      },
      "mendalam": true,
-     "rr": 245,
-     "rrOk": 2,
-     "cost": 13077,
+     "rr": 226,
+     "rrOk": 1,
+     "cost": 14917,
      "dasar": false,
      "solar": {
       "aktif": false,
@@ -11304,50 +11512,50 @@
       "sebelum": [
        {
         "rit": 6,
-        "toko": 21,
-        "jam": 2731.7823452380953,
-        "kg": 29211.399999999994,
-        "km": 230.43,
+        "toko": 24,
+        "jam": 2791.9005083333336,
+        "kg": 29228.916500000003,
+        "km": 254.39999999999998,
         "s2": 0,
-        "jam1": 2731.7823452380953,
+        "jam1": 2791.9005083333336,
         "jam2": 0,
-        "km1": 230.43,
+        "km1": 254.39999999999998,
         "km2": 0,
-        "toko1": 21,
+        "toko1": 24,
         "toko2": 0,
-        "kg1": 29211.399999999994,
+        "kg1": 29228.916500000003,
         "kg2": 0
        },
        {
         "rit": 6,
-        "toko": 22,
-        "jam": 2748.0012702380945,
-        "kg": 29486.2165,
-        "km": 231.96,
+        "toko": 21,
+        "jam": 2792.6647619047626,
+        "kg": 31062.199999999997,
+        "km": 221.2,
         "s2": 0,
-        "jam1": 2748.0012702380945,
+        "jam1": 2792.6647619047626,
         "jam2": 0,
-        "km1": 231.96,
+        "km1": 221.2,
         "km2": 0,
-        "toko1": 22,
+        "toko1": 21,
         "toko2": 0,
-        "kg1": 29486.2165,
+        "kg1": 31062.199999999997,
         "kg2": 0
        },
        {
         "rit": 6,
         "toko": 14,
-        "jam": 2136.0607226190477,
-        "kg": 17457.2165,
-        "km": 228.82,
+        "jam": 1794.0098059523812,
+        "kg": 16774.016499999998,
+        "km": 151.59,
         "s2": 0,
-        "jam1": 2136.0607226190477,
+        "jam1": 1794.0098059523812,
         "jam2": 0,
-        "km1": 228.82,
+        "km1": 151.59,
         "km2": 0,
         "toko1": 14,
         "toko2": 0,
-        "kg1": 17457.2165,
+        "kg1": 16774.016499999998,
         "kg2": 0
        },
        {
@@ -11370,50 +11578,50 @@
       "sesudah": [
        {
         "rit": 6,
-        "toko": 20,
-        "jam": 2719.2798452380957,
-        "kg": 28940.5,
-        "km": 230.32999999999998,
-        "s2": 0,
-        "jam1": 2719.2798452380957,
-        "jam2": 0,
-        "km1": 230.32999999999998,
-        "km2": 0,
-        "toko1": 20,
-        "toko2": 0,
-        "kg1": 28940.5,
-        "kg2": 0
-       },
-       {
-        "rit": 6,
         "toko": 23,
-        "jam": 2751.816520238095,
-        "kg": 29757.1165,
-        "km": 228.54999999999998,
+        "jam": 2806.6893571428573,
+        "kg": 30543.899999999998,
+        "km": 236.33999999999997,
         "s2": 0,
-        "jam1": 2751.816520238095,
+        "jam1": 2806.6893571428573,
         "jam2": 0,
-        "km1": 228.54999999999998,
+        "km1": 236.33999999999997,
         "km2": 0,
         "toko1": 23,
         "toko2": 0,
-        "kg1": 29757.1165,
+        "kg1": 30543.899999999998,
         "kg2": 0
        },
        {
         "rit": 6,
-        "toko": 14,
-        "jam": 2136.0607226190477,
-        "kg": 17457.2165,
-        "km": 228.82,
+        "toko": 22,
+        "jam": 2792.4295678571434,
+        "kg": 30893.4165,
+        "km": 224.19,
         "s2": 0,
-        "jam1": 2136.0607226190477,
+        "jam1": 2792.4295678571434,
         "jam2": 0,
-        "km1": 228.82,
+        "km1": 224.19,
         "km2": 0,
-        "toko1": 14,
+        "toko1": 22,
         "toko2": 0,
-        "kg1": 17457.2165,
+        "kg1": 30893.4165,
+        "kg2": 0
+       },
+       {
+        "rit": 6,
+        "toko": 16,
+        "jam": 2209.5537464285717,
+        "kg": 19286.4165,
+        "km": 225.07999999999998,
+        "s2": 0,
+        "jam1": 2209.5537464285717,
+        "jam2": 0,
+        "km1": 225.07999999999998,
+        "km2": 0,
+        "toko1": 16,
+        "toko2": 0,
+        "kg1": 19286.4165,
         "kg2": 0
        },
        {
@@ -11435,10 +11643,10 @@
       ],
       "mSebelum": {
        "rit": 20,
-       "km": 990.7399999999999,
-       "jam": 145.84132170634922,
-       "isi": 0.7750811341666668,
-       "unserved": 0
+       "km": 926.7199999999999,
+       "jam": 141.8868340079365,
+       "isi": 0.7807663008333334,
+       "unserved": 2
       },
       "cap": [
        6000,
@@ -11450,10 +11658,10 @@
      },
      "biasa": {
       "rit": 20,
-      "km": 977.4099999999999,
-      "jam": 145.29145920634917,
-      "isi": 0.78076416,
-      "unserved": 0
+      "km": 993.12,
+      "jam": 147.74102845238102,
+      "isi": 0.8134588008333333,
+      "unserved": 1
      }
     },
     "ctxBreaks": {
@@ -11496,7 +11704,7 @@
     },
     "H": 480,
     "jarak": {
-     "real": 79,
+     "real": 83,
      "est": 0,
      "mode": "jalan"
     },
