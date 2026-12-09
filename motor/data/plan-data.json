@@ -2074,7 +2074,7 @@
   },
   {
    "id": "vzj71al",
-   "aktif": false,
+   "aktif": true,
    "jenis": "Motor",
    "plat": "DD 1003 LZ",
    "kapasitasKg": 70,
@@ -2083,7 +2083,7 @@
   },
   {
    "id": "vixa166",
-   "aktif": false,
+   "aktif": true,
    "jenis": "Motor",
    "plat": "DD 1004 LZ",
    "kapasitasKg": 70,
@@ -2092,24 +2092,24 @@
   },
   {
    "id": "vwywubo",
-   "aktif": false,
+   "aktif": true,
    "jenis": "Motor",
-   "plat": "",
+   "plat": "DD 1005 LZ",
    "kapasitasKg": 70,
    "maksShift": 1,
    "bbm": "Bensin"
   },
   {
    "id": "vgz7p6h",
-   "aktif": false,
+   "aktif": true,
    "jenis": "Motor",
-   "plat": "",
+   "plat": "DD 1006 LZ",
    "kapasitasKg": 70,
    "maksShift": 1,
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796803987279,
+ "_savedAt": 1796804014396,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
