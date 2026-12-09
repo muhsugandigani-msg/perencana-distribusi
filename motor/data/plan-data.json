@@ -1405,7 +1405,7 @@
   },
   {
    "id": "sdaglaq",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken TODDOPULI (RS HERMINA)",
    "alamat": "Jalan Toddopuli Raya Timur No. 7, Paropo, Manggala",
    "kota": "Kota Makassar",
@@ -1431,7 +1431,7 @@
   },
   {
    "id": "s9l169f",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken DG NGEPPE (RS HAJI)",
    "alamat": "Jalan Daeng Ngeppe, Balang Baru, Tamalate",
    "kota": "Kota Makassar",
@@ -1457,7 +1457,7 @@
   },
   {
    "id": "sb5f5kq",
-   "aktif": false,
+   "aktif": true,
    "nama": "Lazuna Chicken BTP 3",
    "alamat": "Jalan mapala, Tamalanrea",
    "kota": "Kota Makassar",
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796816829925,
+ "_savedAt": 1796816885285,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796816829925,
-  "sig": "1sgcazx:34346",
+  "at": 1796816885285,
+  "sig": "1mzjbu4:34343",
   "weekSel": 0,
   "meta": {
    "H": 1,
