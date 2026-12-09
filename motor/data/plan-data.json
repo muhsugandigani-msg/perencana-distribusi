@@ -1903,126 +1903,42 @@
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ],
   "1": [
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ],
   "2": [
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ],
   "3": [
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ],
   "4": [
    {
     "mulai": "12:00",
-    "selesai": "14:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
+    "selesai": "13:00"
    }
   ],
   "5": [
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ],
   "6": [
    {
     "mulai": "12:00",
     "selesai": "13:00"
-   },
-   {
-    "mulai": "15:00",
-    "selesai": "15:30"
-   },
-   {
-    "mulai": "18:00",
-    "selesai": "18:30"
-   },
-   {
-    "mulai": "19:00",
-    "selesai": "20:00"
    }
   ]
  },
@@ -2043,7 +1959,7 @@
    {
     "id": "a1",
     "nama": "Pembersihan kendaraan & gudang",
-    "durasi": 210,
+    "durasi": 60,
     "hari": [
      true,
      false,
@@ -2175,7 +2091,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796795504368,
+ "_savedAt": 1796795554114,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6946,8 +6862,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796795504368,
-  "sig": "7lm9va:34885",
+  "at": 1796795554114,
+  "sig": "1govf16:34128",
   "weekSel": 0,
   "meta": {
    "H": 1,
