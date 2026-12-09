@@ -2049,7 +2049,7 @@
    "aktif": true,
    "km": 5
   },
-  "kecepatan": 60,
+  "kecepatan": 40,
   "kecV1": true,
   "optimasiOffV1": true
  },
@@ -2109,7 +2109,7 @@
    "bbm": "Bensin"
   }
  ],
- "_savedAt": 1796815208114,
+ "_savedAt": 1796815418761,
  "jarakJalan": {
   "cfg": "M|T|tol reformasi",
   "k": [
@@ -6880,8 +6880,8 @@
   "t": 1796781849778
  },
  "savedPlan": {
-  "at": 1796815208114,
-  "sig": "38wjbb:34357",
+  "at": 1796815418761,
+  "sig": "1si2uv9:34357",
   "weekSel": 0,
   "meta": {
    "H": 1,
