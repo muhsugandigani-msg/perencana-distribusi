@@ -1,43 +1,4 @@
 {
- "vehicles": [
-  {
-   "id": "v1",
-   "aktif": true,
-   "jenis": "Motor Box",
-   "plat": "DD 1001 LZ",
-   "kapasitasKg": 150,
-   "maksShift": 2,
-   "bbm": "Bensin"
-  },
-  {
-   "id": "v2",
-   "aktif": true,
-   "jenis": "Motor Box",
-   "plat": "DD 1002 LZ",
-   "kapasitasKg": 150,
-   "maksShift": 2,
-   "bbm": "Bensin"
-  },
-  {
-   "id": "v3",
-   "aktif": true,
-   "jenis": "Motor Box",
-   "plat": "DD 1003 LZ",
-   "kapasitasKg": 120,
-   "maksShift": 1,
-   "bbm": "Bensin"
-  },
-  {
-   "id": "v4",
-   "aktif": true,
-   "jenis": "Motor Roda Tiga",
-   "plat": "DD 1004 LZ",
-   "kapasitasKg": 400,
-   "maksShift": 2,
-   "bbm": "Bensin",
-   "kecepatan": 30
-  }
- ],
  "stores": [
   {
    "id": "s0",
@@ -2060,7 +2021,7 @@
  "params": {
   "jamShift": 8,
   "jamMulai": "08:00",
-  "rasioKgMenit": 30,
+  "rasioKgMenit": 35,
   "hari": [
    true,
    true,
@@ -2073,8 +2034,8 @@
   "aktivitas": [
    {
     "id": "a1",
-    "nama": "Pembersihan motor & gudang",
-    "durasi": 60,
+    "nama": "Pembersihan kendaraan & gudang",
+    "durasi": 210,
     "hari": [
      true,
      false,
@@ -2085,28 +2046,13 @@
      false
     ],
     "berlaku": "shift1",
-    "dihitung": false
-   },
-   {
-    "id": "a2",
-    "nama": "Loading di gudang",
-    "durasi": 20,
-    "hari": [
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     true
-    ],
-    "berlaku": "semua",
-    "dihitung": true
+    "dihitung": true,
+    "waktu": "sebelum"
    },
    {
     "id": "a3",
     "nama": "Antri BBM",
-    "durasi": 15,
+    "durasi": 60,
     "hari": [
      true,
      true,
@@ -2114,22 +2060,23 @@
      true,
      true,
      true,
-     true
+     false
     ],
     "berlaku": "shift1",
-    "dihitung": true
+    "dihitung": true,
+    "waktu": "sebelum"
    }
   ],
   "lalin": {
-   "faktorJalan": 1.35,
-   "fDalamKota": 1.35,
-   "fAntarKota": 1.1,
+   "faktorJalan": 1.65,
+   "fDalamKota": 1.65,
+   "fAntarKota": 1.15,
    "batasAntarKotaKm": 25,
    "jamSibuk": [
     {
      "mulai": "16:00",
      "selesai": "19:00",
-     "faktor": 1.15
+     "faktor": 1.25
     }
    ]
   },
@@ -2138,27 +2085,88 @@
    "daftar": [
     {
      "id": "j1",
-     "nama": "Tol Reformasi",
-     "aktif": true
+     "aktif": true,
+     "nama": "Tol Reformasi"
     }
    ]
   },
   "fairness": {
-   "aktif": false,
+   "aktif": true,
    "tingkat": "sedang",
    "rit": true,
    "toko": true,
    "jam": true,
    "kg": true,
-   "km": false,
-   "s2": false,
-   "kgRelatif": true
+   "km": true,
+   "s2": true,
+   "kgRelatif": true,
+   "v2": true,
+   "antarShift": true
   },
   "prioritasSolar": {
-   "aktif": false,
+   "aktif": true,
    "tingkat": "sedang"
   },
-  "optimasiMendalam": false
+  "optimasiMendalam": true,
+  "loadingHariPertama": "malam",
+  "mingguMulai": "2026-11-30",
+  "titikGudang": "https://www.google.com/maps/place/5%C2%B006'07.5%22S+119%C2%B028'39.3%22E/@-5.102094,119.477585,17z/data=!3m1!4b1!4m4!3m3!8m2!3d-5.102094!4d119.477585?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D",
+  "jalurGudang": {
+   "lat": -5.102094,
+   "lng": 119.477585,
+   "alamat": "Jalan Jalur Lingkaran Barat, Bira, Tamalanrea",
+   "kota": "Kota Makassar"
+  },
+  "loadMuatanV1": true,
+  "posLoadingGudang": 1,
+  "tingkatOptimasi": "tinggi",
+  "rasioGudangKgMenit": 60,
+  "ritRapat": {
+   "aktif": true,
+   "km": 5
+  },
+  "kecepatan": 40,
+  "kecV1": true,
+  "optimasiOffV1": true
  },
- "_savedAt": 1796778807505
+ "vehicles": [
+  {
+   "id": "v1",
+   "aktif": true,
+   "jenis": "Motor Box",
+   "plat": "DD 1001 LZ",
+   "kapasitasKg": 150,
+   "maksShift": 2,
+   "bbm": "Bensin"
+  },
+  {
+   "id": "v2",
+   "aktif": true,
+   "jenis": "Motor Box",
+   "plat": "DD 1002 LZ",
+   "kapasitasKg": 150,
+   "maksShift": 2,
+   "bbm": "Bensin"
+  },
+  {
+   "id": "v3",
+   "aktif": true,
+   "jenis": "Motor Box",
+   "plat": "DD 1003 LZ",
+   "kapasitasKg": 120,
+   "maksShift": 1,
+   "bbm": "Bensin"
+  },
+  {
+   "id": "v4",
+   "aktif": true,
+   "jenis": "Motor Roda Tiga",
+   "plat": "DD 1004 LZ",
+   "kapasitasKg": 400,
+   "maksShift": 2,
+   "bbm": "Bensin",
+   "kecepatan": 30
+  }
+ ],
+ "_savedAt": 1796778815956
 }
